@@ -48,6 +48,17 @@ CASES = {
         True,
         '敏感度：學校操場也算空曠處時的平均步行時間',
     ),
+    'w3-refuge-osm-parks-minutes.svg': (
+        'refuge_with_osm_parks_residential_walking',
+        'refuge_with_osm_parks',
+        False,
+        '敏感度：名冊外的 OSM 公園也算空曠處時的平均步行時間',
+    ),
+}
+# Destination sets that add OSM parks, and which groups of data/public/osm-park-destinations.json.
+OSM_PARK_SETS = {
+    'refuge_with_osm_parks': ('named',),
+    'refuge_with_osm_parks_all': ('named', 'unnamed'),
 }
 
 
@@ -73,6 +84,8 @@ def render(features, frame, table, prefix, result, sites, title, schools):
     for site in sites:
         if schools and site.get('facility_type') in ('學校', '大專校院'):
             continue  # 238 school dots would hide the map; they are in the legend count
+        if site.get('osm'):
+            continue  # hundreds of OSM parks would hide the map too
         x, y = frame.point(site['lon'], site['lat'])
         marks.append(
             f'<path d="M{x:.1f},{y - 5:.1f}l5,8.5h-10z" fill="{INK}" stroke="{SURFACE}" '
@@ -95,12 +108,23 @@ def render(features, frame, table, prefix, result, sites, title, schools):
         )
     city = result['city']
     shown = len(marks)
+    osm_parks = sum(1 for site in sites if site.get('osm'))
+    extra_sources = (
+        [f'另加 {osm_parks} 處名冊外 OSM 公園（leisure=park，≥1,000 m²，2026-11-30），ODbL']
+        if osm_parks
+        else []
+    )
     legend.append(
         f'<path d="M{LEGEND_X + 9},{MAP_TOP + 246}l5,8.5h-10z" fill="{INK}"/>'
         f'<text x="{LEGEND_X + 28}" y="{MAP_TOP + 256}">目的地（圖上 {shown} 處）</text>'
     )
     notes = [
-        (f'目的地共 {len(sites)} 處' + ('，學校未畫出' if schools else ''), MAP_TOP + 290),
+        (
+            f'目的地共 {len(sites)} 處'
+            + ('，學校未畫出' if schools else '')
+            + ('，OSM 公園未畫出' if osm_parks else ''),
+            MAP_TOP + 290,
+        ),
         (f'5 分鐘內：{city["share_within_5"]:.1%} 人口', MAP_TOP + 320),
         (f'10 分鐘內：{city["share_within_10"]:.1%}', MAP_TOP + 342),
         (f'15 分鐘內：{city["share_within_15"]:.1%}', MAP_TOP + 364),
@@ -126,6 +150,7 @@ def render(features, frame, table, prefix, result, sites, title, schools):
             POPULATION_SOURCE,
             '路網：OpenStreetMap（2026-07-15），© OpenStreetMap contributors，ODbL；'
             '目的地：教育局避難收容處所一覽表、公園處防災公園，21 處為人工審核 OSM 座標',
+            *extra_sources,
         ],
     )
 
@@ -225,6 +250,9 @@ def main():
         table = {r['boundary_code']: r for r in csv.DictReader(f)}
     report = json.loads((root / 'docs/w3-access.json').read_text(encoding='utf-8'))
     catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    osm_parks = json.loads(
+        (root / 'data/public/osm-park-destinations.json').read_text(encoding='utf-8')
+    )
     for name, (prefix, set_key, schools, title) in CASES.items():
         result = next(
             r
@@ -232,6 +260,7 @@ def main():
             if (r['destinations'], r['origins'], r['speed']) == (set_key, 'residential', 'walking')
         )
         sites = destinations(catalog, 'refuge', include_school_grounds=schools)['usable']
+        sites = sites + [p for g in OSM_PARK_SETS.get(set_key, ()) for p in osm_parks[g]]
         svg = render(features, frame, table, prefix, result, sites, title, schools)
         (args.output_dir / name).write_text(svg, encoding='utf-8')
         print(args.output_dir / name)

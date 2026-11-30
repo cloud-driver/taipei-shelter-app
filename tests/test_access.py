@@ -102,7 +102,7 @@ def test_summarise_weights_by_population_and_counts_unreachable():
 def test_access_results_are_consistent():
     data = json.loads(ACCESS.read_text(encoding='utf-8'))
     results = {(r['destinations'], r['origins'], r['speed']): r for r in data['results']}
-    assert len(results) == 8
+    assert len(results) == 16
     for meta in data['destination_sets'].values():
         assert meta['unsnapped'] == []
     for (dest, origins, speed), r in results.items():
@@ -115,5 +115,9 @@ def test_access_results_are_consistent():
         if dest == 'refuge':
             wider = results[('refuge_with_school_grounds', origins, speed)]['city']
             assert wider['share_within_15'] >= city['share_within_15']
+            with_parks = results[('refuge_with_osm_parks', origins, speed)]['city']
+            assert with_parks['share_within_15'] >= city['share_within_15']
+            with_all = results[('refuge_with_osm_parks_all', origins, speed)]['city']
+            assert with_all['share_within_15'] >= with_parks['share_within_15']
             served = sum(r['nearest_population_by_destination'].values())
             assert served == city['population'] - city['unreachable_population']

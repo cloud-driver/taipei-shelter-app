@@ -1,6 +1,7 @@
 """W3 walking access: residential start points → nearest refuge destination.
 
-Runs every combination of destination set (registry refuge sites; plus school grounds),
+Runs every combination of destination set (registry refuge sites; plus school grounds;
+plus OSM parks outside the registry, named only or also unnamed),
 start-point version (residential-first; all graph nodes) and walking speed (1.2 and 0.7 m/s),
 and writes a JSON summary and a village table. See ``app/access.py`` for the method and
 ``docs/SCENARIOS.md`` for the definitions.
@@ -37,7 +38,16 @@ DESTINATION_SETS = {
         'include_school_grounds': True,
         'label': '敏感度：加上學校操場',
     },
+    'refuge_with_osm_parks': {
+        'osm_parks': ('named',),
+        'label': '敏感度：加上名冊外、有名稱的 OSM 公園（≥1,000 m²）',
+    },
+    'refuge_with_osm_parks_all': {
+        'osm_parks': ('named', 'unnamed'),
+        'label': '敏感度：加上名冊外的 OSM 公園，含未命名（≥1,000 m²）',
+    },
 }
+OSM_PARKS_FILE = 'data/public/osm-park-destinations.json'
 ORIGIN_FILES = {
     'residential': f'origins-{STAT_MONTH}.json',
     'all_nodes': f'origins-all-nodes-{STAT_MONTH}.json',
@@ -77,6 +87,7 @@ def main():
     graph = WalkingGraph.load(root / 'data/public/walking-graph.json.gz')
     reverse = reverse_adjacency(graph)
     catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    osm_parks = json.loads((root / OSM_PARKS_FILE).read_text(encoding='utf-8'))
     origins = {
         k: json.loads((POPULATION_DIR / f).read_text(encoding='utf-8'))
         for k, f in ORIGIN_FILES.items()
@@ -90,13 +101,15 @@ def main():
 
     results, village_tables, destination_meta = [], {}, {}
     for set_key, spec in DESTINATION_SETS.items():
-        sites = destinations(catalog, 'refuge', spec['include_school_grounds'])['usable']
+        sites = destinations(catalog, 'refuge', spec.get('include_school_grounds', False))['usable']
+        sites = sites + [p for group in spec.get('osm_parks', ()) for p in osm_parks[group]]
         sources, unsnapped = snap_destinations(graph, sites)
         gaps = sorted(g for g, _ in sources.values())
         best = nearest_destination(reverse, sources)
         destination_meta[set_key] = {
             'label': spec['label'],
             'sites': len(sites),
+            'osm_parks': sum(len(osm_parks[g]) for g in spec.get('osm_parks', ())),
             'snapped': len(sites) - len(unsnapped),
             'unsnapped': unsnapped,
             'max_snap_gap_m': round(gaps[-1], 1) if gaps else None,
@@ -169,6 +182,7 @@ def main():
             '目的地座標多半是場所或公園中心，不是入口；步行終點是附近路網節點。',
             '不考慮震後道路受損、擁擠與排隊；慢速 0.7 m/s 只是敏感度。',
             '學校操場情境假設操場可當空曠處，沒有查證。',
+            'OSM 公園情境假設名冊外的公園可當空曠處，沒有查證；目的地是公園面內的代表點，不是入口。',
         ],
     }
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', 'utf-8')

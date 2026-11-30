@@ -2,6 +2,9 @@ import importlib.util
 import json
 from pathlib import Path
 
+from app.osm_areas import representative_point
+from app.population import contains
+
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location(
     'match_osm_parks', ROOT / 'scripts/match_osm_parks.py'
@@ -40,9 +43,9 @@ def test_representative_point_is_inside_an_l_shape():
         [121.500, 25.010],
         [121.500, 25.000],
     ]
-    area, point, method = match.representative_point([ring])
+    area, point, method = representative_point([ring])
     assert area > 0 and method == 'inside_grid_point'
-    assert match.contains({'type': 'Polygon', 'coordinates': [ring]}, *point)
+    assert contains({'type': 'Polygon', 'coordinates': [ring]}, *point)
 
 
 def test_only_person_confirmed_coordinates_reach_the_catalog():

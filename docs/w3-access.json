@@ -17,6 +17,7 @@
   "refuge": {
    "label": "立即避險（名冊室外場所＋防災公園）",
    "sites": 40,
+   "osm_parks": 0,
    "snapped": 40,
    "unsnapped": [],
    "max_snap_gap_m": 71.4
@@ -24,9 +25,26 @@
   "refuge_with_school_grounds": {
    "label": "敏感度：加上學校操場",
    "sites": 278,
+   "osm_parks": 0,
    "snapped": 278,
    "unsnapped": [],
    "max_snap_gap_m": 99.4
+  },
+  "refuge_with_osm_parks": {
+   "label": "敏感度：加上名冊外、有名稱的 OSM 公園（≥1,000 m²）",
+   "sites": 650,
+   "osm_parks": 610,
+   "snapped": 650,
+   "unsnapped": [],
+   "max_snap_gap_m": 189.0
+  },
+  "refuge_with_osm_parks_all": {
+   "label": "敏感度：加上名冊外的 OSM 公園，含未命名（≥1,000 m²）",
+   "sites": 764,
+   "osm_parks": 724,
+   "snapped": 764,
+   "unsnapped": [],
+   "max_snap_gap_m": 189.0
   }
  },
  "results": [
@@ -1023,6 +1041,822 @@
      "share_within_15": 0.5756
     }
    }
+  },
+  {
+   "destinations": "refuge_with_osm_parks",
+   "origins": "residential",
+   "speed": "walking",
+   "speed_mps": 1.2,
+   "city": {
+    "population": 2418066,
+    "unreachable_population": 0,
+    "mean_minutes": 4.9,
+    "median_minutes": 4.15,
+    "p95_minutes": 9.62,
+    "share_within_5": 0.6467,
+    "share_within_10": 0.9525,
+    "share_within_15": 0.9768
+   },
+   "districts": {
+    "松山區": {
+     "population": 185603,
+     "mean_minutes": 4.13,
+     "share_within_5": 0.738,
+     "share_within_10": 0.9846,
+     "share_within_15": 0.9923
+    },
+    "信義區": {
+     "population": 199142,
+     "mean_minutes": 3.84,
+     "share_within_5": 0.7937,
+     "share_within_10": 0.9799,
+     "share_within_15": 0.991
+    },
+    "大安區": {
+     "population": 279535,
+     "mean_minutes": 3.87,
+     "share_within_5": 0.7901,
+     "share_within_10": 0.9928,
+     "share_within_15": 1.0
+    },
+    "中山區": {
+     "population": 210371,
+     "mean_minutes": 3.69,
+     "share_within_5": 0.7992,
+     "share_within_10": 0.9837,
+     "share_within_15": 0.9918
+    },
+    "中正區": {
+     "population": 142557,
+     "mean_minutes": 5.73,
+     "share_within_5": 0.3958,
+     "share_within_10": 0.9537,
+     "share_within_15": 1.0
+    },
+    "大同區": {
+     "population": 115611,
+     "mean_minutes": 4.11,
+     "share_within_5": 0.7382,
+     "share_within_10": 0.9908,
+     "share_within_15": 1.0
+    },
+    "萬華區": {
+     "population": 167057,
+     "mean_minutes": 5.27,
+     "share_within_5": 0.5512,
+     "share_within_10": 0.9612,
+     "share_within_15": 0.99
+    },
+    "文山區": {
+     "population": 252020,
+     "mean_minutes": 4.69,
+     "share_within_5": 0.6261,
+     "share_within_10": 0.959,
+     "share_within_15": 0.987
+    },
+    "南港區": {
+     "population": 111382,
+     "mean_minutes": 3.95,
+     "share_within_5": 0.7482,
+     "share_within_10": 0.9715,
+     "share_within_15": 1.0
+    },
+    "內湖區": {
+     "population": 265417,
+     "mean_minutes": 4.54,
+     "share_within_5": 0.6499,
+     "share_within_10": 0.9719,
+     "share_within_15": 0.9836
+    },
+    "士林區": {
+     "population": 255401,
+     "mean_minutes": 7.18,
+     "share_within_5": 0.5119,
+     "share_within_10": 0.8784,
+     "share_within_15": 0.9107
+    },
+    "北投區": {
+     "population": 233970,
+     "mean_minutes": 6.99,
+     "share_within_5": 0.4341,
+     "share_within_10": 0.8443,
+     "share_within_15": 0.9188
+    }
+   }
+  },
+  {
+   "destinations": "refuge_with_osm_parks",
+   "origins": "residential",
+   "speed": "slow",
+   "speed_mps": 0.7,
+   "city": {
+    "population": 2418066,
+    "unreachable_population": 0,
+    "mean_minutes": 8.4,
+    "median_minutes": 7.12,
+    "p95_minutes": 16.5,
+    "share_within_5": 0.2546,
+    "share_within_10": 0.7507,
+    "share_within_15": 0.9341
+   },
+   "districts": {
+    "松山區": {
+     "population": 185603,
+     "mean_minutes": 7.07,
+     "share_within_5": 0.306,
+     "share_within_10": 0.8129,
+     "share_within_15": 0.9846
+    },
+    "信義區": {
+     "population": 199142,
+     "mean_minutes": 6.58,
+     "share_within_5": 0.3609,
+     "share_within_10": 0.8772,
+     "share_within_15": 0.9744
+    },
+    "大安區": {
+     "population": 279535,
+     "mean_minutes": 6.63,
+     "share_within_5": 0.2984,
+     "share_within_10": 0.8727,
+     "share_within_15": 0.9886
+    },
+    "中山區": {
+     "population": 210371,
+     "mean_minutes": 6.33,
+     "share_within_5": 0.3528,
+     "share_within_10": 0.9113,
+     "share_within_15": 0.9795
+    },
+    "中正區": {
+     "population": 142557,
+     "mean_minutes": 9.82,
+     "share_within_5": 0.1222,
+     "share_within_10": 0.4779,
+     "share_within_15": 0.914
+    },
+    "大同區": {
+     "population": 115611,
+     "mean_minutes": 7.05,
+     "share_within_5": 0.2128,
+     "share_within_10": 0.8787,
+     "share_within_15": 0.9908
+    },
+    "萬華區": {
+     "population": 167057,
+     "mean_minutes": 9.03,
+     "share_within_5": 0.162,
+     "share_within_10": 0.6599,
+     "share_within_15": 0.9136
+    },
+    "文山區": {
+     "population": 252020,
+     "mean_minutes": 8.04,
+     "share_within_5": 0.253,
+     "share_within_10": 0.7944,
+     "share_within_15": 0.9404
+    },
+    "南港區": {
+     "population": 111382,
+     "mean_minutes": 6.77,
+     "share_within_5": 0.371,
+     "share_within_10": 0.8485,
+     "share_within_15": 0.9593
+    },
+    "內湖區": {
+     "population": 265417,
+     "mean_minutes": 7.78,
+     "share_within_5": 0.276,
+     "share_within_10": 0.7664,
+     "share_within_15": 0.9375
+    },
+    "士林區": {
+     "population": 255401,
+     "mean_minutes": 12.31,
+     "share_within_5": 0.1859,
+     "share_within_10": 0.5972,
+     "share_within_15": 0.8598
+    },
+    "北投區": {
+     "population": 233970,
+     "mean_minutes": 11.98,
+     "share_within_5": 0.1473,
+     "share_within_10": 0.5276,
+     "share_within_15": 0.8115
+    }
+   }
+  },
+  {
+   "destinations": "refuge_with_osm_parks",
+   "origins": "all_nodes",
+   "speed": "walking",
+   "speed_mps": 1.2,
+   "city": {
+    "population": 2418066,
+    "unreachable_population": 0,
+    "mean_minutes": 5.75,
+    "median_minutes": 4.31,
+    "p95_minutes": 15.27,
+    "share_within_5": 0.605,
+    "share_within_10": 0.9009,
+    "share_within_15": 0.9491
+   },
+   "districts": {
+    "松山區": {
+     "population": 185603,
+     "mean_minutes": 3.94,
+     "share_within_5": 0.742,
+     "share_within_10": 0.9801,
+     "share_within_15": 0.9878
+    },
+    "信義區": {
+     "population": 199142,
+     "mean_minutes": 4.52,
+     "share_within_5": 0.744,
+     "share_within_10": 0.9242,
+     "share_within_15": 0.9626
+    },
+    "大安區": {
+     "population": 279535,
+     "mean_minutes": 3.93,
+     "share_within_5": 0.7366,
+     "share_within_10": 0.9935,
+     "share_within_15": 1.0
+    },
+    "中山區": {
+     "population": 210371,
+     "mean_minutes": 3.92,
+     "share_within_5": 0.7816,
+     "share_within_10": 0.9689,
+     "share_within_15": 0.9918
+    },
+    "中正區": {
+     "population": 142557,
+     "mean_minutes": 5.41,
+     "share_within_5": 0.4922,
+     "share_within_10": 0.9635,
+     "share_within_15": 0.998
+    },
+    "大同區": {
+     "population": 115611,
+     "mean_minutes": 4.05,
+     "share_within_5": 0.7171,
+     "share_within_10": 0.9835,
+     "share_within_15": 1.0
+    },
+    "萬華區": {
+     "population": 167057,
+     "mean_minutes": 5.32,
+     "share_within_5": 0.568,
+     "share_within_10": 0.9498,
+     "share_within_15": 0.9875
+    },
+    "文山區": {
+     "population": 252020,
+     "mean_minutes": 6.8,
+     "share_within_5": 0.5563,
+     "share_within_10": 0.8572,
+     "share_within_15": 0.9224
+    },
+    "南港區": {
+     "population": 111382,
+     "mean_minutes": 8.55,
+     "share_within_5": 0.5568,
+     "share_within_10": 0.8182,
+     "share_within_15": 0.8726
+    },
+    "內湖區": {
+     "population": 265417,
+     "mean_minutes": 6.83,
+     "share_within_5": 0.5023,
+     "share_within_10": 0.848,
+     "share_within_15": 0.9169
+    },
+    "士林區": {
+     "population": 255401,
+     "mean_minutes": 7.36,
+     "share_within_5": 0.4692,
+     "share_within_10": 0.8431,
+     "share_within_15": 0.899
+    },
+    "北投區": {
+     "population": 233970,
+     "mean_minutes": 7.94,
+     "share_within_5": 0.4415,
+     "share_within_10": 0.7418,
+     "share_within_15": 0.8814
+    }
+   }
+  },
+  {
+   "destinations": "refuge_with_osm_parks",
+   "origins": "all_nodes",
+   "speed": "slow",
+   "speed_mps": 0.7,
+   "city": {
+    "population": 2418066,
+    "unreachable_population": 0,
+    "mean_minutes": 9.85,
+    "median_minutes": 7.4,
+    "p95_minutes": 26.18,
+    "share_within_5": 0.2511,
+    "share_within_10": 0.7029,
+    "share_within_15": 0.8685
+   },
+   "districts": {
+    "松山區": {
+     "population": 185603,
+     "mean_minutes": 6.75,
+     "share_within_5": 0.374,
+     "share_within_10": 0.8683,
+     "share_within_15": 0.9642
+    },
+    "信義區": {
+     "population": 199142,
+     "mean_minutes": 7.74,
+     "share_within_5": 0.3322,
+     "share_within_10": 0.8483,
+     "share_within_15": 0.9128
+    },
+    "大安區": {
+     "population": 279535,
+     "mean_minutes": 6.74,
+     "share_within_5": 0.3268,
+     "share_within_10": 0.8396,
+     "share_within_15": 0.9908
+    },
+    "中山區": {
+     "population": 210371,
+     "mean_minutes": 6.73,
+     "share_within_5": 0.3287,
+     "share_within_10": 0.8734,
+     "share_within_15": 0.9647
+    },
+    "中正區": {
+     "population": 142557,
+     "mean_minutes": 9.27,
+     "share_within_5": 0.1553,
+     "share_within_10": 0.5739,
+     "share_within_15": 0.8955
+    },
+    "大同區": {
+     "population": 115611,
+     "mean_minutes": 6.94,
+     "share_within_5": 0.2494,
+     "share_within_10": 0.8561,
+     "share_within_15": 0.9812
+    },
+    "萬華區": {
+     "population": 167057,
+     "mean_minutes": 9.12,
+     "share_within_5": 0.1857,
+     "share_within_10": 0.679,
+     "share_within_15": 0.8986
+    },
+    "文山區": {
+     "population": 252020,
+     "mean_minutes": 11.66,
+     "share_within_5": 0.2279,
+     "share_within_10": 0.641,
+     "share_within_15": 0.8019
+    },
+    "南港區": {
+     "population": 111382,
+     "mean_minutes": 14.66,
+     "share_within_5": 0.2711,
+     "share_within_10": 0.6481,
+     "share_within_15": 0.7833
+    },
+    "內湖區": {
+     "population": 265417,
+     "mean_minutes": 11.7,
+     "share_within_5": 0.1797,
+     "share_within_10": 0.5923,
+     "share_within_15": 0.7908
+    },
+    "士林區": {
+     "population": 255401,
+     "mean_minutes": 12.62,
+     "share_within_5": 0.1888,
+     "share_within_10": 0.5664,
+     "share_within_15": 0.8055
+    },
+    "北投區": {
+     "population": 233970,
+     "mean_minutes": 13.62,
+     "share_within_5": 0.1949,
+     "share_within_10": 0.5187,
+     "share_within_15": 0.6986
+    }
+   }
+  },
+  {
+   "destinations": "refuge_with_osm_parks_all",
+   "origins": "residential",
+   "speed": "walking",
+   "speed_mps": 1.2,
+   "city": {
+    "population": 2418066,
+    "unreachable_population": 0,
+    "mean_minutes": 4.61,
+    "median_minutes": 3.9,
+    "p95_minutes": 9.14,
+    "share_within_5": 0.6958,
+    "share_within_10": 0.9596,
+    "share_within_15": 0.9795
+   },
+   "districts": {
+    "松山區": {
+     "population": 185603,
+     "mean_minutes": 3.67,
+     "share_within_5": 0.8118,
+     "share_within_10": 0.9846,
+     "share_within_15": 0.9923
+    },
+    "信義區": {
+     "population": 199142,
+     "mean_minutes": 3.71,
+     "share_within_5": 0.822,
+     "share_within_10": 0.9799,
+     "share_within_15": 0.9919
+    },
+    "大安區": {
+     "population": 279535,
+     "mean_minutes": 3.7,
+     "share_within_5": 0.8246,
+     "share_within_10": 0.9928,
+     "share_within_15": 1.0
+    },
+    "中山區": {
+     "population": 210371,
+     "mean_minutes": 3.68,
+     "share_within_5": 0.8025,
+     "share_within_10": 0.9837,
+     "share_within_15": 0.9918
+    },
+    "中正區": {
+     "population": 142557,
+     "mean_minutes": 5.16,
+     "share_within_5": 0.4702,
+     "share_within_10": 1.0,
+     "share_within_15": 1.0
+    },
+    "大同區": {
+     "population": 115611,
+     "mean_minutes": 3.79,
+     "share_within_5": 0.8037,
+     "share_within_10": 0.9908,
+     "share_within_15": 1.0
+    },
+    "萬華區": {
+     "population": 167057,
+     "mean_minutes": 5.14,
+     "share_within_5": 0.5583,
+     "share_within_10": 0.9758,
+     "share_within_15": 0.99
+    },
+    "文山區": {
+     "population": 252020,
+     "mean_minutes": 4.54,
+     "share_within_5": 0.664,
+     "share_within_10": 0.959,
+     "share_within_15": 0.987
+    },
+    "南港區": {
+     "population": 111382,
+     "mean_minutes": 3.56,
+     "share_within_5": 0.8309,
+     "share_within_10": 0.9808,
+     "share_within_15": 1.0
+    },
+    "內湖區": {
+     "population": 265417,
+     "mean_minutes": 4.23,
+     "share_within_5": 0.6934,
+     "share_within_10": 0.9888,
+     "share_within_15": 1.0
+    },
+    "士林區": {
+     "population": 255401,
+     "mean_minutes": 7.13,
+     "share_within_5": 0.5181,
+     "share_within_10": 0.8794,
+     "share_within_15": 0.9107
+    },
+    "北投區": {
+     "population": 233970,
+     "mean_minutes": 6.03,
+     "share_within_5": 0.5954,
+     "share_within_10": 0.8542,
+     "share_within_15": 0.9272
+    }
+   }
+  },
+  {
+   "destinations": "refuge_with_osm_parks_all",
+   "origins": "residential",
+   "speed": "slow",
+   "speed_mps": 0.7,
+   "city": {
+    "population": 2418066,
+    "unreachable_population": 0,
+    "mean_minutes": 7.91,
+    "median_minutes": 6.69,
+    "p95_minutes": 15.67,
+    "share_within_5": 0.2913,
+    "share_within_10": 0.794,
+    "share_within_15": 0.9448
+   },
+   "districts": {
+    "松山區": {
+     "population": 185603,
+     "mean_minutes": 6.28,
+     "share_within_5": 0.3657,
+     "share_within_10": 0.9168,
+     "share_within_15": 0.9846
+    },
+    "信義區": {
+     "population": 199142,
+     "mean_minutes": 6.36,
+     "share_within_5": 0.3929,
+     "share_within_10": 0.8948,
+     "share_within_15": 0.9744
+    },
+    "大安區": {
+     "population": 279535,
+     "mean_minutes": 6.34,
+     "share_within_5": 0.3361,
+     "share_within_10": 0.8889,
+     "share_within_15": 0.99
+    },
+    "中山區": {
+     "population": 210371,
+     "mean_minutes": 6.31,
+     "share_within_5": 0.3561,
+     "share_within_10": 0.9113,
+     "share_within_15": 0.9795
+    },
+    "中正區": {
+     "population": 142557,
+     "mean_minutes": 8.85,
+     "share_within_5": 0.1471,
+     "share_within_10": 0.6079,
+     "share_within_15": 0.9708
+    },
+    "大同區": {
+     "population": 115611,
+     "mean_minutes": 6.5,
+     "share_within_5": 0.2673,
+     "share_within_10": 0.9381,
+     "share_within_15": 0.9908
+    },
+    "萬華區": {
+     "population": 167057,
+     "mean_minutes": 8.81,
+     "share_within_5": 0.162,
+     "share_within_10": 0.6791,
+     "share_within_15": 0.9437
+    },
+    "文山區": {
+     "population": 252020,
+     "mean_minutes": 7.77,
+     "share_within_5": 0.2689,
+     "share_within_10": 0.821,
+     "share_within_15": 0.9429
+    },
+    "南港區": {
+     "population": 111382,
+     "mean_minutes": 6.1,
+     "share_within_5": 0.4321,
+     "share_within_10": 0.8703,
+     "share_within_15": 0.9808
+    },
+    "內湖區": {
+     "population": 265417,
+     "mean_minutes": 7.26,
+     "share_within_5": 0.3081,
+     "share_within_10": 0.7928,
+     "share_within_15": 0.9567
+    },
+    "士林區": {
+     "population": 255401,
+     "mean_minutes": 12.23,
+     "share_within_5": 0.1964,
+     "share_within_10": 0.6034,
+     "share_within_15": 0.8608
+    },
+    "北投區": {
+     "population": 233970,
+     "mean_minutes": 10.34,
+     "share_within_5": 0.2673,
+     "share_within_10": 0.6603,
+     "share_within_15": 0.8275
+    }
+   }
+  },
+  {
+   "destinations": "refuge_with_osm_parks_all",
+   "origins": "all_nodes",
+   "speed": "walking",
+   "speed_mps": 1.2,
+   "city": {
+    "population": 2418066,
+    "unreachable_population": 0,
+    "mean_minutes": 5.48,
+    "median_minutes": 4.01,
+    "p95_minutes": 14.72,
+    "share_within_5": 0.645,
+    "share_within_10": 0.907,
+    "share_within_15": 0.9508
+   },
+   "districts": {
+    "松山區": {
+     "population": 185603,
+     "mean_minutes": 3.73,
+     "share_within_5": 0.787,
+     "share_within_10": 0.9801,
+     "share_within_15": 0.9878
+    },
+    "信義區": {
+     "population": 199142,
+     "mean_minutes": 4.35,
+     "share_within_5": 0.7679,
+     "share_within_10": 0.9242,
+     "share_within_15": 0.9666
+    },
+    "大安區": {
+     "population": 279535,
+     "mean_minutes": 3.69,
+     "share_within_5": 0.7871,
+     "share_within_10": 0.9935,
+     "share_within_15": 1.0
+    },
+    "中山區": {
+     "population": 210371,
+     "mean_minutes": 3.89,
+     "share_within_5": 0.7926,
+     "share_within_10": 0.9689,
+     "share_within_15": 0.9918
+    },
+    "中正區": {
+     "population": 142557,
+     "mean_minutes": 4.87,
+     "share_within_5": 0.5875,
+     "share_within_10": 0.9955,
+     "share_within_15": 0.998
+    },
+    "大同區": {
+     "population": 115611,
+     "mean_minutes": 3.73,
+     "share_within_5": 0.7861,
+     "share_within_10": 0.9835,
+     "share_within_15": 1.0
+    },
+    "萬華區": {
+     "population": 167057,
+     "mean_minutes": 5.2,
+     "share_within_5": 0.5751,
+     "share_within_10": 0.9629,
+     "share_within_15": 0.9875
+    },
+    "文山區": {
+     "population": 252020,
+     "mean_minutes": 6.63,
+     "share_within_5": 0.575,
+     "share_within_10": 0.8642,
+     "share_within_15": 0.9224
+    },
+    "南港區": {
+     "population": 111382,
+     "mean_minutes": 7.95,
+     "share_within_5": 0.6169,
+     "share_within_10": 0.8228,
+     "share_within_15": 0.8726
+    },
+    "內湖區": {
+     "population": 265417,
+     "mean_minutes": 6.69,
+     "share_within_5": 0.5099,
+     "share_within_10": 0.8524,
+     "share_within_15": 0.9169
+    },
+    "士林區": {
+     "population": 255401,
+     "mean_minutes": 7.31,
+     "share_within_5": 0.4753,
+     "share_within_10": 0.8453,
+     "share_within_15": 0.899
+    },
+    "北投區": {
+     "population": 233970,
+     "mean_minutes": 7.03,
+     "share_within_5": 0.5677,
+     "share_within_10": 0.7594,
+     "share_within_15": 0.8962
+    }
+   }
+  },
+  {
+   "destinations": "refuge_with_osm_parks_all",
+   "origins": "all_nodes",
+   "speed": "slow",
+   "speed_mps": 0.7,
+   "city": {
+    "population": 2418066,
+    "unreachable_population": 0,
+    "mean_minutes": 9.39,
+    "median_minutes": 6.87,
+    "p95_minutes": 25.23,
+    "share_within_5": 0.2869,
+    "share_within_10": 0.7373,
+    "share_within_15": 0.8798
+   },
+   "districts": {
+    "松山區": {
+     "population": 185603,
+     "mean_minutes": 6.4,
+     "share_within_5": 0.3997,
+     "share_within_10": 0.8952,
+     "share_within_15": 0.9726
+    },
+    "信義區": {
+     "population": 199142,
+     "mean_minutes": 7.46,
+     "share_within_5": 0.3644,
+     "share_within_10": 0.8619,
+     "share_within_15": 0.9128
+    },
+    "大安區": {
+     "population": 279535,
+     "mean_minutes": 6.32,
+     "share_within_5": 0.3853,
+     "share_within_10": 0.8738,
+     "share_within_15": 0.9908
+    },
+    "中山區": {
+     "population": 210371,
+     "mean_minutes": 6.66,
+     "share_within_5": 0.3378,
+     "share_within_10": 0.8773,
+     "share_within_15": 0.9647
+    },
+    "中正區": {
+     "population": 142557,
+     "mean_minutes": 8.34,
+     "share_within_5": 0.1841,
+     "share_within_10": 0.672,
+     "share_within_15": 0.9501
+    },
+    "大同區": {
+     "population": 115611,
+     "mean_minutes": 6.39,
+     "share_within_5": 0.3048,
+     "share_within_10": 0.9156,
+     "share_within_15": 0.9812
+    },
+    "萬華區": {
+     "population": 167057,
+     "mean_minutes": 8.91,
+     "share_within_5": 0.1857,
+     "share_within_10": 0.6935,
+     "share_within_15": 0.9325
+    },
+    "文山區": {
+     "population": 252020,
+     "mean_minutes": 11.37,
+     "share_within_5": 0.2469,
+     "share_within_10": 0.6698,
+     "share_within_15": 0.8114
+    },
+    "南港區": {
+     "population": 111382,
+     "mean_minutes": 13.62,
+     "share_within_5": 0.3476,
+     "share_within_10": 0.6859,
+     "share_within_15": 0.7958
+    },
+    "內湖區": {
+     "population": 265417,
+     "mean_minutes": 11.47,
+     "share_within_5": 0.2008,
+     "share_within_10": 0.6085,
+     "share_within_15": 0.7963
+    },
+    "士林區": {
+     "population": 255401,
+     "mean_minutes": 12.53,
+     "share_within_5": 0.2014,
+     "share_within_10": 0.5749,
+     "share_within_15": 0.8088
+    },
+    "北投區": {
+     "population": 233970,
+     "mean_minutes": 12.05,
+     "share_within_5": 0.299,
+     "share_within_10": 0.6207,
+     "share_within_15": 0.7242
+    }
+   }
   }
  ],
  "farthest_villages_base": [
@@ -1145,6 +1979,7 @@
   "戶籍人口平均分到居住起點；不是日間人口，也不是實際避難人數。",
   "目的地座標多半是場所或公園中心，不是入口；步行終點是附近路網節點。",
   "不考慮震後道路受損、擁擠與排隊；慢速 0.7 m/s 只是敏感度。",
-  "學校操場情境假設操場可當空曠處，沒有查證。"
+  "學校操場情境假設操場可當空曠處，沒有查證。",
+  "OSM 公園情境假設名冊外的公園可當空曠處，沒有查證；目的地是公園面內的代表點，不是入口。"
  ]
 }
