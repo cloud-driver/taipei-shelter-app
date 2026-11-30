@@ -76,6 +76,9 @@ from .security import (
     verify_password,
 )
 from .simulation import experiment
+from .v1_auth import GoogleVerifier, make_current_session
+from .v1_auth import make_router as make_auth_router
+from .v1_navigation import make_router as make_navigation_router
 
 ROOT = Path(__file__).resolve().parent.parent
 logger = logging.getLogger('anxing')
@@ -141,7 +144,9 @@ def public_allocation(row, conn):
     return result
 
 
-def create_app(db_path=None, admin_token=None, public_data_dir=None):
+def create_app(
+    db_path=None, admin_token=None, public_data_dir=None, google_verifier=None, clock=None
+):
     db = Database(db_path or DATA_DIR / 'shelter.sqlite3')
     secret = admin_token or admin_secret(DATA_DIR)
     dummy = password_hash('synthetic-dummy-password')
@@ -214,9 +219,12 @@ def create_app(db_path=None, admin_token=None, public_data_dir=None):
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
+        errors = exc.errors()
+        if is_v1(request.url.path) and any(error['type'] == 'json_invalid' for error in errors):
+            return api_error_response(request_id_of(request), ApiError(400, '無法讀取 JSON。'))
         # Never echo passwords, tokens, or an entire sensitive input in validation responses.
         fields = [
-            {'field': '.'.join(str(x) for x in e['loc']), 'message': e['msg']} for e in exc.errors()
+            {'field': '.'.join(str(x) for x in e['loc']), 'message': e['msg']} for e in errors
         ]
         if is_v1(request.url.path):
             return error_response(
@@ -971,9 +979,24 @@ def create_app(db_path=None, admin_token=None, public_data_dir=None):
 
     app.include_router(make_router(public_repository, db, rate_attempt))
     # /api/v1 (B0): shared pieces later v1 endpoints use for writes and paging.
-    app.state.idempotency = Idempotency(db)
+    clock = clock or time.time
+    app.state.idempotency = Idempotency(db, clock)
     app.state.cursors = CursorCodec(hashlib.sha256(('cursor:' + secret).encode()).digest())
     app.include_router(make_v1_router(db, str(public_repository.directory)))
+    # B1: Google sign-in. Without configured client IDs, sign-in answers 503 (never a guest).
+    if google_verifier is None:
+        client_ids = [
+            c.strip()
+            for c in os.environ.get('SHELTER_GOOGLE_CLIENT_IDS', '').split(',')
+            if c.strip()
+        ]
+        google_verifier = GoogleVerifier(client_ids) if client_ids else None
+    app.include_router(make_auth_router(db, google_verifier, app.state.cursors, clock))
+    app.include_router(
+        make_navigation_router(
+            db, public_repository, make_current_session(db, clock), clock, in_taipei
+        )
+    )
     app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
     return app
 

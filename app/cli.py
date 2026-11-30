@@ -8,6 +8,8 @@ Usage::
     python -m app.cli import-data data/demo.json      # only into an empty data directory
     python -m app.cli backup backup.sqlite3
     python -m app.cli prune                           # apply the 30-day retention policy
+    python -m app.cli v1-grant-admin <google-sub>     # first /api/v1 admin (verified Google sub)
+    python -m app.cli v1-drill-event --title ... --starts-at ... --ends-at ... --district 大安區
 
 The data directory is ``$SHELTER_DATA_DIR`` (default: ``.local/`` in the project root).
 """
@@ -28,6 +30,7 @@ from .db import Database, admin_secret, bump_revision
 
 RETENTION_DAYS = 30
 RATE_LIMIT_RETENTION = 24 * 3600
+ROUTE_RETENTION_SECONDS = 24 * 3600
 
 
 def data_directory() -> Path:
@@ -104,6 +107,34 @@ def cmd_backup(args, directory):
     print(output.resolve())
 
 
+def _prune_v1_route_data(conn, now):
+    tables = {
+        row['name']
+        for row in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' "
+            "AND name IN ('idempotency_keys', 'v1_routes')"
+        )
+    }
+    if 'idempotency_keys' in tables:
+        conn.execute('DELETE FROM idempotency_keys WHERE expires_at<=?', (now,))
+    if 'v1_routes' not in tables:
+        return
+
+    cutoff = now - ROUTE_RETENTION_SECONDS
+    events_due = 'SELECT event_id FROM v1_drill_events WHERE ends_at<=?'
+    if 'idempotency_keys' in tables:
+        conn.execute(
+            "DELETE FROM idempotency_keys WHERE path='/api/v1/routes' "
+            "AND CASE WHEN json_valid(body) THEN json_extract(body, '$.route_id') END IN "
+            f'(SELECT route_id FROM v1_routes WHERE event_id IN ({events_due}))',
+            (cutoff,),
+        )
+    conn.execute(
+        f'UPDATE v1_routes SET payload=NULL WHERE payload IS NOT NULL AND event_id IN ({events_due})',
+        (cutoff,),
+    )
+
+
 def prune(db: Database, now: float | None = None) -> dict:
     """Apply the retention policy. Confirmed road closures are never cleared here."""
     now = time.time() if now is None else now
@@ -131,6 +162,15 @@ def prune(db: Database, now: float | None = None) -> dict:
             "AND id NOT IN (SELECT owner_id FROM allocations WHERE status='arrived')",
             (cutoff,),
         )
+        if conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='v1_retired_refresh'"
+        ).fetchone():
+            conn.execute(
+                'DELETE FROM v1_retired_refresh WHERE session_id IN '
+                '(SELECT session_id FROM v1_sessions WHERE expires_at<=?)',
+                (now,),
+            )
+        _prune_v1_route_data(conn, now)
     return {
         'deleted_inactive_allocations': deleted,
         'redacted_reports': redacted,
@@ -142,7 +182,35 @@ def cmd_prune(args, directory):
     print(json.dumps(prune(open_database(directory))))
 
 
+def cmd_v1_grant_admin(args, directory):
+    from .v1_auth import create_tables, grant_admin
+
+    db = open_database(directory)
+    create_tables(db)
+    print(json.dumps(grant_admin(db, args.google_sub), ensure_ascii=False))
+
+
+def cmd_v1_drill_event(args, directory):
+    from .api_v1 import ApiError
+    from .public_map import PublicRepository
+    from .v1_navigation import create_drill_event, create_tables
+
+    default = Path(__file__).resolve().parent.parent / 'data/public'
+    repository = PublicRepository(os.environ.get('SHELTER_PUBLIC_DATA_DIR', default))
+    db = open_database(directory)
+    create_tables(db)
+    try:
+        event = create_drill_event(
+            db, repository, args.title, args.starts_at, args.ends_at, args.district, args.shelter_id
+        )
+    except ApiError as error:
+        raise ValueError(error.message) from error
+    print(json.dumps(event, ensure_ascii=False))
+
+
 def build_parser() -> argparse.ArgumentParser:
+    from .public_data import DISTRICTS
+
     parser = argparse.ArgumentParser(description='安行本機演練後端管理')
     sub = parser.add_subparsers(dest='command', required=True)
 
@@ -157,7 +225,21 @@ def build_parser() -> argparse.ArgumentParser:
     command('validate-data', cmd_validate_data, '驗證標準化資料與拓撲', 'path')
     command('import-data', cmd_import_data, '匯入新資料；僅允許無導航／災情紀錄的資料庫', 'path')
     command('backup', cmd_backup, '以 SQLite backup API 產生一致備份', 'output')
-    command('prune', cmd_prune, '刪除30天前已結束導航及去識別過期災情內容；封閉狀態保留')
+    command('prune', cmd_prune, '清理過期導航、災情內容與重送紀錄；封閉狀態保留')
+    command(
+        'v1-grant-admin',
+        cmd_v1_grant_admin,
+        '把已核實的 Google sub 設為 /api/v1 有效管理員（部署端初始化）',
+        'google_sub',
+    )
+    drill = sub.add_parser('v1-drill-event', help='建立 /api/v1 演練事件')
+    drill.add_argument('--title', required=True)
+    drill.add_argument('--starts-at', required=True)
+    drill.add_argument('--ends-at', required=True)
+    places = drill.add_mutually_exclusive_group(required=True)
+    places.add_argument('--district', action='append', choices=DISTRICTS)
+    places.add_argument('--shelter-id', action='append')
+    drill.set_defaults(handler=cmd_v1_drill_event)
     return parser
 
 

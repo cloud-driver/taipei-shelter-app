@@ -5,5 +5,9 @@ umask 077
 if [[ ! -x .venv/bin/python ]]; then
   "${PYTHON_BIN:-python3}" -m venv .venv
 fi
-.venv/bin/python -m pip install -r requirements-dev.txt
+if command -v uv >/dev/null 2>&1; then
+  uv sync --locked
+else
+  .venv/bin/python -m pip install -r requirements-dev.txt
+fi
 exec .venv/bin/python -m pytest -q "$@"

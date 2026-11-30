@@ -16,19 +16,24 @@ jobs:
         python-version: ['3.11', '3.12']
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
+          version: '0.13.6'
           python-version: ${{ matrix.python-version }}
-          cache: pip
-          cache-dependency-path: requirements-dev.txt
-      - name: Install dependencies
-        run: python -m pip install -r requirements-dev.txt
+          enable-cache: true
+      - name: Install dependencies (locked)
+        run: uv sync --locked
+      - name: requirements*.txt match uv.lock
+        run: |
+          uv export --frozen --no-hashes --no-dev -o requirements.txt
+          uv export --frozen --no-hashes -o requirements-dev.txt
+          git diff --exit-code requirements.txt requirements-dev.txt
       - name: Lint
         run: |
-          ruff check .
-          ruff format --check .
+          uv run ruff check .
+          uv run ruff format --check .
       - name: Test
-        run: python -m pytest
+        run: uv run pytest
 
   frontend:
     runs-on: ubuntu-latest

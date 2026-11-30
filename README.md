@@ -103,12 +103,27 @@ cd taipei-shelter
 | `app/daan_experiment.py` | W4：A／B／C 策略套用大安區真實路網與名冊容量 |
 | `app/card.py` | 地震避難卡資料（`POST /api/card`，頁面 `/card`） |
 | `app/api_v1.py` | App 用新版 API 骨架（`/api/v1`）：錯誤格式、`Idempotency-Key`、分頁游標、健康檢查；契約見 `docs/api/` |
+| `app/v1_auth.py` | App 的 Google 登入、工作階段與管理員權限 |
+| `app/v1_navigation.py` | App 的演練事件、名冊場所分頁、步行算路與本人路線查詢 |
 | `static/` | 原生 HTML/CSS/JS 前端（`vendor/` 為 Leaflet） |
 | `scripts/` | 公開資料同步與快照建置、里人口核對與地圖、HTTP smoke 測試 |
 | `data/public/` | 官方名冊與 OSM 路網快照、`population/` 里人口與里界；`data/demo.json` 為合成演練資料 |
 | `docs/` | 規劃（`ROADMAP.md`）、情境定義（`SCENARIOS.md`）、週報（`weekly/`）、對外聯繫草稿（`outreach/`） |
 | `tests/` | pytest 測試 |
 | `deploy/`、`Dockerfile` | systemd、Nginx、容器部署範例 |
+
+## 依賴管理（uv）
+
+Python 依賴由 [uv](https://docs.astral.sh/uv/) 管理：版本寫在 `pyproject.toml`，鎖定在 `uv.lock`。
+
+```bash
+uv sync                      # 依 uv.lock 安裝到 .venv（含開發工具）
+uv add --bounds exact 套件名  # 新增依賴並更新 uv.lock
+uv export --frozen --no-hashes --no-dev -o requirements.txt
+uv export --frozen --no-hashes -o requirements-dev.txt
+```
+
+`requirements.txt`、`requirements-dev.txt` 由 `uv export` 產生，給 Dockerfile、Debian 部署與沒有 uv 的環境用 pip 安裝；**不要手動編輯**，CI 會檢查它們和 `uv.lock` 一致。
 
 ## 測試與驗證
 
@@ -127,7 +142,7 @@ cd taipei-shelter
 npx prettier@3.3.3 --check "static/*.{js,html,css}"
 ```
 
-推送到 GitHub 後，`.github/workflows/ci.yml` 會在 Python 3.11／3.12 自動執行 lint 與全部測試。
+推送到 GitHub 後，`.github/workflows/ci.yml` 會在 Python 3.11／3.12 以 `uv sync --locked` 安裝，檢查 requirements 檔與 `uv.lock` 一致，再執行 lint 與全部測試。
 
 測試使用暫存資料庫，不刪除目前展示資料。`/test` 與 HTTP smoke 會建立獨立訪客、臨時配置，再取消／登出清理；若現有容量已滿或路網全部封閉，會如實失敗。實測紀錄見 `TEST_REPORT.md`。
 

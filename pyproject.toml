@@ -4,6 +4,26 @@ version = "2.0.0"
 description = "安行 ANXING：臺北官方避難名冊、OSM 步行導航與震後避難分流演練原型"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.136.1",
+    "uvicorn==0.46.0",
+    "pydantic==2.13.4",
+    "pillow==12.3.0",
+    "starlette==1.0.0",
+    "anyio==4.13.0",
+    "pyjwt[crypto]==2.15.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx==0.28.1",
+    "pytest==9.0.3",
+    "ruff==0.14.5",
+]
+
+[tool.uv]
+# The app is run from the repository (uvicorn app.main:app_factory), not installed as a package.
+package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

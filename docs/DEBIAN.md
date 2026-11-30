@@ -36,6 +36,8 @@ curl --fail 'http://127.0.0.1:8765/api/public/catalog?kind=earthquake&district=%
 
 資料更新請在副本執行 `scripts/sync_public_data.py` 與建置、測試後再替換整個快照；替換後重新啟動服務，避免混用不同版本的名冊與路網。詳見 `PUBLIC_DATA.md`。
 
+演練進行中請保留原有的 `data/public/`，等演練結束再替換。演練開始後固定名冊及路網版本，若部署載入的版本不符，`GET /api/v1/shelters` 和 `POST /api/v1/routes` 會回 503，`details` 列出演練指定與目前載入的版本。
+
 `StateDirectory` 與 `ReadWritePaths` 只允許服務寫入 `/var/lib/taipei-shelter`。服務以 `anxing` 執行，程式碼由 root 管理，金鑰自動產生於資料目錄，不需硬編碼。
 
 管理金鑰：
@@ -44,6 +46,34 @@ curl --fail 'http://127.0.0.1:8765/api/public/catalog?kind=earthquake&district=%
 sudo -u anxing env SHELTER_DATA_DIR=/var/lib/taipei-shelter \
   /opt/taipei-shelter/.venv/bin/python -m app.cli admin-token
 ```
+
+## App 的 Google 登入與首位管理員
+
+在 `/etc/taipei-shelter.env` 設定 `SHELTER_GOOGLE_CLIENT_IDS`，填入後端允許的 OAuth Client ID。多個 ID 用逗號分隔。修改後重啟服務。未設定時，格式有效的 `POST /api/v1/auth/google` 請求會收到 HTTP 503 `SERVICE_UNAVAILABLE`。
+
+部署人員先核實首位管理員的 Google `sub`，再執行 `python -m app.cli v1-grant-admin <google-sub>`。從專案目錄以服務帳號執行下列命令，並將範例中的 `<google-sub>` 換成已核實的值。命令會寫入與服務相同的 SQLite 資料庫。
+
+```bash
+cd /opt/taipei-shelter
+sudo -u anxing env SHELTER_DATA_DIR=/var/lib/taipei-shelter \
+  /opt/taipei-shelter/.venv/bin/python -m app.cli v1-grant-admin '<google-sub>'
+```
+
+## 建立 App 測試演練
+
+下列日期和時間為虛構範例。起訖使用 UTC 並以 `Z` 結尾。以服務帳號及服務使用的資料目錄執行 `v1-drill-event`；若服務另設 `SHELTER_PUBLIC_DATA_DIR`，命令也要指定同一快照目錄。
+
+```bash
+cd /opt/taipei-shelter
+sudo -u anxing env SHELTER_DATA_DIR=/var/lib/taipei-shelter \
+  /opt/taipei-shelter/.venv/bin/python -m app.cli v1-drill-event \
+  --title '測試用避難演練' \
+  --starts-at '2030-01-10T01:30:00Z' \
+  --ends-at '2030-01-10T05:00:00Z' \
+  --district 大安區
+```
+
+可重複指定 `--district`，或改用可重複的 `--shelter-id` 選名冊場所。命令會輸出演練 ID。演練期間可用 App 工作階段查詢 `GET /api/v1/events/active`。事件結束滿 24 小時後，下一次執行下方的 `prune` 會清除路線詳細內容及相關重送資料。
 
 ## 先在本機做測試
 
