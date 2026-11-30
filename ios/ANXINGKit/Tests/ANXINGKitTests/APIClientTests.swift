@@ -1,10 +1,11 @@
 import Foundation
 import Testing
-import ANXINGKit
+@testable import ANXINGKit
 
 private struct StubRequest: Sendable {
     let path: String
     let method: String?
+    let contentType: String?
     let authorization: String?
     let idempotencyKey: String?
     let body: Data?
@@ -12,6 +13,7 @@ private struct StubRequest: Sendable {
     init(_ request: URLRequest) {
         path = request.url?.path ?? ""
         method = request.httpMethod
+        contentType = request.value(forHTTPHeaderField: "Content-Type")
         authorization = request.value(forHTTPHeaderField: "Authorization")
         idempotencyKey = request.value(forHTTPHeaderField: "Idempotency-Key")
         if let body = request.httpBody {
@@ -67,7 +69,8 @@ private final class StubURLProtocol: URLProtocol, @unchecked Sendable {
     private var pending: Task<Void, Never>?
 
     override class func canInit(with request: URLRequest) -> Bool {
-        request.url?.host?.hasSuffix(".invalid") == true
+        guard let host = request.url?.host else { return false }
+        return host.hasSuffix(".invalid") || host == "oauth2.googleapis.com"
     }
 
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -111,18 +114,15 @@ private final class StubURLProtocol: URLProtocol, @unchecked Sendable {
     }
 }
 
-private struct StubClient {
-    let client: APIClient
-    private let urlSession: URLSession
+private struct StubSession {
+    let urlSession: URLSession
     private let host: String
 
-    init(store: any TokenStore, handler: @escaping StubHandler) throws {
-        host = "\(UUID().uuidString.lowercased()).invalid"
-        let url = try #require(URL(string: "https://\(host)/api/v1"))
+    init(host: String, handler: @escaping StubHandler) {
+        self.host = host
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [StubURLProtocol.self]
         urlSession = URLSession(configuration: configuration)
-        client = try APIClient(baseURL: url, urlSession: urlSession, tokenStore: store)
         StubURLProtocol.registrations.install(handler, host: host)
     }
 
@@ -130,6 +130,20 @@ private struct StubClient {
         urlSession.invalidateAndCancel()
         StubURLProtocol.registrations.remove(host: host)
     }
+}
+
+private struct StubClient {
+    let client: APIClient
+    private let transport: StubSession
+
+    init(store: any TokenStore, handler: @escaping StubHandler) throws {
+        let host = "\(UUID().uuidString.lowercased()).invalid"
+        let url = try #require(URL(string: "https://\(host)/api/v1"))
+        transport = StubSession(host: host, handler: handler)
+        client = try APIClient(baseURL: url, urlSession: transport.urlSession, tokenStore: store)
+    }
+
+    func close() { transport.close() }
 }
 
 private actor ReplySequence {
@@ -519,4 +533,87 @@ private actor ConcurrentRefreshReplies {
     #expect(results == ["REFRESH_INVALID", "REFRESH_INVALID"])
     #expect(await script.refreshCount == 1)
     #expect(store.load() == nil)
+}
+
+@Test func googleExchangerPostsEncodedFieldsAndReturnsOnlyIDToken() async throws {
+    let script = ReplySequence([
+        StubReply(200, Data(#"{"id_token":"id","access_token":"access","refresh_token":"refresh"}"#.utf8)),
+        StubReply(400, Data(#"{"error":"invalid_grant"}"#.utf8)),
+    ])
+    let transport = StubSession(host: "oauth2.googleapis.com") { await script.respond(to: $0) }
+    defer { transport.close() }
+    let configuration = try GoogleOAuthConfiguration(clientID: fixtureGoogleClientID)
+    let authorization = GoogleAuthorizationRequest(
+        configuration: configuration, verifier: rfc7636Verifier, state: "fixture-state"
+    )
+    let exchanger = GoogleTokenExchanger(urlSession: transport.urlSession)
+    #expect(try await exchanger.exchange(code: "a+/= b", for: authorization) == "id")
+    await #expect(throws: GoogleSignInError.tokenExchangeFailed(400, "invalid_grant")) {
+        try await exchanger.exchange(code: "another", for: authorization)
+    }
+
+    let requests = await script.requests
+    #expect(requests.map(\.path) == ["/token", "/token"])
+    #expect(requests.map(\.method) == ["POST", "POST"])
+    #expect(requests.map(\.contentType) == [
+        "application/x-www-form-urlencoded", "application/x-www-form-urlencoded",
+    ])
+    let body = try #require(requests.first?.body)
+    let fields = String(decoding: body, as: UTF8.self).split(separator: "&").map(String.init)
+    #expect(fields.count == 5)
+    #expect(Set(fields) == [
+        "client_id=\(configuration.clientID)",
+        "code=a%2B%2F%3D+b",
+        "code_verifier=\(rfc7636Verifier)",
+        "grant_type=authorization_code",
+        "redirect_uri=\(configuration.redirectScheme)%3A%2Foauth2redirect",
+    ])
+}
+
+@Test(.timeLimit(.minutes(1))) func authenticationStreamEmitsInitialStateAndSignInAndSignOut() async throws {
+    let script = ReplySequence([StubReply(200, try fixture("session")), StubReply(204, Data())])
+    let stub = try StubClient(store: InMemoryTokenStore()) { await script.respond(to: $0) }
+    defer { stub.close() }
+    let stream = await stub.client.authenticationStates()
+    var states = stream.makeAsyncIterator()
+    #expect(await states.next() == .signedOut)
+
+    let session = try await stub.client.signIn(model(GoogleLogin.self, "google-login"))
+    #expect(await states.next() == .signedIn(session.user))
+    let laterStream = await stub.client.authenticationStates()
+    var laterStates = laterStream.makeAsyncIterator()
+    #expect(await laterStates.next() == .signedIn(session.user))
+    try await stub.client.signOut()
+    #expect(await states.next() == .signedOut)
+    #expect(await laterStates.next() == .signedOut)
+}
+
+@Test(.timeLimit(.minutes(1))) func authenticationStreamEmitsAutomaticSignOut() async throws {
+    let session = try model(Session.self, "session")
+    let script = ReplySequence([try sessionError("AUTH_REQUIRED")])
+    let stub = try StubClient(store: InMemoryTokenStore(session)) { await script.respond(to: $0) }
+    defer { stub.close() }
+    let stream = await stub.client.authenticationStates()
+    var states = stream.makeAsyncIterator()
+    #expect(await states.next() == .signedIn(session.user))
+
+    let error = await #expect(throws: APIError.self) { try await stub.client.currentUser() }
+    #expect(error?.code == "AUTH_REQUIRED")
+    #expect(await states.next() == .signedOut)
+}
+
+@Test(.timeLimit(.minutes(1))) func clearingLocalSessionEmitsSignOutWithoutCallingTheServer() async throws {
+    let session = try model(Session.self, "session")
+    let script = ReplySequence([])
+    let store = InMemoryTokenStore(session)
+    let stub = try StubClient(store: store) { await script.respond(to: $0) }
+    defer { stub.close() }
+    let stream = await stub.client.authenticationStates()
+    var states = stream.makeAsyncIterator()
+    #expect(await states.next() == .signedIn(session.user))
+
+    try await stub.client.clearSession()
+    #expect(await states.next() == .signedOut)
+    #expect(store.load() == nil)
+    #expect(await script.requests.isEmpty)
 }

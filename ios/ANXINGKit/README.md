@@ -6,6 +6,8 @@
 
 - 建立 `APIClient` 時傳入含 `/api/v1` 的後端 Base URL。正式 App 可用 `KeychainTokenStore`，測試可注入 `InMemoryTokenStore` 及自訂 `URLSession`。
 - `DeviceIDProvider.deviceID()` 回傳可直接傳給 `GoogleLogin` 的 `UUID`。安裝 ID 以小寫字串儲存，讀到無效值時會重新產生。App 取得 Google ID token 後，組成 `GoogleLogin` 交給 `signIn`。
+- `GoogleOAuth` 使用系統瀏覽器和 OAuth PKCE，只要求 `openid` 權限。Google ID token 用於向後端登入，App 只保存後端工作階段憑證。
+- `APIClient.authenticationStates()` 回傳 `AsyncStream`。訂閱後會先收到目前的登入狀態，之後可接收登入、登出與自動登出的狀態變更。
 - 需登入的請求會自動帶 Bearer token。以目前 token 收到 401 `SESSION_EXPIRED` 時，共用一次刷新，成功後重試原請求一次。若同一工作階段已有其他請求完成刷新，舊 token 晚到的 401 `SESSION_EXPIRED` 或 `AUTH_REQUIRED` 會直接用新 token 重試一次。
 - 刷新收到 `REFRESH_INVALID`、目前 token 收到 401 `AUTH_REQUIRED`，或受保護請求收到 403 `ACCOUNT_DISABLED` 時，用戶端會自動切換成 `signedOut`、清除憑證並回傳原本的 `APIError`。403 `FORBIDDEN` 會保持登入。
 - `signOut()` 會嘗試以目前 token 通知伺服器，離線或伺服器回錯時仍會清除本機的登入工作階段與憑證。只有 `TokenStore.clear()` 失敗時會回傳該錯誤，記憶體中的工作階段仍會清除。
@@ -35,4 +37,4 @@ swift test
 
 ## 待完成
 
-Xcode App 專案、SwiftUI 畫面、Google 登入 SDK、實際 Google 帳號聯調及真機 Keychain 驗證留待 App 整合。
+實際 Google 登入待取得 iOS OAuth 用戶端 ID 後驗證，真機 Keychain 尚未測試。App 設定方式見 `ios/ANXING/README.md`。

@@ -1,0 +1,47 @@
+{
+  "route_id": "7cbd4486-dc72-4f1a-8616-8e44af268546",
+  "event_id": "5666f19d-0527-40c6-a120-7f717ed34666",
+  "shelter_id": "drill-shelter-01",
+  "shelter_name": "演練場所 A",
+  "graph_version": "osm-demo-20270111",
+  "routing_revision": 13,
+  "status": "reroute_required",
+  "reroute_reason": "road_closed",
+  "check_in_id": null,
+  "distance_m": 88.5,
+  "duration_seconds": 74,
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        121.5354,
+        25.0422
+      ],
+      [
+        121.5348,
+        25.0426
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "name": "演練步道",
+      "start": {
+        "lat": 25.0422,
+        "lon": 121.5354
+      },
+      "maneuver": "depart",
+      "distance_m": 88.5,
+      "edge_ids": [
+        "sample-edge-01"
+      ],
+      "has_stairs": false
+    }
+  ],
+  "warnings": [
+    "入口條件待查核。"
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "created_at": "2027-01-11T02:04:00Z",
+  "valid_until": "2027-01-11T03:04:00Z"
+}

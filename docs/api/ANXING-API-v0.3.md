@@ -54,7 +54,7 @@
 ## 第一人｜帳號、地震同步與推播
 
 - App 啟動先顯示 Google 登入，完成後才開啟功能頁。新版使用 `POST /auth/google` 建立登入，現有訪客 API 和表單從新版 App 的可用介面移除。下方端點使用安行工作階段。
-- App 產生並保存安裝專用的 `device_id`。Google 登入使用該平台的官方 SDK；後端驗證 Google ID token 的簽章、簽發者、受眾及效期，以 `sub` 對應安行 `user_id`。角色由後端配置。App 持有後端簽發的 access token 與 refresh token，並以系統安全儲存保存。[Google ID token 驗證](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)
+- App 產生並保存安裝專用的 `device_id`。App 以系統瀏覽器執行 Google OAuth（授權碼＋PKCE，只要求 `openid`）或該平台官方 SDK 取得 Google ID token，iOS 版採前者；後端驗證 Google ID token 的簽章、簽發者、受眾及效期，以 `sub` 對應安行 `user_id`。角色由後端配置。App 持有後端簽發的 access token 與 refresh token，並以系統安全儲存保存。[Google ID token 驗證](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)
 - 初版 access token 有效 **15 分鐘**，refresh token 有效至首次登入後 **30 天**。刷新時輪換 refresh token，維持原工作階段的到期時間。App 合併同時發生的刷新要求，刷新成功後重試原 API 一次，原操作的 idempotency key 保持相同。若已失去有效 refresh token，重新走 Google 登入。
 - 推播裝置限定綁定目前登入的安裝 ID。通知 token 變動時重新 PUT；使用者關閉權限時刪除註冊。登出撤銷該工作階段的兩種 token 並解除裝置推播。換帳號成功時，後端撤銷該裝置上舊帳號的工作階段與推播註冊。App 清除前一帳號的本機狀態。
 - 第一個管理員由部署端依已核實的 Google `sub` 初始化。既有管理員用 `GET /admin/users` 查詢帳號，用 `PATCH /admin/users/{user_id}/access` 設定角色 `member`／`admin` 與狀態 `active`／`disabled`。異動帶 `expected_version` 和理由。後端保留操作紀錄並撤銷受影響帳號的工作階段與推播註冊。最後一位有效管理員須保留，角色與狀態在交易內檢查。
@@ -219,7 +219,7 @@ GPS 半徑、擁擠門檻、評分期限、輪詢週期、道路權重和氣象�
 
 #### `POST /auth/google` · 用 Google 登入
 
-用官方登入 SDK 取得 Google ID token。後端驗證後建立或取得使用者，簽發綁定此安裝 ID 的 App 工作階段。
+用 Google OAuth（系統瀏覽器＋PKCE）或官方登入 SDK 取得 Google ID token。後端驗證後建立或取得使用者，簽發綁定此安裝 ID 的 App 工作階段。
 
 權限 **公開**
 

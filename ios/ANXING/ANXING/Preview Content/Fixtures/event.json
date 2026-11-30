@@ -1,0 +1,29 @@
+{
+  "event_id": "5666f19d-0527-40c6-a120-7f717ed34666",
+  "mode": "drill",
+  "title": "臺北市避難演練",
+  "starts_at": "2027-01-11T01:30:00Z",
+  "ends_at": "2027-01-11T05:00:00Z",
+  "graph_version": "osm-demo-20270111",
+  "catalog_version": "shelters-demo-20270111",
+  "routing_revision": 12,
+  "earthquake_id": null,
+  "notice": "演練中。路線與場所狀態為演練資料，不代表現場狀況。",
+  "policy": {
+    "crowd_level_5_threshold": 3,
+    "crowd_window_seconds": 900,
+    "rating_window_seconds": 1800,
+    "route_lifetime_seconds": 3600,
+    "congestion_ttl_seconds": 1800,
+    "congestion_multiplier": 2,
+    "route_poll_seconds": 15,
+    "road_congestion_high_multiplier": 2.5,
+    "road_congestion_reporter_threshold": 2,
+    "road_congestion_level_threshold": 4,
+    "arrival_radius_m": 75,
+    "departure_radius_m": 120,
+    "gps_max_accuracy_m": 30,
+    "gps_max_age_seconds": 60,
+    "gps_min_sample_gap_seconds": 5
+  }
+}

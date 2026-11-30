@@ -96,7 +96,7 @@
 | 官方名冊（419 收容、13 防災公園、22,443 防空）與 OSM 步行路網 | 已完成，防空設施已排除在震災導航外 |
 | 公開資料路線參考、OSM 無障礙標記 | 已完成 |
 | 合成路網容量演練：帳號、需求、分配、回報、審核、改道、A/B/C 實驗 | 已完成（合成資料） |
-| 測試與 CI | 本機 306 項 Python 測試通過，24 項 ANXINGKit 測試與 iOS Simulator 編譯通過；GitHub Actions 的 uv 設定尚未在 GitHub 驗證 |
+| 測試與 CI | 本機 306 項 Python 測試通過。32 項 ANXINGKit 測試通過。GitHub Actions 的 uv 設定尚未在 GitHub 驗證 |
 | 里人口（S4）與里界（S5） | W1 已完成匯入與核對（456 里，與官方總數一致）；供需分析 W2–W3 |
 | 立即避險目的地補座標 | W2 補上 21 處（人工審核 OSM），共 40 處；2 處仍無座標 |
 | 居住起點、捷運敏感度、正式版地圖 | W2 完成（見 `docs/weekly/W2.md`）；11/30 居住起點改用內政部一級發布區人口（見 `docs/weekly/W3.md`） |
@@ -106,10 +106,10 @@
 | 多語、易讀 | **未開始**（避難卡已有網頁原型，見上） |
 | App／後端 API 契約 | v0.3 已定（`docs/api/`，2026-11-30） |
 | 後端 `/api/v1` 骨架（B0） | 2026-11-30 完成（`app/api_v1.py`）：錯誤格式與 `request_id`、`Idempotency-Key`（寫入與結果同一交易、24 小時重送）、UTC 時間、簽章分頁游標、`GET /api/v1/health`；舊 `/api/` 不變。**還沒在 Debian 12 實機或容器跑過**（本機沒有 Docker） |
-| 後端 Google 登入（B1） | 已實作 Google ID token 驗證、工作階段與 token 輪換、登出、管理員初始化與角色管理。已用測試金鑰在本機驗證；尚未用實際 Google Client ID 驗證，CI 的 uv 設定也尚未在 GitHub 執行。見 `docs/weekly/W5.md` |
+| 後端 Google 登入（B1） | 已實作 Google ID token 驗證、工作階段與 token 輪換、登出、管理員初始化與角色管理。已用測試金鑰在本機驗證，12/1 也在模擬器以實際 Google iOS Client ID 登入成功；CI 的 uv 設定也尚未在 GitHub 執行。見 `docs/weekly/W5.md` |
 | 後端演練導航（B2） | 已完成演練 CLI、目前事件、場所分頁、路線建立／重算、本人路線查詢與保存期限清理。真實事件、開設狀態管理、報到、路況與推播待後續階段；iOS App 地圖畫面尚未實作。見 `docs/weekly/W6.md` |
-| iOS 核心套件（I1 部分） | 已完成 `ios/ANXINGKit/` 的 API 模型、用戶端、登入刷新、Keychain 儲存介面與安裝 UUID。Xcode App 專案、Google 登入 SDK、App 畫面及真機驗證待後續整合 |
-| iOS App、FCM 推播、氣象署地震同步 | 未開始，見「App 開發軌」 |
+| iOS App 骨架（I1） | 已實作 `ios/ANXING/` 的 SwiftUI 登入、演練首頁與場所清單，以系統瀏覽器和 OAuth PKCE 串接 Google 登入，並用 Keychain 保存後端工作階段。iOS Simulator 的 Debug（指定 iPhone 17 Pro）與 Release 建置通過，並在模擬器啟動 App，確認登入畫面與後端健康檢查。12/1 以實際 Google iOS Client ID 在模擬器登入成功，首頁正確顯示角色、「目前沒有進行中的演練」，建立本機測試演練後也列出大安區場所；真機尚未測試 |
+| FCM 推播、氣象署地震同步 | 未開始，見「App 開發軌」 |
 | PostGIS、正式部署 | 未開始，延後 |
 
 ## 階段一：課程交付（2026-11-30 → 2027-01-17，7 週）

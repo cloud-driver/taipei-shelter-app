@@ -21,3 +21,10 @@ node_modules/
 # Swift Package Manager
 ios/**/.build/
 ios/**/.swiftpm/
+
+# Xcode 本機設定
+ios/ANXING/Config/Local.xcconfig
+
+# Xcode 使用者狀態
+xcuserdata/
+*.xcuserstate

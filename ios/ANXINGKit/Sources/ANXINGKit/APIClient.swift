@@ -48,6 +48,7 @@ public actor APIClient {
     private var generation: UInt64 = 0
     private var refreshTask: Task<Session, any Swift.Error>?
     private var refreshFailure: (generation: UInt64, error: APIError)?
+    private var authenticationObservers: [UUID: AsyncStream<AuthenticationState>.Continuation] = [:]
 
     /// baseURL 應包含 /api/v1。
     public init(baseURL: URL, urlSession: URLSession = .shared, tokenStore: any TokenStore) throws {
@@ -60,6 +61,22 @@ public actor APIClient {
     public var authenticationState: AuthenticationState {
         if let session { return .signedIn(session.user) }
         return .signedOut
+    }
+
+    /// 每次呼叫都建立獨立訂閱，先回傳訂閱當下的狀態。
+    public func authenticationStates() -> AsyncStream<AuthenticationState> {
+        let id = UUID()
+        let (stream, continuation) = AsyncStream<AuthenticationState>.makeStream()
+        continuation.onTermination = { [weak self] _ in
+            Task { await self?.removeAuthenticationObserver(id) }
+        }
+        authenticationObservers[id] = continuation
+        continuation.yield(authenticationState)
+        return stream
+    }
+
+    deinit {
+        for continuation in authenticationObservers.values { continuation.finish() }
     }
 
     public func health() async throws -> Health {
@@ -126,16 +143,29 @@ public actor APIClient {
     }
 
     private func replaceSession(_ session: Session?) {
+        let previousState = authenticationState
         generation &+= 1
         self.session = session
         refreshTask?.cancel()
         refreshTask = nil
         refreshFailure = nil
+        publishAuthenticationChange(from: previousState)
     }
 
-    private func clearSession() throws {
+    /// 清除本機工作階段，不發送登出請求。
+    public func clearSession() throws {
         replaceSession(nil)
         try tokenStore.clear()
+    }
+
+    private func removeAuthenticationObserver(_ id: UUID) {
+        authenticationObservers.removeValue(forKey: id)
+    }
+
+    private func publishAuthenticationChange(from previous: AuthenticationState) {
+        let current = authenticationState
+        guard previous != current else { return }
+        for continuation in authenticationObservers.values { continuation.yield(current) }
     }
 
     private func request(
@@ -238,7 +268,9 @@ public actor APIClient {
             let renewed = try await decode(Session.self, execute(request))
             guard generation == expected else { throw APIClientError.authenticationChanged }
             try tokenStore.save(renewed)
+            let previousState = authenticationState
             session = renewed
+            publishAuthenticationChange(from: previousState)
             return renewed
         } catch let error as APIError where error.code == "REFRESH_INVALID" {
             guard generation == expected else { throw APIClientError.authenticationChanged }

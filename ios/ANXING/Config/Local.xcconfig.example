@@ -1,0 +1,7 @@
+// 填入 Google Cloud Console 的 iOS OAuth 用戶端 ID 和 iOS URL scheme。
+ANXING_GOOGLE_CLIENT_ID =
+ANXING_GOOGLE_URL_SCHEME =
+
+// 若要設定 Release 後端網址，填入含 /api/v1 的 HTTPS 網址。
+// xcconfig 會把 // 視為註解，請以 $() 分開兩個斜線。
+// ANXING_API_BASE_URL = https:/$()/後端主機/api/v1

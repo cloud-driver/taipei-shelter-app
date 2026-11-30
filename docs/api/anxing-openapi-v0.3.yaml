@@ -55,7 +55,7 @@ paths:
       - 帳號
       operationId: signInWithGoogle
       summary: 用 Google 登入
-      description: 用官方登入 SDK 取得 Google ID token。後端驗證後建立或取得使用者，簽發綁定此安裝 ID 的 App 工作階段。
+      description: 用 Google OAuth（系統瀏覽器＋PKCE）或官方登入 SDK 取得 Google ID token。後端驗證後建立或取得使用者，簽發綁定此安裝 ID 的 App 工作階段。
       responses:
         '200':
           description: 登入完成

@@ -36,8 +36,14 @@ fixtures = {
   'not-found' => error.call('404'),
 }
 
-directory = File.expand_path('../Tests/ANXINGKitTests/Fixtures', __dir__)
-FileUtils.mkdir_p(directory)
-fixtures.each do |name, example|
-  File.write(File.join(directory, "#{name}.json"), JSON.pretty_generate(example) + "\n")
+directories = [
+  'ios/ANXINGKit/Tests/ANXINGKitTests/Fixtures',
+  'ios/ANXING/ANXING/Preview Content/Fixtures',
+]
+directories.each do |path|
+  directory = File.join(root, path)
+  FileUtils.mkdir_p(directory)
+  fixtures.each do |name, example|
+    File.write(File.join(directory, "#{name}.json"), JSON.pretty_generate(example) + "\n")
+  end
 end
