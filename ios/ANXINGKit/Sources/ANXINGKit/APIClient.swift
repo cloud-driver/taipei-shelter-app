@@ -6,13 +6,19 @@ public struct APIError: Swift.Error, Sendable {
     public let requestID: UUID
     public let statusCode: Int
     public let details: [String: JSONValue]?
+    public let retryAfter: String?
 
-    init(response: ErrorResponse, statusCode: Int) {
+    init(response: ErrorResponse, statusCode: Int, retryAfter: String? = nil) {
         code = response.code
         message = response.message
         requestID = response.requestID
         self.statusCode = statusCode
         details = response.details
+        self.retryAfter = retryAfter
+    }
+
+    public var requiresNavigationReload: Bool {
+        ["ROUTING_STATE_CHANGED", "GRAPH_VERSION_MISMATCH", "EVENT_NOT_ACTIVE"].contains(code)
     }
 }
 
@@ -20,6 +26,7 @@ public enum APIClientError: Swift.Error, Sendable, Equatable {
     case invalidURL
     case nonHTTPResponse
     case unexpectedHTTPStatus(Int)
+    case retryableHTTPStatus(Int, retryAfter: String?)
     case signedOut
     case authenticationChanged
 }
@@ -195,8 +202,12 @@ public actor APIClient {
         let (data, response) = try await urlSession.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw APIClientError.nonHTTPResponse }
         guard (200..<300).contains(http.statusCode) else {
+            let retryAfter = http.value(forHTTPHeaderField: "Retry-After")
             if let error = try? ANXINGJSON.decoder().decode(ErrorResponse.self, from: data) {
-                throw APIError(response: error, statusCode: http.statusCode)
+                throw APIError(response: error, statusCode: http.statusCode, retryAfter: retryAfter)
+            }
+            if http.statusCode == 429 || http.statusCode == 503 {
+                throw APIClientError.retryableHTTPStatus(http.statusCode, retryAfter: retryAfter)
             }
             throw APIClientError.unexpectedHTTPStatus(http.statusCode)
         }

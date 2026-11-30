@@ -22,5 +22,7 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>計算到避難場所的步行路線，只在使用 App 時讀取。</string>
 </dict>
 </plist>

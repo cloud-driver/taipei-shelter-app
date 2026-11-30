@@ -10,7 +10,16 @@ struct HomeView: View {
 
     var body: some View {
         List {
-            HomeSections(user: user, event: event)
+            HomeSections(user: user, event: event) { active in
+                Section {
+                    NavigationLink("開啟地圖") {
+                        EvacuationMapView(client: client, event: active) {
+                            event = .inactive
+                            reportFailure(nil)
+                        }
+                    }
+                }
+            }
             if isLoading && event == nil {
                 ProgressView("正在查詢演練")
             }
@@ -49,14 +58,17 @@ private enum HomeEvent {
     case active(Event, shelters: [Shelter]?)
 }
 
-private struct HomeSections: View {
+private struct HomeSections<MapLink: View>: View {
     let user: User?
     let event: HomeEvent?
+    @ViewBuilder let mapLink: (Event) -> MapLink
 
-    private static let taipeiDate = Date.FormatStyle(
-        date: .abbreviated, time: .shortened,
-        locale: Locale(identifier: "zh_TW"), timeZone: TimeZone(identifier: "Asia/Taipei")!
-    )
+    private static var taipeiDate: Date.FormatStyle {
+        Date.FormatStyle(
+            date: .abbreviated, time: .shortened,
+            locale: Locale(identifier: "zh_TW"), timeZone: TimeZone(identifier: "Asia/Taipei")!
+        )
+    }
 
     var body: some View {
         if let user {
@@ -79,6 +91,7 @@ private struct HomeSections: View {
                 )
                 Text(event.notice)
             }
+            mapLink(event)
             if let shelters {
                 Section("場所") {
                     if shelters.isEmpty { Text("目前沒有場所") }
@@ -113,45 +126,13 @@ private struct ShelterRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(shelter.name).font(.headline).foregroundStyle(.primary)
-            Text("\(shelter.district.rawValue) · \(kind)")
-            Text(navigation)
-            Text(entrance)
+            Text("\(shelter.district.rawValue) · \(shelter.kindLabel)")
+            Text(shelter.navigationLabel)
+            Text(shelter.entranceLabel)
         }
         .foregroundStyle(.secondary)
         .font(.subheadline)
         .padding(.vertical, 4)
-    }
-
-    private var kind: String {
-        switch shelter.kind {
-        case .known(.refuge): "室外空曠處"
-        case .known(.shelter): "室內收容處所"
-        case .unknown: "類型未知"
-        }
-    }
-
-    private var navigation: String {
-        if shelter.navigationEnabled { return "可導航" }
-        let reason: String = switch shelter.navigationDisabledReason {
-        case .known(.closed): "場所關閉"
-        case .known(.unmapped): "缺少可用座標"
-        case .known(.unknownStatus): "開設狀態未知"
-        case .known(.crowdPaused): "因擁擠暫停"
-        case .known(.openingUnconfirmed): "開設待確認"
-        case .unknown, nil: "原因未確認"
-        }
-        return "不可導航：\(reason)"
-    }
-
-    private var entrance: String {
-        guard shelter.entrance?.verification == .known(.fieldVerified) else {
-            return "入口無障礙：未查核"
-        }
-        switch shelter.entranceStepFree {
-        case .known(.yes): return "入口階梯：已查核無階梯"
-        case .known(.no): return "入口階梯：已查核有階梯"
-        case .known(.unknown), .unknown: return "入口無障礙：未查核"
-        }
     }
 }
 
@@ -162,7 +143,9 @@ private struct ShelterRow: View {
             if let user = previewFixture(User.self, "user"),
                let event = previewFixture(Event.self, "event"),
                let shelters = previewFixture(ShelterPage.self, "shelter-page") {
-                HomeSections(user: user, event: .active(event, shelters: shelters.items))
+                HomeSections(user: user, event: .active(event, shelters: shelters.items)) { _ in
+                    EmptyView()
+                }
             } else {
                 Text("無法讀取 OpenAPI 預覽範例")
             }
@@ -171,7 +154,7 @@ private struct ShelterRow: View {
     }
 }
 
-private func previewFixture<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
+func previewFixture<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
     guard let url = Bundle.main.url(forResource: name, withExtension: "json", subdirectory: "Fixtures"),
           let data = try? Data(contentsOf: url)
     else { return nil }

@@ -1,7 +1,8 @@
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
-	classes = {};
+	classes = {
+	};
 	objectVersion = 77;
 	objects = {
 
@@ -11,13 +12,15 @@
 
 /* Begin PBXFileReference section */
 		A00000000000000000000002 /* ANXING.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ANXING.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A00000000000000000000003 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
+		A00000000000000000000003 /* Config/Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		A00000000000000000000004 /* Info.plist exception for ANXING */ = {
+		A00000000000000000000004 /* Exceptions for "ANXING" folder in "ANXING" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (Info.plist,);
+			membershipExceptions = (
+				Info.plist,
+			);
 			target = A0000000000000000000000A /* ANXING */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -25,9 +28,12 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A00000000000000000000005 /* ANXING */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (A00000000000000000000004 /* Info.plist exception for ANXING */,);
-			explicitFileTypes = {};
-			explicitFolders = ("Preview Content/Fixtures",);
+			exceptions = (
+				A00000000000000000000004 /* Exceptions for "ANXING" folder in "ANXING" target */,
+			);
+			explicitFolders = (
+				"Preview Content/Fixtures",
+			);
 			path = ANXING;
 			sourceTree = "<group>";
 		};
@@ -37,7 +43,9 @@
 		A00000000000000000000006 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (A00000000000000000000001 /* ANXINGKit in Frameworks */,);
+			files = (
+				A00000000000000000000001 /* ANXINGKit in Frameworks */,
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -47,14 +55,16 @@
 			isa = PBXGroup;
 			children = (
 				A00000000000000000000005 /* ANXING */,
-				A00000000000000000000003 /* Base.xcconfig */,
+				A00000000000000000000003 /* Config/Base.xcconfig */,
 				A00000000000000000000008 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
 		A00000000000000000000008 /* Products */ = {
 			isa = PBXGroup;
-			children = (A00000000000000000000002 /* ANXING.app */,);
+			children = (
+				A00000000000000000000002 /* ANXING.app */,
+			);
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -63,17 +73,23 @@
 /* Begin PBXNativeTarget section */
 		A0000000000000000000000A /* ANXING */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A0000000000000000000000E /* Target configurations */;
+			buildConfigurationList = A0000000000000000000000E /* Build configuration list for PBXNativeTarget "ANXING" */;
 			buildPhases = (
 				A0000000000000000000000C /* Sources */,
 				A00000000000000000000006 /* Frameworks */,
 				A0000000000000000000000D /* Resources */,
 			);
-			buildRules = ();
-			dependencies = ();
-			fileSystemSynchronizedGroups = (A00000000000000000000005 /* ANXING */,);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A00000000000000000000005 /* ANXING */,
+			);
 			name = ANXING;
-			packageProductDependencies = (A00000000000000000000011 /* ANXINGKit */,);
+			packageProductDependencies = (
+				A00000000000000000000011 /* ANXINGKit */,
+			);
 			productName = ANXING;
 			productReference = A00000000000000000000002 /* ANXING.app */;
 			productType = "com.apple.product-type.application";
@@ -87,21 +103,30 @@
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					A0000000000000000000000A = {CreatedOnToolsVersion = 16.0; };
+					A0000000000000000000000A = {
+						CreatedOnToolsVersion = 16.0;
+					};
 				};
 			};
-			buildConfigurationList = A0000000000000000000000F /* Project configurations */;
+			buildConfigurationList = A0000000000000000000000F /* Build configuration list for PBXProject "ANXING" */;
 			developmentRegion = "zh-Hant";
 			hasScannedForEncodings = 0;
-			knownRegions = ("zh-Hant", Base,);
+			knownRegions = (
+				"zh-Hant",
+				Base,
+			);
 			mainGroup = A00000000000000000000007;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (A00000000000000000000010 /* ../ANXINGKit */,);
+			packageReferences = (
+				A00000000000000000000010 /* XCLocalSwiftPackageReference "../ANXINGKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A00000000000000000000008 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (A0000000000000000000000A /* ANXING */,);
+			targets = (
+				A0000000000000000000000A /* ANXING */,
+			);
 		};
 /* End PBXProject section */
 
@@ -109,7 +134,8 @@
 		A0000000000000000000000D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = ();
+			files = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
@@ -118,7 +144,8 @@
 		A0000000000000000000000C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = ();
+			files = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -126,7 +153,7 @@
 /* Begin XCBuildConfiguration section */
 		A00000000000000000000012 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A00000000000000000000003 /* Base.xcconfig */;
+			baseConfigurationReference = A00000000000000000000003 /* Config/Base.xcconfig */;
 			buildSettings = {
 				ANXING_DEFAULT_API_BASE_URL = "$(ANXING_SIMULATOR_API_BASE_URL)";
 				ENABLE_PREVIEWS = YES;
@@ -138,10 +165,13 @@
 		};
 		A00000000000000000000013 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A00000000000000000000003 /* Base.xcconfig */;
+			baseConfigurationReference = A00000000000000000000003 /* Config/Base.xcconfig */;
 			buildSettings = {
 				ANXING_DEFAULT_API_BASE_URL = "";
-				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) Fixtures";
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"$(inherited)",
+					Fixtures,
+				);
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -196,7 +226,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A0000000000000000000000E /* Target configurations */ = {
+		A0000000000000000000000E /* Build configuration list for PBXNativeTarget "ANXING" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A00000000000000000000012 /* Debug */,
@@ -205,7 +235,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A0000000000000000000000F /* Project configurations */ = {
+		A0000000000000000000000F /* Build configuration list for PBXProject "ANXING" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A00000000000000000000014 /* Debug */,
@@ -217,7 +247,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		A00000000000000000000010 /* ../ANXINGKit */ = {
+		A00000000000000000000010 /* XCLocalSwiftPackageReference "../ANXINGKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../ANXINGKit;
 		};
@@ -226,11 +256,10 @@
 /* Begin XCSwiftPackageProductDependency section */
 		A00000000000000000000011 /* ANXINGKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A00000000000000000000010 /* ../ANXINGKit */;
+			package = A00000000000000000000010 /* XCLocalSwiftPackageReference "../ANXINGKit" */;
 			productName = ANXINGKit;
 		};
 /* End XCSwiftPackageProductDependency section */
-
 	};
 	rootObject = A0000000000000000000000B /* Project object */;
 }

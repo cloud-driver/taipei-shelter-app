@@ -1,0 +1,119 @@
+import ANXINGKit
+import CoreLocation
+import Observation
+
+@MainActor
+@Observable
+final class NavigationLocation: NSObject, CLLocationManagerDelegate {
+    enum Issue: Error, Equatable {
+        case waitingForPermission, unavailable, inaccurate, tooOld
+
+        var message: String {
+            switch self {
+            case .waitingForPermission: "請允許定位後再試一次。"
+            case .unavailable: "目前無法取得定位，請稍後再試。"
+            case .inaccurate: "定位精確度不足，請移至空曠處再試。"
+            case .tooOld: "定位資料已過期，請重新取得定位。"
+            }
+        }
+    }
+
+    private struct Fix: Sendable {
+        let coordinates: Coordinates
+        let horizontalAccuracy: Double
+        let timestamp: Date
+    }
+
+    private struct Request {
+        let manager: CLLocationManager
+        let continuation: CheckedContinuation<Fix, any Error>
+    }
+
+    private(set) var authorization: CLAuthorizationStatus
+    @ObservationIgnored private let authorizationManager: CLLocationManager
+    @ObservationIgnored private var pending: Request?
+
+    init(authorizationManager: CLLocationManager = CLLocationManager()) {
+        self.authorizationManager = authorizationManager
+        authorization = authorizationManager.authorizationStatus
+        super.init()
+        authorizationManager.delegate = self
+    }
+
+    var isAuthorized: Bool {
+        authorization == .authorizedWhenInUse || authorization == .authorizedAlways
+    }
+
+    var isDenied: Bool {
+        authorization == .denied || authorization == .restricted
+    }
+
+    func requestPermission() {
+        if authorization == .notDetermined { authorizationManager.requestWhenInUseAuthorization() }
+    }
+
+    func origin(policy: Policy) async throws -> Coordinates {
+        guard isAuthorized, pending == nil else { throw Issue.unavailable }
+        let manager = CLLocationManager()
+        let id = ObjectIdentifier(manager)
+        let fix: Fix = try await withTaskCancellationHandler {
+            try Task.checkCancellation()
+            return try await withCheckedThrowingContinuation { continuation in
+                pending = Request(manager: manager, continuation: continuation)
+                manager.delegate = self
+                manager.desiredAccuracy = kCLLocationAccuracyBest
+                manager.requestLocation()
+            }
+        } onCancel: {
+            Task { @MainActor [weak self] in self?.finish(id, with: .failure(CancellationError())) }
+        }
+        try Task.checkCancellation()
+        guard fix.horizontalAccuracy >= 0, fix.horizontalAccuracy <= Double(policy.gpsMaxAccuracyM)
+        else { throw Issue.inaccurate }
+        guard Date().timeIntervalSince(fix.timestamp) <= Double(policy.gpsMaxAgeSeconds)
+        else { throw Issue.tooOld }
+        guard (-90...90).contains(fix.coordinates.lat), (-180...180).contains(fix.coordinates.lon)
+        else { throw Issue.unavailable }
+        return fix.coordinates
+    }
+
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        let status = manager.authorizationStatus
+        let id = ObjectIdentifier(manager)
+        Task { @MainActor [weak self] in
+            guard let self, id == ObjectIdentifier(authorizationManager) else { return }
+            authorization = status
+            if isDenied, let pending {
+                finish(ObjectIdentifier(pending.manager), with: .failure(Issue.unavailable))
+            }
+        }
+    }
+
+    nonisolated func locationManager(
+        _ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]
+    ) {
+        let id = ObjectIdentifier(manager)
+        let fix = locations.last.map {
+            Fix(
+                coordinates: Coordinates(lat: $0.coordinate.latitude, lon: $0.coordinate.longitude),
+                horizontalAccuracy: $0.horizontalAccuracy, timestamp: $0.timestamp
+            )
+        }
+        Task { @MainActor [weak self] in
+            self?.finish(id, with: fix.map { .success($0) } ?? .failure(Issue.unavailable))
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
+        let id = ObjectIdentifier(manager)
+        Task { @MainActor [weak self] in self?.finish(id, with: .failure(Issue.unavailable)) }
+    }
+
+    private func finish(_ id: ObjectIdentifier, with result: Result<Fix, any Error>) {
+        guard let pending, ObjectIdentifier(pending.manager) == id else { return }
+        self.pending = nil
+        pending.manager.delegate = nil
+        pending.manager.stopUpdatingLocation()
+        pending.continuation.resume(with: result)
+    }
+}

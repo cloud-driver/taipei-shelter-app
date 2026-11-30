@@ -14,6 +14,14 @@
 - 每次新建路操作可直接呼叫 `createRoute(_ input: RouteInput)`。若呼叫端需要在傳輸失敗後重送，先建立 `RouteOperation`，再以同一份操作呼叫 `createRoute(_ operation: RouteOperation)`，可重用原始 body 與 `Idempotency-Key`。
 - 若要自行編解碼模型，使用 `ANXINGJSON.decoder()` 和 `ANXINGJSON.encoder()`。時間欄位讀取 UTC ISO 8601，未知的列舉值保留在 `.unknown(String)`。
 
+## 地圖與路線
+
+- `APIClient.allShelters(eventID:)` 每頁取得 100 筆，回傳完整名冊及最後一頁的 `routingRevision`。第 20 頁若仍有下一頁游標，會回傳 `pageLimitExceeded`。
+- `LineString.points` 將 GeoJSON 的經度、緯度轉成 `Coordinates`。座標無效時回傳點的索引。`Route.estimatedArrival` 以建路時間加上預估秒數。
+- `RouteTracker.states()` 先送出目前狀態，之後更新路線、連線狀態及錯誤。前景進入時呼叫 `refreshNow()`，離開時呼叫 `stop()` 結束輪詢及訂閱。重新訂閱後仍可取得記憶體內的路線。
+- 建路遇到傳輸錯誤或 HTTP 429／503 時，最多重送兩次並沿用原本的 key。429／503 依 `Retry-After` 等待。導航資料過期或事件變更時，由 App 重取資料後讓使用者重新發起操作。
+- 需要改道時，追蹤器以目前的可用起點和原路線 ID 重算。場所擁擠或暫停時由後端另選目的地，道路異動則先嘗試原目的地。
+
 ## 本機驗收
 
 從專案根目錄執行下列命令。iOS 編譯需要本機已有的 iOS Simulator SDK。
@@ -24,7 +32,7 @@ swift build && swift test
 xcodebuild -scheme ANXINGKit -destination 'generic/platform=iOS Simulator' build
 ```
 
-用戶端測試由 `URLProtocol` 回傳範例，涵蓋 Bearer、錯誤格式、刷新成功／失敗、併發刷新與建路重送。
+用戶端測試由 `URLProtocol` 回傳範例，涵蓋 Bearer、錯誤格式、刷新成功／失敗、併發刷新、建路重送、分頁、輪詢終止、斷線恢復與改道。
 
 ## 重新擷取測試範例
 

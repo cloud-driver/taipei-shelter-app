@@ -1,0 +1,131 @@
+import ANXINGKit
+import SwiftUI
+
+struct RoutePanel: View {
+    let route: Route
+    let state: RouteTracker.State
+    let geometryUnavailable: Bool
+    let canNavigate: Bool
+    let replan: () -> Void
+    @State private var stepsExpanded = false
+
+    private static let taipeiTime: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "zh_TW")
+        formatter.timeZone = TimeZone(identifier: "Asia/Taipei")
+        formatter.dateFormat = "HH:mm"
+        return formatter
+    }()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(route.shelterName).font(.headline).accessibilityAddTraits(.isHeader)
+            if let name = state.newShelterName {
+                Label("已改到新場所：\(name)", systemImage: "arrow.triangle.turn.up.right.diamond")
+            }
+            Label(statusText, systemImage: statusIcon)
+                .font(.subheadline.weight(.semibold))
+            if case let .offline(_, lastUpdated) = state.connection {
+                Label(
+                    "離線：顯示 \(time(lastUpdated)) 取得的路線", systemImage: "wifi.slash"
+                )
+                .font(.subheadline)
+            }
+            if state.activity == .rerouting {
+                ProgressView("正在重新規劃")
+            } else if route.status != .known(.active) {
+                Button("重新規劃", action: replan).disabled(!canNavigate)
+            }
+
+            if route.status.isPollable {
+                LabeledContent("步行距離", value: distance(route.distanceM))
+                LabeledContent("預估步行時間", value: walkingTime)
+                LabeledContent("預計抵達", value: time(route.estimatedArrival))
+                Text("路線有效至 \(time(route.validUntil))")
+                    .foregroundStyle(.secondary)
+                if geometryUnavailable {
+                    Label("路線座標無法顯示", systemImage: "exclamationmark.triangle")
+                }
+                if route.steps.contains(where: \.hasStairs) {
+                    Label("路線含樓梯", systemImage: "stairs")
+                }
+                ForEach(Array(route.warnings.enumerated()), id: \.offset) { _, warning in
+                    Text(warning)
+                }
+                if route.status == .known(.active), !geometryUnavailable,
+                   (state.error as? APIError)?.requiresNavigationReload != true,
+                   !route.steps.isEmpty {
+                    DisclosureGroup("路線步驟", isExpanded: $stepsExpanded) {
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(Array(route.steps.enumerated()), id: \.offset) { _, step in
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("\(maneuver(step.maneuver)) · \(step.name.isEmpty ? "未命名道路" : step.name)")
+                                    Text(distance(step.distanceM)).foregroundStyle(.secondary)
+                                }
+                                .accessibilityElement(children: .combine)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 8)
+                    }
+                }
+            }
+        }
+        .font(.subheadline)
+        .onChange(of: route.routeID) { _, _ in stepsExpanded = false }
+    }
+
+    private var statusText: String {
+        switch route.status {
+        case .known(.active): "路線有效"
+        case .known(.rerouteRequired): "路線需更新：\(rerouteReason)"
+        case .known(.superseded): "此路線已由新路線取代"
+        case .known(.completed): "已完成"
+        case .known(.expired): "路線已到期"
+        case .unknown: "路線狀態未確認"
+        }
+    }
+
+    private var walkingTime: String {
+        let minutes = (Double(route.durationSeconds) / 60).rounded(.up)
+        return "\(minutes.formatted(.number.precision(.fractionLength(0)))) 分鐘"
+    }
+
+    private var statusIcon: String {
+        switch route.status {
+        case .known(.active): "arrow.triangle.turn.up.right.diamond"
+        case .known(.completed): "checkmark.circle"
+        default: "exclamationmark.triangle"
+        }
+    }
+
+    private var rerouteReason: String {
+        switch route.rerouteReason {
+        case .known(.roadClosed): "道路封閉"
+        case .known(.roadCongested): "道路擁擠"
+        case .known(.shelterCrowded): "場所擁擠"
+        case .known(.shelterUnavailable): "場所暫停"
+        case .unknown, nil: "原因未確認"
+        }
+    }
+
+    private func maneuver(_ value: OpenAPIValue<RouteStep.Maneuver>) -> String {
+        switch value {
+        case .known(.depart): "出發"
+        case .known(.continue): "直行"
+        case .known(.turnLeft): "左轉"
+        case .known(.turnRight): "右轉"
+        case .known(.uTurn): "迴轉"
+        case .unknown: "繼續前進"
+        }
+    }
+
+    private func time(_ date: Date) -> String { Self.taipeiTime.string(from: date) }
+
+    private func distance(_ metres: Double) -> String {
+        if metres >= 1000 {
+            return "\((metres / 1000).formatted(.number.precision(.fractionLength(1)))) km"
+        }
+        return "\(metres.formatted(.number.precision(.fractionLength(0)))) m"
+    }
+}

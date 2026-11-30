@@ -1,0 +1,217 @@
+import ANXINGKit
+import CoreLocation
+import Observation
+
+@MainActor
+@Observable
+final class EvacuationMapModel {
+    let location = NavigationLocation()
+    private(set) var event: Event
+    private(set) var shelters: [Shelter]?
+    private(set) var state = RouteTracker.State()
+    private(set) var manualOrigin: Coordinates?
+    private(set) var locationIssue: NavigationLocation.Issue?
+    private(set) var catalogError: (any Error)?
+    private(set) var isLoading = false
+    private(set) var shouldDismiss = false
+
+    private let client: APIClient?
+    @ObservationIgnored private var tracker: RouteTracker?
+    @ObservationIgnored private var activeSession: UUID?
+    @ObservationIgnored private var handledReloadRequest: UUID?
+    @ObservationIgnored private var handledExpiredRoute: UUID?
+    @ObservationIgnored private var action: Task<Void, Never>?
+    private var requestingOrigin = false
+
+    init(client: APIClient, event: Event) {
+        self.client = client
+        self.event = event
+    }
+
+    #if DEBUG
+    init(previewEvent: Event, shelters: [Shelter], route: Route) {
+        client = nil
+        event = previewEvent
+        self.shelters = shelters
+        state = RouteTracker.State(
+            route: route, origin: route.steps.first?.start, lastUpdated: route.createdAt
+        )
+    }
+    #endif
+
+    var isDrill: Bool { event.mode == .known(.drill) }
+    var isBusy: Bool { isLoading || requestingOrigin || state.activity != .idle }
+    var canNavigate: Bool { shelters != nil && !isBusy && catalogError == nil && !shouldDismiss }
+    var locationMessage: String? {
+        if location.isDenied { return "定位權限未開啟，請到設定允許使用定位。" }
+        if manualOrigin != nil { return nil }
+        if location.isAuthorized, locationIssue == .waitingForPermission { return nil }
+        return locationIssue?.message
+    }
+
+    func setManualOrigin(_ origin: Coordinates) {
+        guard isDrill, !isBusy, activeSession != nil else { return }
+        manualOrigin = origin
+        locationIssue = nil
+    }
+
+    func useGPS() {
+        guard !isBusy else { return }
+        manualOrigin = nil
+        locationIssue = nil
+    }
+
+    func navigate(to shelterID: String? = nil, replan: Bool = false) {
+        guard canNavigate, let tracker, let session = activeSession else { return }
+        requestingOrigin = true
+        action = Task { [weak self] in
+            guard let self else { return }
+            defer { finishAction(in: session) }
+            let origin = await resolveOrigin(prompt: true)
+            guard isActive(session), let origin else { return }
+            if replan {
+                await tracker.replan(origin: origin)
+            } else {
+                await tracker.start(origin: origin, destinationShelterID: shelterID)
+            }
+            guard isActive(session) else { return }
+            let latest = await tracker.state
+            guard isActive(session) else { return }
+            state = latest
+        }
+    }
+
+    func reload() {
+        guard !isBusy, let session = activeSession else { return }
+        isLoading = true
+        action = Task { [weak self] in
+            guard let self else { return }
+            defer { finishAction(in: session) }
+            await loadNavigation(in: session, reloadEvent: true)
+        }
+    }
+
+    func observe() async {
+        guard let client, !Task.isCancelled else { return }
+        let session = UUID()
+        activeSession = session
+        if let tracker { await tracker.stop() }
+        guard isActive(session) else {
+            await pause(session: session)
+            return
+        }
+        if tracker == nil { tracker = makeTracker(client: client, event: event) }
+
+        if shelters == nil {
+            await loadNavigation(in: session, reloadEvent: catalogError != nil)
+        }
+
+        while isActive(session), !shouldDismiss, let tracker {
+            let states = await tracker.states()
+            guard isActive(session) else { break }
+            await tracker.refreshNow()
+            for await update in states {
+                guard isActive(session) else { break }
+                state = update
+                if let error = update.error as? APIError, error.requiresNavigationReload,
+                   handledReloadRequest != error.requestID {
+                    await loadNavigation(in: session, reloadEvent: true)
+                    if isActive(session) { handledReloadRequest = error.requestID }
+                } else if let route = update.route, route.status == .known(.expired),
+                          handledExpiredRoute != route.routeID {
+                    await loadNavigation(in: session, reloadEvent: true)
+                    if isActive(session) { handledExpiredRoute = route.routeID }
+                }
+                if shouldDismiss { break }
+            }
+        }
+        await pause(session: session)
+    }
+
+    func pause(session: UUID? = nil) async {
+        guard let activeSession, session == nil || activeSession == session else { return }
+        self.activeSession = nil
+        action?.cancel()
+        action = nil
+        isLoading = false
+        requestingOrigin = false
+        await tracker?.stop()
+    }
+
+    private func finishAction(in session: UUID) {
+        guard activeSession == session else { return }
+        requestingOrigin = false
+        action = nil
+    }
+
+    private func isActive(_ session: UUID) -> Bool {
+        activeSession == session && !Task.isCancelled
+    }
+
+    private func makeTracker(client: APIClient, event: Event) -> RouteTracker {
+        RouteTracker(
+            client: client, eventID: event.eventID, routePollSeconds: event.policy.routePollSeconds
+        ) { [weak self] in
+            await self?.resolveOrigin(prompt: false)
+        }
+    }
+
+    private func resolveOrigin(prompt: Bool) async -> Coordinates? {
+        guard let session = activeSession, isActive(session) else { return nil }
+        if isDrill, let manualOrigin { return manualOrigin }
+        if location.authorization == .notDetermined, prompt {
+            location.requestPermission()
+            locationIssue = .waitingForPermission
+        }
+        guard location.isAuthorized else { return nil }
+        do {
+            let origin = try await location.origin(policy: event.policy)
+            guard isActive(session) else { return nil }
+            locationIssue = nil
+            return origin
+        } catch let issue as NavigationLocation.Issue {
+            if isActive(session) { locationIssue = issue }
+        } catch {
+            // 離開前景時取消定位。
+        }
+        return nil
+    }
+
+    private func loadNavigation(in session: UUID, reloadEvent: Bool) async {
+        guard let client, isActive(session) else { return }
+        isLoading = true
+        catalogError = nil
+        defer { if activeSession == session { isLoading = false } }
+        do {
+            var active = event
+            if reloadEvent {
+                do {
+                    active = try await client.activeEvent()
+                } catch let error as APIError where error.code == "NO_ACTIVE_EVENT" {
+                    if isActive(session) { shouldDismiss = true }
+                    return
+                }
+            }
+            guard isActive(session) else { return }
+
+            let catalog = try await client.allShelters(eventID: active.eventID)
+            guard isActive(session) else { return }
+            let changedEvent = active.eventID != event.eventID
+            event = active
+            shelters = catalog.items
+            if !isDrill { manualOrigin = nil }
+            if changedEvent {
+                let previousTracker = tracker
+                tracker = makeTracker(client: client, event: active)
+                state = RouteTracker.State()
+                await previousTracker?.stop()
+            } else {
+                await tracker?.updatePollInterval(seconds: active.policy.routePollSeconds)
+            }
+        } catch let error as APIError where error.requiresNavigationReload && !reloadEvent {
+            await loadNavigation(in: session, reloadEvent: true)
+        } catch {
+            if isActive(session) { catalogError = error }
+        }
+    }
+}

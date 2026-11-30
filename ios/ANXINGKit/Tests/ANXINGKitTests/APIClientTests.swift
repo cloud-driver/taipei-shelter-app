@@ -2,8 +2,9 @@ import Foundation
 import Testing
 @testable import ANXINGKit
 
-private struct StubRequest: Sendable {
+struct StubRequest: Sendable {
     let path: String
+    let query: [URLQueryItem]
     let method: String?
     let contentType: String?
     let authorization: String?
@@ -12,6 +13,8 @@ private struct StubRequest: Sendable {
 
     init(_ request: URLRequest) {
         path = request.url?.path ?? ""
+        query = request.url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false) }?
+            .queryItems ?? []
         method = request.httpMethod
         contentType = request.value(forHTTPHeaderField: "Content-Type")
         authorization = request.value(forHTTPHeaderField: "Authorization")
@@ -35,16 +38,16 @@ private struct StubRequest: Sendable {
     }
 }
 
-private enum StubReply: Sendable {
-    case http(status: Int, body: Data)
+enum StubReply: Sendable {
+    case http(status: Int, body: Data, headers: [String: String])
     case networkFailure(URLError.Code)
 
-    init(_ status: Int, _ body: Data) {
-        self = .http(status: status, body: body)
+    init(_ status: Int, _ body: Data, headers: [String: String] = [:]) {
+        self = .http(status: status, body: body, headers: headers)
     }
 }
 
-private typealias StubHandler = @Sendable (StubRequest) async -> StubReply
+typealias StubHandler = @Sendable (StubRequest) async -> StubReply
 
 private final class StubRegistrations: @unchecked Sendable {
     private let lock = NSLock()
@@ -88,10 +91,10 @@ private final class StubURLProtocol: URLProtocol, @unchecked Sendable {
                 let reply = await handler(captured)
                 guard let self, !Task.isCancelled else { return }
                 switch reply {
-                case let .http(status, body):
+                case let .http(status, body, headers):
                     guard let response = HTTPURLResponse(
                         url: url, statusCode: status, httpVersion: "HTTP/1.1",
-                        headerFields: ["Content-Type": "application/json"]
+                        headerFields: ["Content-Type": "application/json"].merging(headers) { _, value in value }
                     ) else {
                         client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse))
                         return
@@ -132,7 +135,7 @@ private struct StubSession {
     }
 }
 
-private struct StubClient {
+struct StubClient {
     let client: APIClient
     private let transport: StubSession
 
@@ -146,7 +149,7 @@ private struct StubClient {
     func close() { transport.close() }
 }
 
-private actor ReplySequence {
+actor ReplySequence {
     private(set) var requests: [StubRequest] = []
     private var replies: [StubReply]
 
