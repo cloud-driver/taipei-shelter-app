@@ -336,12 +336,23 @@ class WalkingGraph:
                     choices.append((d, nid))
         return sorted(choices)[:limit]
 
-    def dijkstra(self, origin, needs, blocked=None, targets=None, max_distance=30000):
+    def dijkstra(
+        self,
+        origin,
+        needs,
+        blocked=None,
+        targets=None,
+        max_distance=30000,
+        *,
+        stop_at_first_target=False,
+    ):
+        """With early stopping, settle all destinations tied at the first target distance."""
         blocked = blocked or set()
         dist = {origin: 0}
         prev = {}
         queue = [(0, origin)]
         pending = set(targets) if targets is not None else None
+        nearest_distance = None
         while queue:
             d, u = heapq.heappop(queue)
             if d != dist[u]:
@@ -349,6 +360,8 @@ class WalkingGraph:
             if d > max_distance:
                 break
             if pending is not None:
+                if stop_at_first_target and u in pending:
+                    nearest_distance = max_distance = d
                 pending.discard(u)
                 if not pending:
                     break
@@ -360,6 +373,11 @@ class WalkingGraph:
                     dist[v] = nd
                     prev[v] = (u, e['id'])
                     heapq.heappush(queue, (nd, v))
+        if nearest_distance is not None:
+            dist = {
+                node: distance for node, distance in dist.items() if distance <= nearest_distance
+            }
+            prev = {node: edge for node, edge in prev.items() if node in dist}
         return dist, prev
 
     def path(self, origin, target, prev):

@@ -322,6 +322,47 @@ def test_prune_deletes_retired_tokens_only_for_expired_sessions(api, google, clo
     assert hashes == {digest(live['refresh_token'])}
 
 
+def test_prune_removes_expired_or_revoked_sessions_and_their_retired_tokens(
+    api, google, clock, app_db
+):
+    db = app_db[1]
+    now = clock.now
+    revoked_cutoff = now - 7 * 86400
+    cases = [
+        ('expired', now, None),
+        ('revoked', now + 60, revoked_cutoff),
+        ('recent', now + 60, revoked_cutoff + 1),
+        ('active', now + 1, None),
+    ]
+    kept_devices = set()
+    kept_hashes = set()
+    for name, expires_at, revoked_at in cases:
+        device = str(uuid.uuid4())
+        first = sign_in(api, google, name, device)
+        latest = refresh_with(api, first).json()
+        with db.transaction() as conn:
+            conn.execute(
+                'UPDATE v1_sessions SET expires_at=?, revoked_at=? WHERE access_hash=?',
+                (expires_at, revoked_at, digest(latest['access_token'])),
+            )
+        if name in ('recent', 'active'):
+            kept_devices.add(device)
+            kept_hashes.add(digest(first['refresh_token']))
+
+    prune(db, now=now)
+    conn = db.connect()
+    try:
+        assert {
+            row['device_id'] for row in conn.execute('SELECT device_id FROM v1_sessions')
+        } == kept_devices
+        assert {
+            row['refresh_hash']
+            for row in conn.execute('SELECT refresh_hash FROM v1_retired_refresh')
+        } == kept_hashes
+    finally:
+        conn.close()
+
+
 def test_session_ends_after_thirty_days(api, google, clock):
     session = sign_in(api, google)
     clock.now += SESSION_LIFETIME + 1

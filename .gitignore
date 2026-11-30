@@ -17,3 +17,7 @@ __pycache__/
 .idea/
 .vscode/
 node_modules/
+
+# Swift Package Manager
+ios/**/.build/
+ios/**/.swiftpm/

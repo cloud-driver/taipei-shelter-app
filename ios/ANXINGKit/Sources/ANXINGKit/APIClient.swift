@@ -1,0 +1,250 @@
+import Foundation
+
+public struct APIError: Swift.Error, Sendable {
+    public let code: String
+    public let message: String
+    public let requestID: UUID
+    public let statusCode: Int
+    public let details: [String: JSONValue]?
+
+    init(response: ErrorResponse, statusCode: Int) {
+        code = response.code
+        message = response.message
+        requestID = response.requestID
+        self.statusCode = statusCode
+        details = response.details
+    }
+}
+
+public enum APIClientError: Swift.Error, Sendable, Equatable {
+    case invalidURL
+    case nonHTTPResponse
+    case unexpectedHTTPStatus(Int)
+    case signedOut
+    case authenticationChanged
+}
+
+public enum AuthenticationState: Sendable, Equatable {
+    case signedOut
+    case signedIn(User)
+}
+
+/// 代表一次建路操作。重送時重用同一份資料及 key。
+public struct RouteOperation: Sendable {
+    public let idempotencyKey: UUID
+    fileprivate let body: Data
+
+    public init(_ input: RouteInput) throws {
+        idempotencyKey = UUID()
+        body = try ANXINGJSON.encoder().encode(input)
+    }
+}
+
+public actor APIClient {
+    private let baseURL: URL
+    private let urlSession: URLSession
+    private let tokenStore: any TokenStore
+    private var session: Session?
+    private var generation: UInt64 = 0
+    private var refreshTask: Task<Session, any Swift.Error>?
+    private var refreshFailure: (generation: UInt64, error: APIError)?
+
+    /// baseURL 應包含 /api/v1。
+    public init(baseURL: URL, urlSession: URLSession = .shared, tokenStore: any TokenStore) throws {
+        self.baseURL = baseURL
+        self.urlSession = urlSession
+        self.tokenStore = tokenStore
+        session = try tokenStore.load()
+    }
+
+    public var authenticationState: AuthenticationState {
+        if let session { return .signedIn(session.user) }
+        return .signedOut
+    }
+
+    public func health() async throws -> Health {
+        try await decode(Health.self, execute(request(["health"])))
+    }
+
+    @discardableResult
+    public func signIn(_ login: GoogleLogin) async throws -> Session {
+        let initialGeneration = generation
+        let request = try request(
+            ["auth", "google"], method: "POST", body: ANXINGJSON.encoder().encode(login)
+        )
+        let signedIn = try await decode(Session.self, execute(request))
+        guard generation == initialGeneration else { throw APIClientError.authenticationChanged }
+        try tokenStore.save(signedIn)
+        replaceSession(signedIn)
+        return signedIn
+    }
+
+    public func signOut() async throws {
+        let initialGeneration = generation
+        let previous = session
+        if let previous, let logout = try? request(["auth", "logout"], method: "POST") {
+            // 伺服器端的工作階段會在 30 天後到期，或在同一裝置下次登入時撤銷。
+            _ = try? await execute(logout, bearer: previous.accessToken)
+        }
+        // 等待遠端登出期間，可能已有新的登入。
+        guard generation == initialGeneration || session == nil else { return }
+        try clearSession()
+    }
+
+    public func currentUser() async throws -> User {
+        try await decode(User.self, authorized(request(["me"])))
+    }
+
+    public func activeEvent() async throws -> Event {
+        try await decode(Event.self, authorized(request(["events", "active"])))
+    }
+
+    public func shelters(
+        eventID: UUID, district: District? = nil, limit: Int? = nil, cursor: String? = nil
+    ) async throws -> ShelterPage {
+        var query = [URLQueryItem(name: "event_id", value: eventID.uuidString.lowercased())]
+        if let district { query.append(URLQueryItem(name: "district", value: district.rawValue)) }
+        if let limit { query.append(URLQueryItem(name: "limit", value: String(limit))) }
+        if let cursor { query.append(URLQueryItem(name: "cursor", value: cursor)) }
+        return try await decode(ShelterPage.self, authorized(request(["shelters"], query: query)))
+    }
+
+    public func createRoute(_ input: RouteInput) async throws -> Route {
+        try await createRoute(RouteOperation(input))
+    }
+
+    public func createRoute(_ operation: RouteOperation) async throws -> Route {
+        var request = try request(["routes"], method: "POST", body: operation.body)
+        request.setValue(operation.idempotencyKey.uuidString.lowercased(), forHTTPHeaderField: "Idempotency-Key")
+        return try await decode(Route.self, authorized(request))
+    }
+
+    public func route(_ routeID: UUID) async throws -> Route {
+        try await decode(
+            Route.self, authorized(request(["routes", routeID.uuidString.lowercased()]))
+        )
+    }
+
+    private func replaceSession(_ session: Session?) {
+        generation &+= 1
+        self.session = session
+        refreshTask?.cancel()
+        refreshTask = nil
+        refreshFailure = nil
+    }
+
+    private func clearSession() throws {
+        replaceSession(nil)
+        try tokenStore.clear()
+    }
+
+    private func request(
+        _ path: [String], method: String = "GET", query: [URLQueryItem] = [], body: Data? = nil
+    ) throws -> URLRequest {
+        let target = path.reduce(baseURL) { $0.appendingPathComponent($1) }
+        guard var components = URLComponents(url: target, resolvingAgainstBaseURL: false),
+              components.host != nil, let scheme = components.scheme,
+              ["http", "https"].contains(scheme.lowercased())
+        else { throw APIClientError.invalidURL }
+        if !query.isEmpty { components.queryItems = query }
+        guard let url = components.url else { throw APIClientError.invalidURL }
+        var request = URLRequest(url: url)
+        request.httpMethod = method
+        request.httpBody = body
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if body != nil { request.setValue("application/json", forHTTPHeaderField: "Content-Type") }
+        return request
+    }
+
+    private func execute(_ original: URLRequest, bearer accessToken: String? = nil) async throws -> Data {
+        try Task.checkCancellation()
+        var request = original
+        if let accessToken {
+            request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        }
+        let (data, response) = try await urlSession.data(for: request)
+        guard let http = response as? HTTPURLResponse else { throw APIClientError.nonHTTPResponse }
+        guard (200..<300).contains(http.statusCode) else {
+            if let error = try? ANXINGJSON.decoder().decode(ErrorResponse.self, from: data) {
+                throw APIError(response: error, statusCode: http.statusCode)
+            }
+            throw APIClientError.unexpectedHTTPStatus(http.statusCode)
+        }
+        return data
+    }
+
+    private func executeAuthorized(
+        _ request: URLRequest, bearer accessToken: String, generation expected: UInt64
+    ) async throws -> Data {
+        do {
+            return try await execute(request, bearer: accessToken)
+        } catch let error as APIError {
+            let revoked = error.statusCode == 401 && error.code == "AUTH_REQUIRED"
+                && session?.accessToken == accessToken
+            let disabled = error.statusCode == 403 && error.code == "ACCOUNT_DISABLED"
+            if generation == expected && (revoked || disabled) {
+                // 無論持久儲存是否成功清除，都回傳伺服器原本的錯誤。
+                try? clearSession()
+            }
+            throw error
+        }
+    }
+
+    private func decode<T: Decodable>(_ type: T.Type, _ data: Data) throws -> T {
+        try ANXINGJSON.decoder().decode(type, from: data)
+    }
+
+    private func authorized(_ original: URLRequest) async throws -> Data {
+        guard let session else { throw APIClientError.signedOut }
+        let initialGeneration = generation
+        let accessToken = session.accessToken
+        let data: Data
+        do {
+            data = try await executeAuthorized(original, bearer: accessToken, generation: initialGeneration)
+        } catch let error as APIError where error.statusCode == 401
+            && (error.code == "SESSION_EXPIRED" || error.code == "AUTH_REQUIRED") {
+            if error.code == "AUTH_REQUIRED" {
+                guard generation == initialGeneration, let current = self.session,
+                      current.accessToken != accessToken else { throw error }
+            }
+            let refreshed = try await refreshedSession(after: accessToken, generation: initialGeneration)
+            guard generation == initialGeneration else { throw APIClientError.authenticationChanged }
+            data = try await executeAuthorized(
+                original, bearer: refreshed.accessToken, generation: initialGeneration
+            )
+        }
+        guard generation == initialGeneration else { throw APIClientError.authenticationChanged }
+        return data
+    }
+
+    private func refreshedSession(after accessToken: String, generation expected: UInt64) async throws -> Session {
+        // 晚到的 401 可能發生在另一個請求已經刷新完畢之後。
+        if let failure = refreshFailure, failure.generation == expected { throw failure.error }
+        guard generation == expected, let session else { throw APIClientError.authenticationChanged }
+        if session.accessToken != accessToken { return session }
+        if let refreshTask { return try await refreshTask.value }
+        let task = Task { try await refresh(session, generation: expected) }
+        refreshTask = task
+        return try await task.value
+    }
+
+    private func refresh(_ previous: Session, generation expected: UInt64) async throws -> Session {
+        defer {
+            if generation == expected { refreshTask = nil }
+        }
+        let data = try ANXINGJSON.encoder().encode(RefreshRequest(refreshToken: previous.refreshToken))
+        let request = try request(["auth", "refresh"], method: "POST", body: data)
+        do {
+            let renewed = try await decode(Session.self, execute(request))
+            guard generation == expected else { throw APIClientError.authenticationChanged }
+            try tokenStore.save(renewed)
+            session = renewed
+            return renewed
+        } catch let error as APIError where error.code == "REFRESH_INVALID" {
+            guard generation == expected else { throw APIClientError.authenticationChanged }
+            try? clearSession()
+            refreshFailure = (expected, error)
+            throw error
+        }
+    }
+}

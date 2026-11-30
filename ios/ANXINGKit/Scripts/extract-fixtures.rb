@@ -1,0 +1,43 @@
+require 'fileutils'
+require 'json'
+require 'yaml'
+
+root = File.expand_path('../../..', __dir__)
+spec = YAML.safe_load(File.read(File.join(root, 'docs/api/anxing-openapi-v0.3.yaml')))
+paths = spec.fetch('paths')
+response = lambda do |path, method, status|
+  paths.fetch(path).fetch(method).fetch('responses').fetch(status)
+       .fetch('content').fetch('application/json').fetch('example')
+end
+request = lambda do |path|
+  paths.fetch(path).fetch('post').fetch('requestBody')
+       .fetch('content').fetch('application/json').fetch('example')
+end
+error = lambda do |status|
+  spec.fetch('components').fetch('responses').fetch("HTTP#{status}")
+      .fetch('content').fetch('application/json').fetch('example')
+end
+
+fixtures = {
+  'health' => response.call('/health', 'get', '200'),
+  'google-login' => request.call('/auth/google'),
+  'session' => response.call('/auth/google', 'post', '200'),
+  'refresh-request' => request.call('/auth/refresh'),
+  'refreshed-session' => response.call('/auth/refresh', 'post', '200'),
+  'user' => response.call('/me', 'get', '200'),
+  'event' => response.call('/events/active', 'get', '200'),
+  'shelter-page' => response.call('/shelters', 'get', '200'),
+  'shelter-opening' => response.call('/admin/shelters/{shelter_id}/opening', 'put', '200')
+                               .fetch('shelter').fetch('opening'),
+  'route-input' => request.call('/routes'),
+  'created-route' => response.call('/routes', 'post', '201'),
+  'route' => response.call('/routes/{route_id}', 'get', '200'),
+  'unauthorized' => error.call('401'),
+  'not-found' => error.call('404'),
+}
+
+directory = File.expand_path('../Tests/ANXINGKitTests/Fixtures', __dir__)
+FileUtils.mkdir_p(directory)
+fixtures.each do |name, example|
+  File.write(File.join(directory, "#{name}.json"), JSON.pretty_generate(example) + "\n")
+end

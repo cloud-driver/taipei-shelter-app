@@ -1,0 +1,11 @@
+{
+  "token_type": "Bearer",
+  "access_token": "example_new_access_token",
+  "access_expires_at": "2027-01-11T02:34:00Z",
+  "refresh_token": "example_new_refresh_token",
+  "refresh_expires_at": "2027-02-10T02:04:00Z",
+  "user": {
+    "user_id": "9dd1a61b-5379-4dca-923f-4b4be53d2178",
+    "role": "member"
+  }
+}

@@ -343,7 +343,11 @@ def _compute_route(repository, origin, destinations):
     if not targets:
         raise ApiError(409, '找不到可導航的演練場所。', code='NO_ROUTE')
     distances, previous = graph.dijkstra(
-        start, WALKING, targets={node for node, _ in targets}, max_distance=math.inf
+        start,
+        WALKING,
+        targets={node for node, _ in targets},
+        max_distance=math.inf,
+        stop_at_first_target=True,
     )
     reachable = [
         (distances[node], site['id'], node, site) for node, site in targets if node in distances
@@ -398,32 +402,39 @@ def _route_body(route, payload, status):
     }
 
 
-def _create_route(conn, repository, user_id, body, clock, in_taipei):
+def _prepare_route(conn, repository, user_id, body, clock, in_taipei):
     event_id = str(body.event_id)
     now = clock()
     event = _event_for_navigation(conn, event_id, now)
     _check_snapshots(repository, event)
     if not in_taipei(body.origin.lat, body.origin.lon):
         raise ApiError(422, '起點不在臺北市內。', code='OUTSIDE_TAIPEI')
-    previous = None
     if body.previous_route_id is not None:
         previous = _owned_route(conn, user_id, body.previous_route_id)
         _check_previous_route(previous, event_id, now)
     selected = _selected_shelters(conn, repository, event_id)
     destinations = _destination_pool(repository, selected, body.destination_shelter_id)
     site, payload = _compute_route(repository, body.origin, destinations)
+    return event, site['id'], payload
 
+
+def _save_route(conn, repository, user_id, previous_route_id, clock, event, shelter_id, payload):
+    event_id = event['event_id']
     now = clock()
     latest = _event_for_navigation(conn, event_id, now)
     _check_snapshots(repository, latest)
-    if latest['routing_revision'] != event['routing_revision']:
+    if any(
+        latest[field] != event[field]
+        for field in ('routing_revision', 'graph_version', 'catalog_version')
+    ):
         raise ApiError(409, '導航狀態已變更，請重新規劃。', code='ROUTING_STATE_CHANGED')
-    if previous is not None:
+    if previous_route_id is not None:
+        previous = _owned_route(conn, user_id, previous_route_id)
         _check_previous_route(previous, event_id, now)
     route = {
         'route_id': str(uuid.uuid4()),
         'event_id': event_id,
-        'shelter_id': site['id'],
+        'shelter_id': shelter_id,
         'created_at': now,
         'valid_until': min(now + POLICY['route_lifetime_seconds'], latest['ends_at']),
     }
@@ -443,9 +454,9 @@ def _create_route(conn, repository, user_id, body, clock, in_taipei):
             json.dumps(payload, ensure_ascii=False),
         ),
     )
-    if previous is not None:
+    if previous_route_id is not None:
         conn.execute(
-            "UPDATE v1_routes SET status='superseded' WHERE route_id=?", (previous['route_id'],)
+            "UPDATE v1_routes SET status='superseded' WHERE route_id=?", (str(previous_route_id),)
         )
     return 201, _route_body(route, payload, 'active')
 
@@ -508,18 +519,26 @@ def make_router(db, repository, current, clock, in_taipei):
         raw_body = await request.body()
         user_id = session['user_id']
 
-        def operation(conn):
-            return _create_route(conn, repository, user_id, body, clock, in_taipei)
+        def save_idempotently():
+            try:
+                with closing(db.connect()) as conn:
+                    prepared = _prepare_route(conn, repository, user_id, body, clock, in_taipei)
+            except ApiError as error:
+                # A replay must still win if the event or previous route has since expired.
+                prepared = error
 
-        status, result, _ = await run_in_threadpool(
-            request.app.state.idempotency.run,
-            user_id,
-            'POST',
-            request.url.path,
-            key,
-            raw_body,
-            operation,
-        )
+            def operation(conn):
+                if isinstance(prepared, ApiError):
+                    raise prepared
+                return _save_route(
+                    conn, repository, user_id, body.previous_route_id, clock, *prepared
+                )
+
+            return request.app.state.idempotency.run(
+                user_id, 'POST', request.url.path, key, raw_body, operation
+            )
+
+        status, result, _ = await run_in_threadpool(save_idempotently)
         return JSONResponse(result, status_code=status)
 
     @router.get('/routes/{route_id}', tags=['導航'])

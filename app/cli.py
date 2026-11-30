@@ -31,6 +31,7 @@ from .db import Database, admin_secret, bump_revision
 RETENTION_DAYS = 30
 RATE_LIMIT_RETENTION = 24 * 3600
 ROUTE_RETENTION_SECONDS = 24 * 3600
+REVOKED_SESSION_RETENTION = 7 * 86400
 
 
 def data_directory() -> Path:
@@ -135,6 +136,28 @@ def _prune_v1_route_data(conn, now):
     )
 
 
+def _prune_v1_sessions(conn, now):
+    tables = {
+        row['name']
+        for row in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' "
+            "AND name IN ('v1_sessions', 'v1_retired_refresh')"
+        )
+    }
+    if 'v1_sessions' not in tables:
+        return
+
+    stale = 'expires_at<=? OR revoked_at<=?'
+    cutoff = (now, now - REVOKED_SESSION_RETENTION)
+    if 'v1_retired_refresh' in tables:
+        conn.execute(
+            'DELETE FROM v1_retired_refresh WHERE session_id IN '
+            f'(SELECT session_id FROM v1_sessions WHERE {stale})',
+            cutoff,
+        )
+    conn.execute(f'DELETE FROM v1_sessions WHERE {stale}', cutoff)
+
+
 def prune(db: Database, now: float | None = None) -> dict:
     """Apply the retention policy. Confirmed road closures are never cleared here."""
     now = time.time() if now is None else now
@@ -162,14 +185,7 @@ def prune(db: Database, now: float | None = None) -> dict:
             "AND id NOT IN (SELECT owner_id FROM allocations WHERE status='arrived')",
             (cutoff,),
         )
-        if conn.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='v1_retired_refresh'"
-        ).fetchone():
-            conn.execute(
-                'DELETE FROM v1_retired_refresh WHERE session_id IN '
-                '(SELECT session_id FROM v1_sessions WHERE expires_at<=?)',
-                (now,),
-            )
+        _prune_v1_sessions(conn, now)
         _prune_v1_route_data(conn, now)
     return {
         'deleted_inactive_allocations': deleted,

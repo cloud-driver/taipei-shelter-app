@@ -4,15 +4,20 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import UTC, datetime
+from threading import Event
+from types import SimpleNamespace
 
 import pytest
 from conftest import ADMIN
 from fastapi.testclient import TestClient
 
+from app import v1_navigation
 from app.cli import main as cli_main
 from app.cli import prune
 from app.db import Database
 from app.main import create_app
+from app.models import Needs
+from app.osm_graph import WalkingGraph
 from app.v1_navigation import _maneuver
 
 START = '2027-01-11T01:30:00Z'
@@ -425,6 +430,60 @@ def test_create_route_breaks_an_equal_distance_tie_by_shelter_id(nav, capsys):
     assert route['shelter_id'] == 'outside-selection'
 
 
+@pytest.fixture
+def graph_with_equal_targets():
+    nodes = [
+        {'id': 'origin', 'lat': 25.0422, 'lon': 121.5354},
+        {'id': 'a-node', 'lat': 25.0423, 'lon': 121.5354},
+        {'id': 'z-node', 'lat': 25.0422, 'lon': 121.5355},
+        {'id': 'far', 'lat': 25.043, 'lon': 121.5354},
+        {'id': 'detached', 'lat': 25.044, 'lon': 121.5354},
+    ]
+    edges = [
+        {
+            'id': target,
+            'a': source,
+            'b': target,
+            'length': distance,
+            'name': '演練步道',
+            'stairs': False,
+        }
+        for source, target, distance in (
+            ('origin', 'a-node', 12),
+            ('origin', 'z-node', 12),
+            ('a-node', 'far', 80),
+        )
+    ]
+    return WalkingGraph({'nodes': nodes, 'edges': edges})
+
+
+def test_dijkstra_stops_after_nearest_targets_even_with_disconnected_destination(
+    graph_with_equal_targets,
+):
+    graph = graph_with_equal_targets
+    targets = {'a-node', 'z-node', 'far', 'detached'}
+    closest, paths = graph.dijkstra('origin', Needs(), targets=targets, stop_at_first_target=True)
+    full, _ = graph.dijkstra('origin', Needs(), targets=targets)
+    assert closest == {'origin': 0, 'a-node': 12, 'z-node': 12}
+    assert set(paths) == {'a-node', 'z-node'}
+    assert full == {**closest, 'far': 92}
+
+
+def test_nearest_route_tie_between_distinct_graph_nodes_uses_shelter_id(graph_with_equal_targets):
+    repository = SimpleNamespace(
+        graph=graph_with_equal_targets, snaps=lambda place: [(0, place['node'])]
+    )
+    sites = [
+        {'id': 'shelter-z', 'node': 'a-node', 'name': '甲'},
+        {'id': 'shelter-a', 'node': 'z-node', 'name': '乙'},
+        {'id': 'detached', 'node': 'detached', 'name': '丙'},
+    ]
+    result, _ = v1_navigation._compute_route(
+        repository, v1_navigation.Coordinates(**ROUTE_ORIGIN), sites
+    )
+    assert result['id'] == 'shelter-a'
+
+
 def test_create_route_access_input_and_destination_errors(nav, capsys):
     api, _ = nav
     event_id = make_drill(capsys, '--shelter-id', 'park-a', '--shelter-id', 'detached')['event_id']
@@ -487,6 +546,67 @@ def test_route_idempotency_replays_original_and_rejects_changed_body(nav, capsys
     assert_error(conflict, 409, 'IDEMPOTENCY_KEY_REUSED')
     with closing(db.connect()) as conn:
         assert conn.execute('SELECT COUNT(*) FROM v1_routes').fetchone()[0] == 1
+
+
+def test_route_idempotency_replays_after_event_ends(nav, clock, capsys):
+    api, _ = nav
+    event_id = make_drill(capsys, '--district', '大安區')['event_id']
+    key = str(uuid.uuid4())
+    original = post_route(api, sign_in(api), event_id, key=key)
+    clock[0] = datetime.fromisoformat(END).timestamp()
+    headers = sign_in(api)
+    replay = post_route(api, headers, event_id, key=key)
+    assert original.status_code == replay.status_code == 201
+    assert original.json() == replay.json()
+    conflict = post_route(api, headers, event_id, key=key, destination_shelter_id='park-a')
+    assert_error(conflict, 409, 'IDEMPOTENCY_KEY_REUSED')
+
+
+def test_route_calculation_leaves_sqlite_available_for_writes(nav, capsys, monkeypatch):
+    api, db = nav
+    event_id = make_drill(capsys, '--district', '大安區')['event_id']
+    headers = sign_in(api)
+    entered, resume = Event(), Event()
+    compute = v1_navigation._compute_route
+
+    def pause_calculation(*args):
+        entered.set()
+        assert resume.wait(timeout=10), '未收到繼續算路訊號'
+        return compute(*args)
+
+    def write_to_database():
+        with db.transaction() as conn:
+            conn.execute("INSERT INTO meta (key, value) VALUES ('write-during-routing','ok')")
+
+    monkeypatch.setattr(v1_navigation, '_compute_route', pause_calculation)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        route = pool.submit(post_route, api, headers, event_id)
+        try:
+            assert entered.wait(timeout=5)
+            pool.submit(write_to_database).result(timeout=5)
+        finally:
+            resume.set()
+        assert route.result(timeout=5).status_code == 201
+
+
+def test_route_store_rejects_revision_changed_during_calculation(nav, capsys, monkeypatch):
+    api, db = nav
+    event_id = make_drill(capsys, '--district', '大安區')['event_id']
+    compute = v1_navigation._compute_route
+
+    def change_revision(*args):
+        route = compute(*args)
+        with db.transaction() as conn:
+            conn.execute(
+                'UPDATE v1_drill_events SET routing_revision=1 WHERE event_id=?', (event_id,)
+            )
+        return route
+
+    monkeypatch.setattr(v1_navigation, '_compute_route', change_revision)
+    response = post_route(api, sign_in(api), event_id)
+    assert_error(response, 409, 'ROUTING_STATE_CHANGED')
+    with closing(db.connect()) as conn:
+        assert conn.execute('SELECT COUNT(*) FROM v1_routes').fetchone()[0] == 0
 
 
 def test_route_recalculation_failure_keeps_old_route_and_success_replaces_it(nav, capsys):

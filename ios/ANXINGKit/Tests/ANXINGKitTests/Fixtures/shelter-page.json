@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "shelter_id": "drill-shelter-01",
+      "name": "演練場所 A",
+      "district": "大安區",
+      "location": {
+        "lat": 25.0426,
+        "lon": 121.5348
+      },
+      "operational_status": "open",
+      "status_source": "drill",
+      "crowd_status": "unknown",
+      "navigation_enabled": true,
+      "navigation_disabled_reason": null,
+      "entrance_step_free": "unknown",
+      "status_updated_at": "2027-01-11T02:04:00Z",
+      "entrance": {
+        "location": {
+          "lat": 25.0426,
+          "lon": 121.5348
+        },
+        "stairs": "unknown",
+        "verification": "map_reference",
+        "source": "OSM 演練入口",
+        "verified_at": null
+      },
+      "kind": "shelter",
+      "opening": null
+    }
+  ],
+  "next_cursor": null,
+  "routing_revision": 12
+}
