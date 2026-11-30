@@ -113,6 +113,9 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				"zh-Hant",
+				en,
+				vi,
+				id,
 				Base,
 			);
 			mainGroup = A00000000000000000000007;

@@ -1,5 +1,6 @@
 import ANXINGKit
 import CoreLocation
+import Foundation
 import Observation
 
 @MainActor
@@ -43,7 +44,7 @@ final class EvacuationMapModel {
     var isBusy: Bool { isLoading || requestingOrigin || state.activity != .idle }
     var canNavigate: Bool { shelters != nil && !isBusy && catalogError == nil && !shouldDismiss }
     var locationMessage: String? {
-        if location.isDenied { return "定位權限未開啟，請到設定允許使用定位。" }
+        if location.isDenied { return String(localized: "定位權限未開啟，請到設定允許使用定位。") }
         if manualOrigin != nil { return nil }
         if location.isAuthorized, locationIssue == .waitingForPermission { return nil }
         return locationIssue?.message

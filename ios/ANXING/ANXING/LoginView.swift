@@ -9,6 +9,7 @@ struct LoginView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
+                TranslationDraftNotice()
                 Text("第一次使用需要登入；只用 Google 帳號辨識身分，不會取得姓名或 Email。")
 
                 Button(action: signIn) {
@@ -39,7 +40,7 @@ struct LoginView: View {
     NavigationStack {
         LoginView(
             canSignIn: false,
-            configurationMessage: "尚未設定 Google Client ID（見 ios/ANXING/README.md）",
+            configurationMessage: String(localized: "尚未設定 Google Client ID（見 ios/ANXING/README.md）"),
             isSigningIn: false,
             signIn: {}
         )

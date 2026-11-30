@@ -4,7 +4,6 @@
 const STORE_KEY = 'anxing.card.v1';
 const TOKEN_KEY = 'anxing.card.token';
 const TAIPEI = [25.05, 121.54];
-const LOOKUP_OFFLINE = '查詢地址需要網路';
 
 const $ = (id) => document.getElementById(id);
 let picked = null;
@@ -34,86 +33,238 @@ function dateText(iso) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function destinationItem(d) {
-  const li = el('li');
-  li.append(el('div', 'name', d.name));
-  li.append(el('div', 'time', `步行約 ${d.minutes} 分鐘（走得慢約 ${d.minutes_slow} 分鐘）`));
-  const parts = [`約 ${d.distance_m.toLocaleString('zh-TW')} 公尺`];
-  if (d.address) parts.push(d.address);
-  parts.push(d.entrance_verified ? '入口已查核' : '入口未查核');
-  li.append(el('div', 'detail', parts.join('・')));
-  return li;
+const DEFAULT_LANGUAGE = 'zh-Hant';
+const LANGUAGE_KEY = 'anxing.card.lang';
+const PLACE_KINDS = ['home', 'work', 'school', 'other'];
+const NOTICE_IDS = ['walking_estimate', 'site_coordinates', 'planned_capacity'];
+const ZH = CARD_MESSAGES[DEFAULT_LANGUAGE];
+const TRANSLATION_DRAFT_ZH = '翻譯草稿，尚未經母語者校對';
+const messages = new Map();
+let language = DEFAULT_LANGUAGE;
+let imageUrl = null;
+
+function initialLanguage() {
+  try {
+    const saved = localStorage.getItem(LANGUAGE_KEY);
+    if (Object.hasOwn(CARD_MESSAGES, saved)) return saved;
+  } catch {
+    // 停用儲存時仍可依瀏覽器偏好選擇語言。
+  }
+  for (const preference of navigator.languages || []) {
+    const tag = preference.toLowerCase().split('-')[0];
+    if (tag === 'zh') return DEFAULT_LANGUAGE;
+    if (tag === 'in') return 'id';
+    if (Object.hasOwn(CARD_MESSAGES, tag)) return tag;
+  }
+  return DEFAULT_LANGUAGE;
 }
 
-function destinationList(items, emptyText) {
-  if (!items.length) return el('p', 'lead', emptyText);
+function t(key, values = {}, fallback = '') {
+  if (!Object.hasOwn(ZH, key)) return fallback;
+  const template = CARD_MESSAGES[language][key] ?? ZH[key];
+  return template.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+}
+
+function htmlLanguage() {
+  return language === 'zh-Hant-easy' ? DEFAULT_LANGUAGE : language;
+}
+
+function draftLines() {
+  if (language === DEFAULT_LANGUAGE) return [];
+  if (language === 'zh-Hant-easy') return [[DEFAULT_LANGUAGE, t('draft')]];
+  return [
+    [language, t('draft')],
+    [DEFAULT_LANGUAGE, TRANSLATION_DRAFT_ZH],
+  ];
+}
+
+function renderDraft(node) {
+  node.replaceChildren();
+  for (const [lang, text] of draftLines()) {
+    const line = el('span', '', text);
+    line.lang = lang;
+    node.append(line);
+  }
+  node.hidden = !node.childElementCount;
+}
+
+function setMessage(id, key, values) {
+  setMessageRenderer(id, key ? () => t(key, values) : null);
+}
+
+function setMessageRenderer(id, render) {
+  if (render) messages.set(id, render);
+  else messages.delete(id);
+  $(id).textContent = render?.() ?? '';
+}
+
+function applyLanguage() {
+  document.documentElement.lang = htmlLanguage();
+  document.title = t('page_title');
+  $('card-language').value = language;
+  document.querySelectorAll('[data-i18n]').forEach((node) => {
+    node.textContent = t(node.dataset.i18n);
+  });
+  for (const attr of ['alt', 'aria-label', 'placeholder']) {
+    const key = `data-i18n-${attr}`;
+    document.querySelectorAll(`[${key}]`).forEach((node) => {
+      node.setAttribute(attr, t(node.getAttribute(key)));
+    });
+  }
+  for (const [id, render] of messages) $(id).textContent = render();
+  renderPicked();
+  translateMapControls();
+  updateDraft();
+  const saved = loadSaved();
+  if (saved && !$('card').hidden) renderCard(saved);
+}
+
+function updateDraft() {
+  renderDraft($('maker-draft'));
+  $('maker-draft').hidden ||= !$('card').hidden;
+}
+
+function cardPlace(saved) {
+  if (PLACE_KINDS.includes(saved.kind)) {
+    return saved.label
+      ? t('card_place', { label: saved.label, kind: t(saved.kind) })
+      : t(saved.kind);
+  }
+  // 舊卡片的類別在標題內。自填部分保持原樣。
+  for (const kind of PLACE_KINDS) {
+    if (saved.title === ZH[kind]) return t(kind);
+    const suffix = `（${ZH[kind]}）`;
+    if (saved.title.endsWith(suffix)) {
+      return t('card_place', { label: saved.title.slice(0, -suffix.length), kind: t(kind) });
+    }
+  }
+  return saved.title;
+}
+
+function walkingTime(d) {
+  return t('walking_time', { minutes: d.minutes, slow: d.minutes_slow });
+}
+
+function destinationDetail(d) {
+  return [
+    t('distance', { metres: d.distance_m.toLocaleString(htmlLanguage()) }),
+    d.address,
+    t(d.entrance_verified ? 'entrance_verified' : 'entrance_unverified'),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+function destinationList(items, emptyKey) {
+  if (!items.length) return el('p', 'lead', t(emptyKey));
   const ol = el('ol');
-  items.forEach((d) => ol.append(destinationItem(d)));
+  for (const d of items) {
+    const li = el('li');
+    li.append(
+      el('div', 'name', d.name),
+      el('div', 'time', walkingTime(d)),
+      el('div', 'detail', destinationDetail(d)),
+    );
+    ol.append(li);
+  }
   return ol;
+}
+
+function guidanceText(card, key) {
+  return card.guidance[key] ? t(key) : '';
+}
+
+function contactText(c) {
+  const key = c.id ?? (c.number === '119' ? 'fire_ambulance' : c.number === '110' ? 'police' : '');
+  return `${t(key, {}, c.label)} ${c.number}`;
+}
+
+function cardNotes(card) {
+  const notices = card.notices.map((text, i) => {
+    const key = card.notice_ids?.[i] ?? NOTICE_IDS.find((id) => ZH[id] === text);
+    return NOTICE_IDS.includes(key) ? t(key) : text;
+  });
+  return [
+    ...notices,
+    t('card_metadata', {
+      date: dateText(card.generated_at),
+      version: card.catalog_version,
+      graph: dateText(card.osm_timestamp),
+    }),
+    card.attribution === ZH.card_attribution ? t('card_attribution') : card.attribution,
+  ];
 }
 
 function renderCard(saved) {
   const { card } = saved;
   const root = $('card');
-  root.replaceChildren();
-  root.append(el('h1', '', '地震避難卡'));
-  root.append(el('p', 'place', saved.title));
+  root.replaceChildren(el('h1', '', t('card_title')), el('p', 'place', cardPlace(saved)));
+  const draft = el('p', 'draft-notice');
+  renderDraft(draft);
 
-  root.append(el('h2', '', '搖晃時'));
-  root.append(el('p', 'lead', card.guidance.during_shaking));
-  root.append(el('p', '', card.guidance.after_shaking));
-
-  root.append(el('h2', '', '需要離開建物：室外空曠處'));
-  root.append(el('p', 'detail', card.guidance.refuge));
-  root.append(destinationList(card.refuge, '步行範圍內沒有名冊上的室外避難場所。'));
-
-  root.append(el('h2', '', '需要住宿：收容處所（開設後）'));
-  root.append(el('p', 'detail', card.guidance.shelter));
-  root.append(destinationList(card.shelter, '步行範圍內沒有名冊上的收容處所。'));
-
+  root.append(
+    draft,
+    el('h2', '', t('shaking_heading')),
+    el('p', 'lead', guidanceText(card, 'during_shaking')),
+    el('p', '', guidanceText(card, 'after_shaking')),
+    el('h2', '', t('refuge_heading')),
+    el('p', 'detail', guidanceText(card, 'refuge')),
+    destinationList(card.refuge, 'no_refuge'),
+    el('h2', '', t('shelter_heading')),
+    el('p', 'detail', guidanceText(card, 'shelter')),
+    destinationList(card.shelter, 'no_shelter'),
+  );
   if (saved.meeting) {
-    root.append(el('h2', '', '家人集合點'));
-    root.append(el('p', 'meeting', saved.meeting));
+    root.append(el('h2', '', t('meeting_heading')), el('p', 'meeting', saved.meeting));
   }
 
-  root.append(el('h2', '', '緊急電話'));
+  root.append(el('h2', '', t('phones')));
   const phones = el('div', 'phones');
   card.contacts.forEach((c) => {
-    const a = el('a', '', `${c.label} ${c.number}`);
+    const a = el('a', '', contactText(c));
     a.href = `tel:${c.number}`;
     phones.append(a);
   });
-  root.append(phones);
-
   const notes = el('div', 'notes');
-  card.notices.forEach((n) => notes.append(el('p', '', n)));
-  notes.append(
-    el(
-      'p',
-      '',
-      `製作日期 ${dateText(card.generated_at)}・名冊版本 ${card.catalog_version}・路網 ${dateText(card.osm_timestamp)}`,
-    ),
-  );
-  notes.append(el('p', '', card.attribution));
-  root.append(notes);
+  cardNotes(card).forEach((n) => notes.append(el('p', '', n)));
+  root.append(phones, notes);
+}
 
-  root.hidden = false;
+function showCard(saved) {
+  renderCard(saved);
+  $('card').hidden = false;
   $('card-actions').hidden = false;
   $('maker').hidden = true;
+  updateDraft();
   resetLookup();
 }
 
-// ------------------------------------------------------------------ image export
+// ------------------------------------------------------------------ 輸出圖片
 
 function wrap(ctx, text, width) {
+  const words = !htmlLanguage().startsWith('zh');
+  const units = words ? text.split(/\s+/u).filter(Boolean) : Array.from(text);
   const lines = [];
   let line = '';
-  for (const ch of text) {
-    if (ctx.measureText(line + ch).width > width && line) {
-      lines.push(line);
-      line = ch;
-    } else {
-      line += ch;
+  for (const unit of units) {
+    const candidate = line && words ? `${line} ${unit}` : line + unit;
+    if (ctx.measureText(candidate).width <= width) {
+      line = candidate;
+      continue;
+    }
+    if (line) lines.push(line);
+    line = '';
+    if (ctx.measureText(unit).width <= width) {
+      line = unit;
+      continue;
+    }
+    // 過長的專名或沒有空格的中文地址，仍須能在圖內換行。
+    for (const char of unit) {
+      if (line && ctx.measureText(line + char).width > width) {
+        lines.push(line);
+        line = '';
+      }
+      line += char;
     }
   }
   if (line) lines.push(line);
@@ -123,43 +274,28 @@ function wrap(ctx, text, width) {
 function cardBlocks(saved) {
   const { card } = saved;
   const blocks = [
-    ['title', '地震避難卡'],
-    ['place', saved.title],
-    ['head', '搖晃時'],
-    ['lead', card.guidance.during_shaking],
-    ['body', card.guidance.after_shaking],
-    ['head', '需要離開建物：室外空曠處'],
+    ['title', t('card_title')],
+    ['place', cardPlace(saved)],
+    ...draftLines().map(([, text]) => ['note', text]),
+    ['head', t('shaking_heading')],
+    ['lead', guidanceText(card, 'during_shaking')],
+    ['body', guidanceText(card, 'after_shaking')],
   ];
-  const destinations = (items, empty) => {
-    if (!items.length) blocks.push(['body', empty]);
-    items.forEach((d, i) => {
-      blocks.push(['name', `${i + 1}. ${d.name}`]);
-      blocks.push(['lead', `步行約 ${d.minutes} 分鐘（走得慢約 ${d.minutes_slow} 分鐘）`]);
-      blocks.push([
-        'small',
-        [
-          `約 ${d.distance_m.toLocaleString('zh-TW')} 公尺`,
-          d.address,
-          d.entrance_verified ? '入口已查核' : '入口未查核',
-        ]
-          .filter(Boolean)
-          .join('・'),
-      ]);
+  for (const group of ['refuge', 'shelter']) {
+    blocks.push(['head', t(`${group}_heading`)], ['small', guidanceText(card, group)]);
+    if (!card[group].length) blocks.push(['body', t(`no_${group}`)]);
+    card[group].forEach((d, i) => {
+      blocks.push(
+        ['name', `${i + 1}. ${d.name}`],
+        ['lead', walkingTime(d)],
+        ['small', destinationDetail(d)],
+      );
     });
-  };
-  destinations(card.refuge, '步行範圍內沒有名冊上的室外避難場所。');
-  blocks.push(['head', '需要住宿：收容處所（開設後）']);
-  blocks.push(['small', card.guidance.shelter]);
-  destinations(card.shelter, '步行範圍內沒有名冊上的收容處所。');
-  if (saved.meeting) blocks.push(['head', '家人集合點'], ['name', saved.meeting]);
-  blocks.push(['head', '緊急電話']);
-  blocks.push(['phone', card.contacts.map((c) => `${c.label} ${c.number}`).join('　')]);
-  card.notices.forEach((n) => blocks.push(['note', n]));
-  blocks.push([
-    'note',
-    `製作日期 ${dateText(card.generated_at)}・名冊版本 ${card.catalog_version}・路網 ${dateText(card.osm_timestamp)}`,
-  ]);
-  blocks.push(['note', card.attribution]);
+  }
+  if (saved.meeting) blocks.push(['head', t('meeting_heading')], ['name', saved.meeting]);
+  blocks.push(['head', t('phones')]);
+  for (const contact of card.contacts) blocks.push(['phone', contactText(contact)]);
+  cardNotes(card).forEach((n) => blocks.push(['note', n]));
   return blocks;
 }
 
@@ -179,7 +315,7 @@ function drawCard(saved) {
   const width = 1080;
   const pad = 64;
   const canvas = document.createElement('canvas');
-  const fonts = '-apple-system, "PingFang TC", "Noto Sans TC", sans-serif';
+  const fonts = '-apple-system, BlinkMacSystemFont, system-ui, sans-serif';
   const ctx = canvas.getContext('2d');
   const laid = [];
   let y = pad;
@@ -188,10 +324,10 @@ function drawCard(saved) {
     ctx.font = `${font} ${fonts}`;
     y += gap;
     if (kind === 'head') y += 6;
-    for (const line of wrap(ctx, text, width - pad * 2)) {
-      laid.push({ kind, line, y: y + height * 0.78, font, rule: kind === 'head' });
+    wrap(ctx, text, width - pad * 2).forEach((line, index) => {
+      laid.push({ kind, line, y: y + height * 0.78, font, rule: kind === 'head' && index === 0 });
       y += height;
-    }
+    });
   }
   canvas.width = width;
   canvas.height = y + pad;
@@ -200,15 +336,13 @@ function drawCard(saved) {
   ctx.strokeStyle = '#111';
   ctx.lineWidth = 6;
   ctx.strokeRect(18, 18, width - 36, canvas.height - 36);
-  let lastRule = null;
   for (const item of laid) {
-    if (item.rule && lastRule !== item) {
+    if (item.rule) {
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(pad, item.y - 58);
       ctx.lineTo(width - pad, item.y - 58);
       ctx.stroke();
-      lastRule = item;
     }
     ctx.font = `${item.font} ${fonts}`;
     ctx.fillStyle = item.kind === 'note' || item.kind === 'small' ? '#444' : '#111';
@@ -217,18 +351,28 @@ function drawCard(saved) {
   return canvas;
 }
 
+function hideImage() {
+  if (imageUrl) URL.revokeObjectURL(imageUrl);
+  imageUrl = null;
+  $('image-preview').removeAttribute('src');
+  $('image-preview').hidden = true;
+  $('image-hint').hidden = true;
+}
+
 function saveImage() {
   const saved = loadSaved();
   if (!saved) return;
+  const imageLanguage = language;
   drawCard(saved).toBlob((blob) => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
+    if (!blob || imageLanguage !== language || $('card-actions').hidden) return;
+    hideImage();
+    imageUrl = URL.createObjectURL(blob);
     const preview = $('image-preview');
-    preview.src = url;
+    preview.src = imageUrl;
     preview.hidden = false;
     $('image-hint').hidden = false;
     const a = document.createElement('a');
-    a.href = url;
+    a.href = imageUrl;
     a.download = `anxing-card-${dateText(saved.card.generated_at)}.png`;
     document.body.append(a);
     a.click();
@@ -236,7 +380,7 @@ function saveImage() {
   }, 'image/png');
 }
 
-// ------------------------------------------------------------------ making a card
+// ------------------------------------------------------------------ 製作卡片
 
 async function api(path, body, signal) {
   const token = sessionStorage.getItem(TOKEN_KEY);
@@ -251,11 +395,40 @@ async function api(path, body, signal) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(data.detail?.message || `連線錯誤（HTTP ${response.status}）`);
+    const error = new Error(data.detail?.message);
     error.status = response.status;
+    error.code = data.detail?.error;
     throw error;
   }
   return data;
+}
+
+function showRequestError(id, error, request) {
+  const codeKey = {
+    OUTSIDE_TAIPEI: 'outside_taipei',
+    NO_WALKING_GRAPH_NEARBY: 'no_walking_graph',
+  };
+  const statusKey = {
+    401: request === 'login' ? 'login_invalid' : 'auth_required',
+    429: 'rate_limited',
+    503: 'unavailable',
+  };
+  if (Object.hasOwn(codeKey, error.code)) {
+    setMessage(id, codeKey[error.code]);
+  } else if (Object.hasOwn(statusKey, error.status)) {
+    setMessage(id, statusKey[error.status]);
+  } else if (error.status) {
+    setMessageRenderer(id, () => error.message || t('connection_error', { status: error.status }));
+  } else {
+    const key = !navigator.onLine
+      ? request === 'lookup'
+        ? 'lookup_offline'
+        : 'offline'
+      : request === 'lookup'
+        ? 'lookup_failed'
+        : 'request_failed';
+    setMessage(id, key);
+  }
 }
 
 function showMaker() {
@@ -265,16 +438,39 @@ function showMaker() {
   $('place-picker').hidden = !loggedIn;
   if (loggedIn) updateOnline();
   else resetLookup();
+  updateDraft();
 }
 
-function setPicked(lat, lon, how, needsConfirmation = false) {
-  picked = { lat, lon };
-  $('picked').textContent = `已選位置（${how}）：${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-  $('confirm-picked').textContent = needsConfirmation ? '請在地圖上確認位置，再產生避難卡' : '';
+function renderPicked() {
+  $('picked').textContent = picked
+    ? t('picked', {
+        source: t(picked.source),
+        coordinates: `${picked.lat.toFixed(5)}, ${picked.lon.toFixed(5)}`,
+      })
+    : t('unpicked');
+  $('confirm-picked').textContent = picked?.needsConfirmation ? t('confirm_picked') : '';
+}
+
+function translateMapControls() {
+  const zoom = map?.zoomControl.getContainer();
+  for (const direction of ['in', 'out']) {
+    const control = zoom?.querySelector(`.leaflet-control-zoom-${direction}`);
+    if (!control) continue;
+    const label = t(`zoom_${direction}`);
+    control.title = label;
+    control.setAttribute('aria-label', label);
+  }
+  marker?.getElement()?.setAttribute('alt', t('picked_marker'));
+}
+
+function setPicked(lat, lon, source, needsConfirmation = false) {
+  picked = { lat, lon, source, needsConfirmation };
+  renderPicked();
   if (map) {
     if (!marker) marker = L.marker([lat, lon]).addTo(map);
     marker.setLatLng([lat, lon]);
     map.setView([lat, lon], Math.max(map.getZoom(), 16));
+    translateMapControls();
   }
 }
 
@@ -285,7 +481,8 @@ function initMap() {
     maxZoom: 19,
     attribution: '&copy; OpenStreetMap contributors',
   }).addTo(map);
-  map.on('click', (e) => setPicked(e.latlng.lat, e.latlng.lng, '地圖'));
+  map.on('click', (e) => setPicked(e.latlng.lat, e.latlng.lng, 'map_source'));
+  translateMapControls();
 }
 
 function clearLookupResults() {
@@ -293,7 +490,7 @@ function clearLookupResults() {
   lookupRequest = null;
   $('lookup-submit').disabled = false;
   $('place-results').replaceChildren();
-  $('lookup-status').textContent = navigator.onLine ? '' : LOOKUP_OFFLINE;
+  setMessage('lookup-status', navigator.onLine ? null : 'lookup_offline');
   $('lookup-attribution').replaceChildren();
   $('lookup-attribution').hidden = true;
 }
@@ -321,39 +518,44 @@ function showLookupResults(data) {
     button.append(el('span', '', item.label), el('span', 'hint', detail));
     button.addEventListener('click', () => {
       initMap();
-      setPicked(item.lat, item.lon, item.kind === 'address' ? '地址查詢' : '地標查詢', true);
+      setPicked(
+        item.lat,
+        item.lon,
+        item.kind === 'address' ? 'address_source' : 'landmark_source',
+        true,
+      );
     });
     li.append(button);
     results.append(li);
   }
-  $('lookup-status').textContent = data.hint || `找到 ${data.items.length} 個地點，請選擇。`;
+  setMessage('lookup-status', data.items.length ? 'lookup_matches' : 'lookup_no_matches', {
+    count: data.items.length,
+  });
   const { address, osm } = data.attribution;
   const attribution = $('lookup-attribution');
   const addressLink = el('a', '', `${address.title}（${address.agency}，${address.license}）`);
   addressLink.href = address.page;
   const osmLink = el('a', '', `${osm.title}（${osm.license}）`);
   osmLink.href = osm.page;
-  attribution.append('資料來源：', addressLink, '・', osmLink);
+  const prefix = el('span', '', t('data_sources'));
+  prefix.dataset.i18n = 'data_sources';
+  attribution.append(prefix, addressLink, '・', osmLink);
   attribution.hidden = false;
 }
 
 async function lookupPlace(event) {
   event.preventDefault();
   clearLookupResults();
-  const status = $('lookup-status');
-  if (!navigator.onLine) {
-    status.textContent = LOOKUP_OFFLINE;
-    return;
-  }
+  if (!navigator.onLine) return;
   const query = $('place-query').value.trim();
   if (!query) {
-    status.textContent = '請輸入地址或地標。';
+    setMessage('lookup-status', 'lookup_empty_query');
     return;
   }
   const request = new AbortController();
   lookupRequest = request;
   $('lookup-submit').disabled = true;
-  status.textContent = '查詢中…';
+  setMessage('lookup-status', 'lookup_loading');
   try {
     const data = await api('/api/card/places', { query }, request.signal);
     if (!request.signal.aborted) showLookupResults(data);
@@ -362,12 +564,10 @@ async function lookupPlace(event) {
     if (error.status === 401) {
       sessionStorage.removeItem(TOKEN_KEY);
       showMaker();
-      $('login-error').textContent = error.message;
+      showRequestError('login-error', error, 'lookup');
       $('username').focus();
-    } else if (!navigator.onLine) {
-      status.textContent = LOOKUP_OFFLINE;
     } else {
-      status.textContent = error.status ? error.message : '查詢連線失敗，請稍後再試。';
+      showRequestError('lookup-status', error, 'lookup');
     }
   } finally {
     if (lookupRequest === request) {
@@ -379,7 +579,7 @@ async function lookupPlace(event) {
 
 async function login(event) {
   event.preventDefault();
-  $('login-error').textContent = '';
+  setMessage('login-error', null);
   try {
     const result = await api('/api/auth/login', {
       username: $('username').value,
@@ -389,37 +589,41 @@ async function login(event) {
     $('password').value = '';
     showMaker();
   } catch (error) {
-    $('login-error').textContent = error.message;
+    showRequestError('login-error', error, 'login');
   }
 }
 
 async function make(event) {
   event.preventDefault();
-  $('place-error').textContent = '';
+  setMessage('place-error', null);
   if (!picked) {
-    $('place-error').textContent = '請先選位置。';
+    setMessage('place-error', 'pick_first');
     return;
   }
   $('make').disabled = true;
   try {
-    const card = await api('/api/card', picked);
+    const { lat, lon } = picked;
+    const card = await api('/api/card', { lat, lon });
     const kind = $('place-kind').value;
     const label = $('place-label').value.trim();
     const saved = {
-      title: label ? `${label}（${kind}）` : kind,
+      title: label ? `${label}（${ZH[kind]}）` : ZH[kind],
+      kind,
+      label,
       meeting: $('meeting').value.trim(),
       card,
     };
     localStorage.setItem(STORE_KEY, JSON.stringify(saved));
-    renderCard(saved);
+    hideImage();
+    showCard(saved);
     window.scrollTo(0, 0);
   } catch (error) {
     if (error.status === 401) {
       sessionStorage.removeItem(TOKEN_KEY);
       showMaker();
-      $('login-error').textContent = error.message;
+      showRequestError('login-error', error, 'card');
     } else {
-      $('place-error').textContent = error.message;
+      showRequestError('place-error', error, 'card');
     }
   } finally {
     $('make').disabled = false;
@@ -428,12 +632,12 @@ async function make(event) {
 
 function locate() {
   if (!navigator.geolocation) {
-    $('place-error').textContent = '這個瀏覽器不支援定位，請在地圖上點選。';
+    setMessage('place-error', 'gps_unsupported');
     return;
   }
   navigator.geolocation.getCurrentPosition(
-    (p) => setPicked(p.coords.latitude, p.coords.longitude, '目前位置'),
-    () => ($('place-error').textContent = '無法取得位置，請在地圖上點選。'),
+    (p) => setPicked(p.coords.latitude, p.coords.longitude, 'gps_source'),
+    () => setMessage('place-error', 'gps_unavailable'),
     { enableHighAccuracy: true, timeout: 15000 },
   );
 }
@@ -441,9 +645,8 @@ function locate() {
 function updateOnline() {
   $('offline-flag').hidden = navigator.onLine || !loadSaved();
   if ($('maker').hidden || $('place-picker').hidden) return;
-  const status = $('lookup-status');
   if (navigator.onLine) {
-    if (status.textContent === LOOKUP_OFFLINE) status.textContent = '';
+    if ($('lookup-status').textContent === t('lookup_offline')) setMessage('lookup-status', null);
     initMap();
   } else {
     clearLookupResults();
@@ -451,6 +654,20 @@ function updateOnline() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  language = initialLanguage();
+  applyLanguage();
+  $('card-language').addEventListener('change', (event) => {
+    const choice = event.target.value;
+    if (!Object.hasOwn(CARD_MESSAGES, choice)) return;
+    language = choice;
+    try {
+      localStorage.setItem(LANGUAGE_KEY, choice);
+    } catch {
+      // 儲存被停用時，仍可切換這一頁的語言。
+    }
+    hideImage();
+    applyLanguage();
+  });
   $('login-form').addEventListener('submit', login);
   $('lookup-form').addEventListener('submit', lookupPlace);
   $('place-query').addEventListener('input', clearLookupResults);
@@ -463,19 +680,19 @@ document.addEventListener('DOMContentLoaded', () => {
     showMaker();
   });
   $('delete').addEventListener('click', () => {
-    if (!window.confirm('確定刪除這支手機上保存的避難卡？')) return;
+    if (!window.confirm(t('delete_confirm'))) return;
     localStorage.removeItem(STORE_KEY);
     $('card').hidden = true;
     $('card-actions').hidden = true;
-    $('image-preview').hidden = true;
-    $('image-hint').hidden = true;
+    hideImage();
     showMaker();
+    updateOnline();
   });
   window.addEventListener('online', updateOnline);
   window.addEventListener('offline', updateOnline);
 
   const saved = loadSaved();
-  if (saved) renderCard(saved);
+  if (saved) showCard(saved);
   else showMaker();
   updateOnline();
 

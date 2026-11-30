@@ -1,5 +1,6 @@
 import ANXINGKit
 import CoreLocation
+import Foundation
 import Observation
 
 @MainActor
@@ -10,10 +11,10 @@ final class NavigationLocation: NSObject, CLLocationManagerDelegate {
 
         var message: String {
             switch self {
-            case .waitingForPermission: "請允許定位後再試一次。"
-            case .unavailable: "目前無法取得定位，請稍後再試。"
-            case .inaccurate: "定位精確度不足，請移至空曠處再試。"
-            case .tooOld: "定位資料已過期，請重新取得定位。"
+            case .waitingForPermission: String(localized: "請允許定位後再試一次。")
+            case .unavailable: String(localized: "目前無法取得定位，請稍後再試。")
+            case .inaccurate: String(localized: "定位精確度不足，請移至空曠處再試。")
+            case .tooOld: String(localized: "定位資料已過期，請重新取得定位。")
             }
         }
     }

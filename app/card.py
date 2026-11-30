@@ -28,17 +28,17 @@ GUIDANCE = {
     'shelter': '收容處所由區公所決定是否開設，請依官方公告前往；名冊不代表已開設或有空位。',
 }
 CONTACTS = [
-    {'label': '消防、救護', 'number': '119'},
-    {'label': '警察', 'number': '110'},
+    {'id': 'fire_ambulance', 'label': '消防、救護', 'number': '119'},
+    {'id': 'police', 'label': '警察', 'number': '110'},
 ]
 # Official web links are left out until their addresses are confirmed (2026-11-30: the address
 # tried for 防災臺北 could not be loaded, certificate error), so the card never prints a wrong link.
 LINKS: list[dict] = []
-NOTICES = [
-    '步行時間依 OpenStreetMap 步行路網估算，不含震後道路受損、擁擠與排隊。',
-    '場所座標多為場所中心，不是入口；請平時實際走一次確認入口。',
-    '名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。',
-]
+NOTICES = {
+    'walking_estimate': '步行時間依 OpenStreetMap 步行路網估算，不含震後道路受損、擁擠與排隊。',
+    'site_coordinates': '場所座標多為場所中心，不是入口；請平時實際走一次確認入口。',
+    'planned_capacity': '名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。',
+}
 
 
 def _minutes(metres: float, speed: float) -> int:
@@ -106,7 +106,8 @@ def build_card(repository, lat: float, lon: float) -> dict:
         'guidance': GUIDANCE,
         'contacts': CONTACTS,
         'links': LINKS,
-        'notices': NOTICES,
+        'notices': list(NOTICES.values()),
+        'notice_ids': list(NOTICES),
         'catalog_version': meta.get('version'),
         'osm_timestamp': graph.meta.get('timestamp'),
         'attribution': '場所：臺北市教育局避難收容處所一覽表、公園處防災公園；路網：© OpenStreetMap contributors，ODbL 1.0',

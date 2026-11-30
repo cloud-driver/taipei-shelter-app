@@ -1,0 +1,34 @@
+{
+  "sourceLanguage": "zh-Hant",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算到避難場所的步行路線，只在使用 App 時讀取。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your location is read only while you use the app to calculate a walking route to an evacuation site."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng chỉ đọc vị trí khi bạn đang sử dụng ứng dụng để tính tuyến đường đi bộ đến địa điểm sơ tán."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi hanya dibaca saat Anda menggunakan aplikasi untuk menghitung rute jalan kaki ke lokasi evakuasi."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

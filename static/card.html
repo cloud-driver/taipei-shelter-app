@@ -9,93 +9,133 @@
     <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="/static/card.css" />
     <script src="/static/vendor/leaflet/leaflet.js" defer></script>
+    <script src="/static/card-i18n.js" defer></script>
     <script src="/static/card.js" defer></script>
   </head>
   <body>
     <main id="main">
-      <p class="offline-flag" id="offline-flag" hidden>目前沒有網路：顯示的是手機上保存的卡片。</p>
+      <label class="language-picker" for="card-language">
+        <span data-i18n="language">語言</span>
+        <select id="card-language">
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="zh-Hant-easy" lang="zh-Hant">易讀中文</option>
+          <option value="en" lang="en">English</option>
+          <option value="vi" lang="vi">Tiếng Việt</option>
+          <option value="id" lang="id">Bahasa Indonesia</option>
+        </select>
+      </label>
+      <p class="draft-notice" id="maker-draft" hidden></p>
+      <p class="offline-flag" id="offline-flag" data-i18n="offline_card" hidden>
+        目前沒有網路：顯示的是手機上保存的卡片。
+      </p>
 
       <article class="card" id="card" hidden aria-live="polite"></article>
 
       <div class="actions" id="card-actions" hidden>
-        <button type="button" id="print">列印</button>
-        <button type="button" id="save-image">存成圖片</button>
-        <button type="button" id="edit" class="secondary">重新製作</button>
-        <button type="button" id="delete" class="secondary">刪除這張卡</button>
+        <button type="button" id="print" data-i18n="print">列印</button>
+        <button type="button" id="save-image" data-i18n="save_image">存成圖片</button>
+        <button type="button" id="edit" class="secondary" data-i18n="edit">重新製作</button>
+        <button type="button" id="delete" class="secondary" data-i18n="delete">刪除這張卡</button>
       </div>
-      <p class="hint" id="image-hint" hidden>
+      <p class="hint" id="image-hint" data-i18n="image_hint" hidden>
         圖片已產生。手機上若沒有自動下載，請長按圖片存到相簿；也可以直接截圖。
       </p>
-      <img id="image-preview" alt="避難卡圖片" hidden />
+      <img id="image-preview" alt="避難卡圖片" data-i18n-alt="image_alt" hidden />
 
       <section class="panel" id="maker" hidden>
-        <h1>製作地震避難卡</h1>
-        <p>
+        <h1 data-i18n="maker_heading">製作地震避難卡</h1>
+        <p data-i18n="maker_intro">
           選一個你常待的地方（住家、公司或學校），卡片會列出最近的室外空曠處和收容處所，以及步行時間。卡片存在這支手機上，之後沒有網路也能打開。
         </p>
 
         <form id="login-form" hidden>
-          <h2>先登入</h2>
-          <p class="hint">製作卡片需要登入；看已存好的卡片不需要。</p>
-          <label
-            >帳號 <input id="username" autocomplete="username" required maxlength="40"
-          /></label>
-          <label
-            >密碼
+          <h2 data-i18n="login_heading">先登入</h2>
+          <p class="hint" data-i18n="login_hint">製作卡片需要登入；看已存好的卡片不需要。</p>
+          <label>
+            <span data-i18n="username">帳號</span>
+            <input id="username" autocomplete="username" required maxlength="40" />
+          </label>
+          <label>
+            <span data-i18n="password">密碼</span>
             <input
               id="password"
               type="password"
               autocomplete="current-password"
               required
               maxlength="128"
-          /></label>
-          <button type="submit">登入</button>
-          <p class="hint">還沒有帳號？請到<a href="/">安行首頁</a>的「帳號與需求」註冊。</p>
+            />
+          </label>
+          <button type="submit" data-i18n="login">登入</button>
+          <p class="hint">
+            <a href="/" data-i18n="register">還沒有帳號？請到安行首頁的「帳號與需求」註冊。</a>
+          </p>
           <p class="error" id="login-error" role="alert"></p>
         </form>
 
         <section id="place-picker" aria-labelledby="place-heading" hidden>
-          <h2 id="place-heading">選地點</h2>
+          <h2 id="place-heading" data-i18n="place_heading">選地點</h2>
           <form id="lookup-form" method="post" autocomplete="off">
-            <label for="place-query">輸入地址或地標</label>
+            <label for="place-query" data-i18n="lookup_label">輸入地址或地標</label>
             <div class="lookup-controls">
               <input id="place-query" type="search" maxlength="80" spellcheck="false" required />
-              <button type="submit" id="lookup-submit" class="secondary">查詢</button>
+              <button type="submit" id="lookup-submit" class="secondary" data-i18n="search">
+                查詢
+              </button>
             </div>
             <p class="hint" id="lookup-status" role="status"></p>
             <ul
               class="place-results"
               id="place-results"
               aria-label="查詢結果"
+              data-i18n-aria-label="results"
               aria-live="polite"
             ></ul>
             <p class="hint" id="lookup-attribution" hidden></p>
           </form>
           <form id="place-form">
-            <label
-              >這張卡是哪裡的
+            <label>
+              <span data-i18n="place_kind">這張卡是哪裡的</span>
               <select id="place-kind">
-                <option>住家</option>
-                <option>公司</option>
-                <option>學校</option>
-                <option>其他</option>
+                <option value="home" data-i18n="home">住家</option>
+                <option value="work" data-i18n="work">公司</option>
+                <option value="school" data-i18n="school">學校</option>
+                <option value="other" data-i18n="other">其他</option>
               </select>
             </label>
-            <label
-              >卡片標題（選填，只存在手機上）
-              <input id="place-label" maxlength="20" placeholder="例如：外婆家" />
+            <label>
+              <span data-i18n="label">卡片標題（選填，只存在手機上）</span>
+              <input
+                id="place-label"
+                maxlength="20"
+                placeholder="例如：外婆家"
+                data-i18n-placeholder="label_example"
+              />
             </label>
-            <button type="button" id="locate" class="secondary">使用目前位置</button>
-            <p class="hint">或在地圖上點一下你的位置（地圖需要網路）。</p>
-            <div id="map" role="application" aria-label="選擇位置的地圖"></div>
+            <button type="button" id="locate" class="secondary" data-i18n="locate">
+              使用目前位置
+            </button>
+            <p class="hint" data-i18n="map_hint">或在地圖上點一下你的位置（地圖需要網路）。</p>
+            <div
+              id="map"
+              role="application"
+              aria-label="選擇位置的地圖"
+              data-i18n-aria-label="map_label"
+            ></div>
             <p class="hint" id="picked" aria-live="polite">還沒選位置。</p>
             <p class="hint" id="confirm-picked" aria-live="polite"></p>
-            <label
-              >家人集合點（選填，只存在手機上）
-              <input id="meeting" maxlength="40" placeholder="例如：巷口便利商店前" />
+            <label>
+              <span data-i18n="meeting_label">家人集合點（選填，只存在手機上）</span>
+              <input
+                id="meeting"
+                maxlength="40"
+                placeholder="例如：巷口便利商店前"
+                data-i18n-placeholder="meeting_example"
+              />
             </label>
-            <button type="submit" id="make">產生避難卡</button>
-            <p class="hint">位置只用來計算這一次，伺服器不會保存。服務範圍限臺北市。</p>
+            <button type="submit" id="make" data-i18n="make">產生避難卡</button>
+            <p class="hint" data-i18n="privacy">
+              位置只用來計算這一次，伺服器不會保存。服務範圍限臺北市。
+            </p>
             <p class="error" id="place-error" role="alert"></p>
           </form>
         </section>

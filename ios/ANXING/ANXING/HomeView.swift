@@ -10,6 +10,7 @@ struct HomeView: View {
 
     var body: some View {
         List {
+            TranslationDraftNotice()
             HomeSections(user: user, event: event) { active in
                 Section {
                     NavigationLink("開啟地圖") {
@@ -59,14 +60,15 @@ private enum HomeEvent {
 }
 
 private struct HomeSections<MapLink: View>: View {
+    @Environment(\.locale) private var locale
     let user: User?
     let event: HomeEvent?
     @ViewBuilder let mapLink: (Event) -> MapLink
 
-    private static var taipeiDate: Date.FormatStyle {
+    private var taipeiDate: Date.FormatStyle {
         Date.FormatStyle(
             date: .abbreviated, time: .shortened,
-            locale: Locale(identifier: "zh_TW"), timeZone: TimeZone(identifier: "Asia/Taipei")!
+            locale: locale, timeZone: TimeZone(identifier: "Asia/Taipei")!
         )
     }
 
@@ -85,9 +87,12 @@ private struct HomeSections<MapLink: View>: View {
             Section("事件") {
                 Text(event.title).font(.headline)
                 LabeledContent("模式", value: modeLabel(event.mode))
-                LabeledContent("開始（臺北時間）", value: event.startsAt.formatted(Self.taipeiDate))
                 LabeledContent(
-                    "結束（臺北時間）", value: event.endsAt?.formatted(Self.taipeiDate) ?? "未指定"
+                    "開始（臺北時間）", value: event.startsAt.formatted(taipeiDate)
+                )
+                LabeledContent(
+                    "結束（臺北時間）",
+                    value: event.endsAt?.formatted(taipeiDate) ?? String(localized: "未指定")
                 )
                 Text(event.notice)
             }
@@ -105,17 +110,17 @@ private struct HomeSections<MapLink: View>: View {
 
     private func roleLabel(_ role: OpenAPIValue<User.Role>) -> String {
         switch role {
-        case .known(.member): "一般使用者"
-        case .known(.admin): "管理員"
-        case .unknown: "未知角色"
+        case .known(.member): String(localized: "一般使用者")
+        case .known(.admin): String(localized: "管理員")
+        case .unknown: String(localized: "未知角色")
         }
     }
 
     private func modeLabel(_ mode: OpenAPIValue<Event.Mode>) -> String {
         switch mode {
-        case .known(.drill): "演練"
-        case .known(.real): "真實事件"
-        case .unknown: "未知模式"
+        case .known(.drill): String(localized: "演練")
+        case .known(.real): String(localized: "真實事件")
+        case .unknown: String(localized: "未知模式")
         }
     }
 }

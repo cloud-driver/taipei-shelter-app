@@ -19,7 +19,7 @@ struct ANXINGApp: App {
                         LoginView(
                             canSignIn: model.canSignIn,
                             configurationMessage: model.loginConfigurationMessage
-                                ?? (model.serverURL == nil ? "尚未設定伺服器網址。" : nil),
+                                ?? (model.serverURL == nil ? String(localized: "尚未設定伺服器網址。") : nil),
                             isSigningIn: model.isManagingSession
                         ) {
                             Task { await model.signIn() }

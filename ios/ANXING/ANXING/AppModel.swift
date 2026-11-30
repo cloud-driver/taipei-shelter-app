@@ -24,7 +24,9 @@ final class AppModel {
     init(bundle: Bundle = .main) {
         let clientID = bundle.object(forInfoDictionaryKey: "ANXINGGoogleClientID") as? String ?? ""
         if clientID.isEmpty {
-            loginConfigurationMessage = "尚未設定 Google Client ID（見 ios/ANXING/README.md）"
+            loginConfigurationMessage = String(
+                localized: "尚未設定 Google Client ID（見 ios/ANXING/README.md）"
+            )
             googleConfiguration = nil
         } else if let configuration = try? GoogleOAuthConfiguration(clientID: clientID),
                   let urlTypes = bundle.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]],
@@ -34,7 +36,9 @@ final class AppModel {
             loginConfigurationMessage = nil
             googleConfiguration = configuration
         } else {
-            loginConfigurationMessage = "Google Client ID 或 URL scheme 設定有誤（見 ios/ANXING/README.md）"
+            loginConfigurationMessage = String(
+                localized: "Google Client ID 或 URL scheme 設定有誤（見 ios/ANXING/README.md）"
+            )
             googleConfiguration = nil
         }
 

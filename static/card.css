@@ -99,6 +99,17 @@ select {
   background: #fff3cd;
   font-weight: 700;
 }
+.language-picker {
+  margin-top: 0;
+}
+.draft-notice {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.draft-notice span {
+  display: block;
+}
 .lookup-controls {
   display: flex;
   gap: 8px;
@@ -232,6 +243,8 @@ select {
     padding: 0;
   }
   .actions,
+  .language-picker,
+  #maker-draft,
   .panel,
   .hint,
   .offline-flag,

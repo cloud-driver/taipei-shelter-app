@@ -80,9 +80,24 @@ def test_card_lists_registry_destinations_nearest_first(client):
     assert 'lat' not in card and 'lon' not in card
 
 
+def test_card_translation_ids_preserve_original_text(client):
+    card = client.post('/api/card', json=DAAN, headers=account(client)).json()
+    assert dict(zip(card['notice_ids'], card['notices'], strict=True)) == {
+        'walking_estimate': '步行時間依 OpenStreetMap 步行路網估算，不含震後道路受損、擁擠與排隊。',
+        'site_coordinates': '場所座標多為場所中心，不是入口；請平時實際走一次確認入口。',
+        'planned_capacity': '名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。',
+    }
+    assert card['contacts'] == [
+        {'id': 'fire_ambulance', 'label': '消防、救護', 'number': '119'},
+        {'id': 'police', 'label': '警察', 'number': '110'},
+    ]
+
+
 def test_card_page_is_cached_for_offline_use(client):
     page = client.get('/card')
     assert page.status_code == 200 and 'card.js' in page.text
+    assert page.text.index('/static/card-i18n.js') < page.text.index('/static/card.js')
     worker = client.get('/sw.js').text
     for path in ("'/card'", "'/static/card.js'", "'/static/card.css'"):
         assert path in worker
+    assert "'/static/card-i18n.js'" in worker

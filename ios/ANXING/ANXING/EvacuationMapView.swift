@@ -102,8 +102,11 @@ struct EvacuationMapView: View {
             }
             if model.location.isAuthorized { UserAnnotation() }
             if let origin = model.manualOrigin {
-                Marker("手動起點（演練）", systemImage: "hand.tap", coordinate: origin.mapCoordinate)
-                    .tint(.purple)
+                Marker(
+                    String(localized: "手動起點（演練）"),
+                    systemImage: "hand.tap", coordinate: origin.mapCoordinate
+                )
+                .tint(.purple)
             }
             if let route = model.state.route, let destination = routePoints.last, routePoints.count >= 2 {
                 MapPolyline(coordinates: routePoints.map(\.mapCoordinate))
@@ -114,12 +117,17 @@ struct EvacuationMapView: View {
                             dash: route.status == .known(.rerouteRequired) ? [7, 6] : []
                         )
                     )
-                Marker("抵達位置：\(route.shelterName)", systemImage: "flag.checkered",
-                       coordinate: destination.mapCoordinate)
-                    .tint(.indigo)
+                Marker(
+                    String(localized: "抵達位置：\(route.shelterName)"),
+                    systemImage: "flag.checkered", coordinate: destination.mapCoordinate
+                )
+                .tint(.indigo)
                 if let origin = model.state.origin ?? routePoints.first, origin != model.manualOrigin {
-                    Marker("路線起點", systemImage: "figure.walk", coordinate: origin.mapCoordinate)
-                        .tint(.indigo)
+                    Marker(
+                        String(localized: "路線起點"),
+                        systemImage: "figure.walk", coordinate: origin.mapCoordinate
+                    )
+                    .tint(.indigo)
                 }
             }
         }
@@ -176,7 +184,7 @@ struct EvacuationMapView: View {
                     Text("長按地圖可選擇演練起點").font(.subheadline).foregroundStyle(.secondary)
                 }
                 if model.manualOrigin != nil {
-                    LabeledContent("起點", value: "手動起點（演練）")
+                    LabeledContent("起點", value: String(localized: "手動起點（演練）"))
                     Button("使用目前定位") { model.useGPS() }.disabled(model.isBusy)
                 }
             }
@@ -300,7 +308,8 @@ private extension Shelter {
     }
 
     var markerTitle: String {
-        navigationEnabled ? "\(name)（\(kindLabel)）" : "\(name)（\(navigationLabel)）"
+        let label = navigationEnabled ? kindLabel : navigationLabel
+        return String(localized: "\(name)（\(label)）")
     }
 
     var markerSymbol: String {

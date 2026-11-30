@@ -37,7 +37,10 @@ struct DevelopmentSettingsView: View {
             }
             if let health {
                 Section("連線結果") {
-                    LabeledContent("狀態", value: health.status.rawValue)
+                    LabeledContent(
+                        "狀態",
+                        value: health.status == .known(.ready) ? String(localized: "就緒") : health.status.rawValue
+                    )
                     LabeledContent("API 版本", value: health.apiVersion)
                 }
             }

@@ -20,6 +20,13 @@ App 透過系統瀏覽器工作階段使用 PKCE 登入，僅要求 `openid`，�
 
 SwiftUI 首頁與避難地圖預覽使用 API v0.3 範例。在根目錄執行 `ruby ios/ANXINGKit/Scripts/extract-fixtures.rb` 可重新匯出預覽與套件測試用的 JSON。
 
+### 測試 App 語言
+
+- 在模擬器開啟「設定」▸「App」▸「ANXING」▸「語言」。iOS 17 可直接在「設定」找到「ANXING」。如果沒有語言選項，先在「一般」▸「語言與地區」加入要測試的語言，再回到 App 設定。
+- 也可從 Xcode 的 **Product ▸ Scheme ▸ Edit Scheme ▸ Run ▸ Options ▸ App Language** 選擇語言，重新執行 App。
+- 分別確認繁體中文、英文、越南文和印尼文的登入、首頁、地圖及路線畫面。首次規劃路線時確認定位權限提示。英、越、印尼文的登入與首頁會顯示翻譯草稿與繁中提示。易讀繁中在網頁避難卡提供。
+- 介面字串在 `ANXING/Localizable.xcstrings`，定位權限說明在 `ANXING/InfoPlist.xcstrings`。事件標題與公告、路線警告、未知錯誤碼的訊息與場所名稱沿用後端原文。事件與路線時間仍以臺北時區顯示。
+
 ## 地圖與路線
 
 1. 登入後在進行中的演練按「開啟地圖」。地圖載入完整場所名冊，預設只標示可導航場所。開啟「顯示不可導航場所」可查看原因；缺少座標的場所會列在地圖下方。

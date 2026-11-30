@@ -58,8 +58,9 @@ struct RoutePanel: View {
                     DisclosureGroup("路線步驟", isExpanded: $stepsExpanded) {
                         VStack(alignment: .leading, spacing: 8) {
                             ForEach(Array(route.steps.enumerated()), id: \.offset) { _, step in
+                                let roadName = step.name.isEmpty ? String(localized: "未命名道路") : step.name
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("\(maneuver(step.maneuver)) · \(step.name.isEmpty ? "未命名道路" : step.name)")
+                                    Text("\(maneuver(step.maneuver)) · \(roadName)")
                                     Text(distance(step.distanceM)).foregroundStyle(.secondary)
                                 }
                                 .accessibilityElement(children: .combine)
@@ -77,18 +78,19 @@ struct RoutePanel: View {
 
     private var statusText: String {
         switch route.status {
-        case .known(.active): "路線有效"
-        case .known(.rerouteRequired): "路線需更新：\(rerouteReason)"
-        case .known(.superseded): "此路線已由新路線取代"
-        case .known(.completed): "已完成"
-        case .known(.expired): "路線已到期"
-        case .unknown: "路線狀態未確認"
+        case .known(.active): String(localized: "路線有效")
+        case .known(.rerouteRequired): String(localized: "路線需更新：\(rerouteReason)")
+        case .known(.superseded): String(localized: "此路線已由新路線取代")
+        case .known(.completed): String(localized: "已完成")
+        case .known(.expired): String(localized: "路線已到期")
+        case .unknown: String(localized: "路線狀態未確認")
         }
     }
 
     private var walkingTime: String {
         let minutes = (Double(route.durationSeconds) / 60).rounded(.up)
-        return "\(minutes.formatted(.number.precision(.fractionLength(0)))) 分鐘"
+        let count = minutes.formatted(.number.precision(.fractionLength(0)))
+        return String(localized: "\(count) 分鐘")
     }
 
     private var statusIcon: String {
@@ -101,22 +103,22 @@ struct RoutePanel: View {
 
     private var rerouteReason: String {
         switch route.rerouteReason {
-        case .known(.roadClosed): "道路封閉"
-        case .known(.roadCongested): "道路擁擠"
-        case .known(.shelterCrowded): "場所擁擠"
-        case .known(.shelterUnavailable): "場所暫停"
-        case .unknown, nil: "原因未確認"
+        case .known(.roadClosed): String(localized: "道路封閉")
+        case .known(.roadCongested): String(localized: "道路擁擠")
+        case .known(.shelterCrowded): String(localized: "場所擁擠")
+        case .known(.shelterUnavailable): String(localized: "場所暫停")
+        case .unknown, nil: String(localized: "原因未確認")
         }
     }
 
     private func maneuver(_ value: OpenAPIValue<RouteStep.Maneuver>) -> String {
         switch value {
-        case .known(.depart): "出發"
-        case .known(.continue): "直行"
-        case .known(.turnLeft): "左轉"
-        case .known(.turnRight): "右轉"
-        case .known(.uTurn): "迴轉"
-        case .unknown: "繼續前進"
+        case .known(.depart): String(localized: "出發")
+        case .known(.continue): String(localized: "直行")
+        case .known(.turnLeft): String(localized: "左轉")
+        case .known(.turnRight): String(localized: "右轉")
+        case .known(.uTurn): String(localized: "迴轉")
+        case .unknown: String(localized: "繼續前進")
         }
     }
 
@@ -124,8 +126,9 @@ struct RoutePanel: View {
 
     private func distance(_ metres: Double) -> String {
         if metres >= 1000 {
-            return "\((metres / 1000).formatted(.number.precision(.fractionLength(1)))) km"
+            let kilometres = (metres / 1000).formatted(.number.precision(.fractionLength(1)))
+            return String(localized: "\(kilometres) km")
         }
-        return "\(metres.formatted(.number.precision(.fractionLength(0)))) m"
+        return String(localized: "\(metres.formatted(.number.precision(.fractionLength(0)))) m")
     }
 }
