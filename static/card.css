@@ -1,0 +1,220 @@
+:root {
+  --ink: #111;
+  --muted: #444;
+  --teal: #0f5a4f;
+  --line: #222;
+  --paper: #fff;
+  --soft: #eef4f1;
+  --red: #a32b26;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--soft);
+  color: var(--ink);
+  font:
+    20px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Noto Sans TC',
+    'PingFang TC',
+    sans-serif;
+}
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  min-height: 52px;
+  padding: 8px 20px;
+  border: 2px solid var(--teal);
+  border-radius: 10px;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.secondary {
+  background: #fff;
+  color: var(--teal);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #e08a00;
+  outline-offset: 2px;
+}
+label {
+  display: block;
+  margin: 12px 0;
+  font-weight: 600;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  border: 2px solid #777;
+  border-radius: 8px;
+  background: #fff;
+}
+.panel {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #fff;
+}
+.panel h1 {
+  margin: 0 0 8px;
+  font-size: 1.5em;
+}
+.panel h2 {
+  margin: 20px 0 4px;
+  font-size: 1.2em;
+}
+.hint {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+.error {
+  color: var(--red);
+  font-weight: 700;
+}
+.offline-flag {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff3cd;
+  font-weight: 700;
+}
+#map {
+  height: 300px;
+  border: 2px solid #777;
+  border-radius: 10px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+#image-preview {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 8px auto;
+  border: 1px solid #999;
+}
+
+/* The card itself: large type, black on white, nothing that needs colour to be understood. */
+.card {
+  padding: 22px 22px 16px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.card h1 {
+  margin: 0;
+  font-size: 1.6em;
+  line-height: 1.25;
+}
+.card .place {
+  margin: 2px 0 12px;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.card h2 {
+  margin: 18px 0 6px;
+  padding-top: 10px;
+  border-top: 2px solid var(--line);
+  font-size: 1.2em;
+}
+.card .lead {
+  margin: 6px 0;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.card ol {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.card li {
+  margin: 8px 0;
+}
+.card .name {
+  font-size: 1.15em;
+  font-weight: 800;
+}
+.card .time {
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.card .detail {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+.card .phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 4px 0;
+  font-size: 1.35em;
+  font-weight: 800;
+}
+.card .phones a {
+  color: var(--ink);
+}
+.card .meeting {
+  font-size: 1.15em;
+  font-weight: 800;
+}
+.card .notes {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.75em;
+  line-height: 1.45;
+}
+.card .notes p {
+  margin: 3px 0;
+}
+
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 10mm;
+  }
+  body {
+    background: #fff;
+    font-size: 13pt;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .actions,
+  .panel,
+  .hint,
+  .offline-flag,
+  #image-preview {
+    display: none !important;
+  }
+  .card {
+    border-width: 2px;
+    break-inside: avoid;
+  }
+  .card .phones a {
+    text-decoration: none;
+  }
+}

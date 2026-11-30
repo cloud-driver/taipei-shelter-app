@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#142f2b" />
+    <title>地震避難卡・安行 ANXING</title>
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/static/card.css" />
+    <script src="/static/vendor/leaflet/leaflet.js" defer></script>
+    <script src="/static/card.js" defer></script>
+  </head>
+  <body>
+    <main id="main">
+      <p class="offline-flag" id="offline-flag" hidden>目前沒有網路：顯示的是手機上保存的卡片。</p>
+
+      <article class="card" id="card" hidden aria-live="polite"></article>
+
+      <div class="actions" id="card-actions" hidden>
+        <button type="button" id="print">列印</button>
+        <button type="button" id="save-image">存成圖片</button>
+        <button type="button" id="edit" class="secondary">重新製作</button>
+        <button type="button" id="delete" class="secondary">刪除這張卡</button>
+      </div>
+      <p class="hint" id="image-hint" hidden>
+        圖片已產生。手機上若沒有自動下載，請長按圖片存到相簿；也可以直接截圖。
+      </p>
+      <img id="image-preview" alt="避難卡圖片" hidden />
+
+      <section class="panel" id="maker" hidden>
+        <h1>製作地震避難卡</h1>
+        <p>
+          選一個你常待的地方（住家、公司或學校），卡片會列出最近的室外空曠處和收容處所，以及步行時間。卡片存在這支手機上，之後沒有網路也能打開。
+        </p>
+
+        <form id="login-form" hidden>
+          <h2>先登入</h2>
+          <p class="hint">製作卡片需要登入；看已存好的卡片不需要。</p>
+          <label
+            >帳號 <input id="username" autocomplete="username" required maxlength="40"
+          /></label>
+          <label
+            >密碼
+            <input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              maxlength="128"
+          /></label>
+          <button type="submit">登入</button>
+          <p class="hint">還沒有帳號？請到<a href="/">安行首頁</a>的「帳號與需求」註冊。</p>
+          <p class="error" id="login-error" role="alert"></p>
+        </form>
+
+        <form id="place-form" hidden>
+          <h2>選地點</h2>
+          <label
+            >這張卡是哪裡的
+            <select id="place-kind">
+              <option>住家</option>
+              <option>公司</option>
+              <option>學校</option>
+              <option>其他</option>
+            </select>
+          </label>
+          <label
+            >卡片標題（選填，只存在手機上）
+            <input id="place-label" maxlength="20" placeholder="例如：外婆家" />
+          </label>
+          <button type="button" id="locate" class="secondary">使用目前位置</button>
+          <p class="hint">或在地圖上點一下你的位置（地圖需要網路）。</p>
+          <div id="map" role="application" aria-label="選擇位置的地圖"></div>
+          <p class="hint" id="picked">還沒選位置。</p>
+          <label
+            >家人集合點（選填，只存在手機上）
+            <input id="meeting" maxlength="40" placeholder="例如：巷口便利商店前" />
+          </label>
+          <button type="submit" id="make">產生避難卡</button>
+          <p class="hint">位置只用來計算這一次，伺服器不會保存。服務範圍限臺北市。</p>
+          <p class="error" id="place-error" role="alert"></p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

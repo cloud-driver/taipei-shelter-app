@@ -158,3 +158,10 @@ class Event(Model):
     magnitude: float = Field(ge=0, le=10)
     drill: Literal[True] = True
     source: str = Field(min_length=2, max_length=120)
+
+
+class CardRequest(Model):
+    """A place for the evacuation card; the server uses it once and never stores it."""
+
+    lat: float = Field(ge=24.94, le=25.23)
+    lon: float = Field(ge=121.44, le=121.69)

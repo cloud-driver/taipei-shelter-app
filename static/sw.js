@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'anxing-shell-v2';
+const CACHE = 'anxing-shell-v3';
 const FILES = [
   '/',
   '/static/style.css',
@@ -9,6 +9,9 @@ const FILES = [
   '/static/public-map.js',
   '/static/vendor/leaflet/leaflet.js',
   '/static/vendor/leaflet/leaflet.css',
+  '/card',
+  '/static/card.css',
+  '/static/card.js',
 ];
 self.addEventListener('install', (event) =>
   event.waitUntil(

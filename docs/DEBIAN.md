@@ -21,6 +21,8 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now taipei-shelter
 sudo systemctl status taipei-shelter --no-pager
 curl --fail http://127.0.0.1:8765/api/health
+# App 用的新版 API（/api/v1）：資料庫與 data/public 快照都可讀時回 200，否則 503
+curl --fail http://127.0.0.1:8765/api/v1/health
 ```
 
 **必須完整複製 `data/public/`**，內含官方名冊、無障礙標記與壓縮 OSM 路網；不需要在 Debian 首次啟動時下載圖磚或 Overpass。首次導航會延遲載入約161478節點／221520路段，請為 Python 程序預留至少1GB RAM，實際用量依執行環境而異。圖磚由瀏覽器以HTTPS向OSM載入。
@@ -105,6 +107,7 @@ sudo systemctl enable --now taipei-shelter-prune.timer
 ```bash
 sudo journalctl -u taipei-shelter -n 80 --no-pager
 curl -i http://127.0.0.1:8765/api/health
+curl -i http://127.0.0.1:8765/api/v1/health  # 503 時 details.unavailable 列出缺的項目
 sudo systemctl restart taipei-shelter
 ```
 

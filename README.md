@@ -21,6 +21,8 @@ cd taipei-shelter
 | 主操作介面 | http://127.0.0.1:8765/ |
 | 獨立 API 整合測試頁 | http://127.0.0.1:8765/test |
 | 管理介面 | http://127.0.0.1:8765/admin |
+| 地震避難卡（原型，需登入帳號製作，之後離線可開） | http://127.0.0.1:8765/card |
+| App 用新版 API 健康檢查（`/api/v1`） | http://127.0.0.1:8765/api/v1/health |
 | 可操作 API 文件 | http://127.0.0.1:8765/docs |
 | OpenAPI 規格 | http://127.0.0.1:8765/openapi.json |
 
@@ -97,6 +99,10 @@ cd taipei-shelter
 | `app/db.py`、`app/models.py`、`app/datasets.py` | SQLite 結構與交易、API 輸入模型、匯入資料驗證 |
 | `app/cli.py` | 管理指令：金鑰、匯出／驗證／匯入資料、備份、保存期限清理 |
 | `app/population.py`、`app/scenarios.py` | 里人口與里界讀取、TWD97 面積與點位落里；立即避險／收容兩種分析情境 |
+| `app/origins.py`、`app/daytime.py`、`app/access.py`、`app/supply.py`、`app/osm_parks.py` | W2–W3 分析：居住起點、捷運日間敏感度、步行可達性、供需缺口、OSM 公園敏感度 |
+| `app/daan_experiment.py` | W4：A／B／C 策略套用大安區真實路網與名冊容量 |
+| `app/card.py` | 地震避難卡資料（`POST /api/card`，頁面 `/card`） |
+| `app/api_v1.py` | App 用新版 API 骨架（`/api/v1`）：錯誤格式、`Idempotency-Key`、分頁游標、健康檢查；契約見 `docs/api/` |
 | `static/` | 原生 HTML/CSS/JS 前端（`vendor/` 為 Leaflet） |
 | `scripts/` | 公開資料同步與快照建置、里人口核對與地圖、HTTP smoke 測試 |
 | `data/public/` | 官方名冊與 OSM 路網快照、`population/` 里人口與里界；`data/demo.json` 為合成演練資料 |

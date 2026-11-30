@@ -11,8 +11,10 @@ All drill data is synthetic; nothing here promises real shelter space or rescue 
 """
 
 import csv
+import hashlib
 import io
 import json
+import logging
 import os
 import secrets
 import sqlite3
@@ -22,15 +24,31 @@ from contextlib import closing
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .api_v1 import (
+    STATUS_CODES,
+    STATUS_MESSAGES,
+    ApiError,
+    CursorCodec,
+    Idempotency,
+    api_error_response,
+    error_response,
+    is_v1,
+    new_request_id,
+)
+from .api_v1 import make_router as make_v1_router
+from .card import build_card
 from .db import Database, admin_secret, bump_revision, expire, get_dataset, loads
 from .models import (
+    CardRequest,
     Event,
     Login,
     Mode,
@@ -44,6 +62,7 @@ from .models import (
     ShelterUpdate,
     Transition,
 )
+from .population import VillageIndex, read_boundaries
 from .public_map import PublicRepository, make_router
 from .routing import ACTIVE as ACTIVE_STATUSES
 from .routing import analysis, blocked_targets, candidates, invalidate, shortest_paths
@@ -59,6 +78,7 @@ from .security import (
 from .simulation import experiment
 
 ROOT = Path(__file__).resolve().parent.parent
+logger = logging.getLogger('anxing')
 DATA_DIR = Path(os.environ.get('SHELTER_DATA_DIR', ROOT / '.local'))
 API_VERSION = '2.0.0'
 DEFAULT_ALLOWED_HOSTS = '127.0.0.1,localhost,[::1],testserver'
@@ -149,45 +169,96 @@ def create_app(db_path=None, admin_token=None, public_data_dir=None):
 
     @app.middleware('http')
     async def guard(request: Request, call_next):
-        """Reject cross-origin writes and oversized bodies; add security headers."""
+        """Reject cross-origin writes and oversized bodies; add request IDs and security headers."""
+        request_id = new_request_id()
+        request.state.request_id = request_id
+        v1 = is_v1(request.url.path)
+
+        def refuse(status, message):
+            if v1:
+                return error_response(request_id, status, STATUS_CODES[status], message)
+            return JSONResponse({'detail': {'message': message}}, status_code=status)
+
+        response = None
         if request.method in ('POST', 'PUT', 'PATCH', 'DELETE'):
             origin = request.headers.get('origin')
+            limit = MAX_PHOTO_BODY if request.url.path.endswith('/photo') else MAX_JSON_BODY
+            size = request.headers.get('content-length')
             if origin and origin not in (
                 f'http://{request.headers.get("host")}',
                 f'https://{request.headers.get("host")}',
             ):
-                return JSONResponse({'detail': {'message': '不允許跨來源寫入'}}, status_code=403)
-            limit = MAX_PHOTO_BODY if request.url.path.endswith('/photo') else MAX_JSON_BODY
-            size = request.headers.get('content-length')
-            if size and (not size.isdigit() or int(size) > limit):
-                return JSONResponse({'detail': {'message': '請求內容過大'}}, status_code=413)
-            chunks = bytearray()
-            async for chunk in request.stream():
-                chunks.extend(chunk)
-                if len(chunks) > limit:
-                    return JSONResponse({'detail': {'message': '請求內容過大'}}, status_code=413)
-            # The stream is consumed above; cache it so route handlers can still read the body.
-            request._body = bytes(chunks)
-        response = await call_next(request)
+                response = refuse(403, '不允許跨來源寫入')
+            elif size and (not size.isdigit() or int(size) > limit):
+                response = refuse(413, '請求內容過大')
+            else:
+                chunks = bytearray()
+                async for chunk in request.stream():
+                    chunks.extend(chunk)
+                    if len(chunks) > limit:
+                        response = refuse(413, '請求內容過大')
+                        break
+                # The stream is consumed above; cache it so route handlers can still read it.
+                request._body = bytes(chunks)
+        if response is None:
+            response = await call_next(request)
         response.headers.update(SECURITY_HEADERS)
         if request.url.path.startswith('/api/'):
             response.headers['Cache-Control'] = 'no-store'
+        if v1:
+            response.headers['X-Request-ID'] = request_id
         return response
 
+    def request_id_of(request):
+        return getattr(request.state, 'request_id', None) or new_request_id()
+
     @app.exception_handler(RequestValidationError)
-    async def validation_error(_request, exc):
+    async def validation_error(request, exc):
         # Never echo passwords, tokens, or an entire sensitive input in validation responses.
+        fields = [
+            {'field': '.'.join(str(x) for x in e['loc']), 'message': e['msg']} for e in exc.errors()
+        ]
+        if is_v1(request.url.path):
+            return error_response(
+                request_id_of(request), 422, 'VALIDATION_ERROR', '欄位驗證失敗', {'fields': fields}
+            )
         return JSONResponse(
-            {
-                'detail': {
-                    'message': '欄位驗證失敗',
-                    'fields': [
-                        {'field': '.'.join(str(x) for x in e['loc']), 'message': e['msg']}
-                        for e in exc.errors()
-                    ],
-                }
-            },
-            status_code=422,
+            {'detail': {'message': '欄位驗證失敗', 'fields': fields}}, status_code=422
+        )
+
+    @app.exception_handler(ApiError)
+    async def api_error(request, exc):
+        return api_error_response(request_id_of(request), exc)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(request, exc):
+        if not is_v1(request.url.path):
+            return await http_exception_handler(request, exc)
+        detail = exc.detail if isinstance(exc.detail, dict) else {}
+        status = exc.status_code
+        return error_response(
+            request_id_of(request),
+            status,
+            detail.get('error') or STATUS_CODES.get(status, 'ERROR'),
+            detail.get('message') or STATUS_MESSAGES.get(status, '發生錯誤。'),
+            headers=exc.headers,
+        )
+
+    @app.exception_handler(Exception)
+    async def unexpected_error(request, exc):
+        # Only reached for bugs; the traceback goes to the server log, never to the client.
+        # This response is built outside ``guard``, so it adds the security headers itself.
+        logger.exception('unhandled error %s', request_id_of(request))
+        if is_v1(request.url.path):
+            return error_response(
+                request_id_of(request),
+                500,
+                'INTERNAL_ERROR',
+                STATUS_MESSAGES[500],
+                headers=SECURITY_HEADERS,
+            )
+        return JSONResponse(
+            {'detail': {'message': '伺服器發生錯誤'}}, status_code=500, headers=SECURITY_HEADERS
         )
 
     # ------------------------------------------------------------------ auth helpers
@@ -847,11 +918,37 @@ def create_app(db_path=None, admin_token=None, public_data_dir=None):
             headers={'Content-Disposition': f'attachment; filename="experiment-{eid}.csv"'},
         )
 
+    # ------------------------------------------------------------------ evacuation card
+
+    villages = {}
+
+    def in_taipei(lat, lon):
+        if 'index' not in villages:
+            villages['index'] = VillageIndex(read_boundaries())
+        return villages['index'].locate(lon, lat) is not None
+
+    @app.post('/api/card', tags=['避難卡'])
+    def evacuation_card(body: CardRequest, session=Depends(auth)):
+        """Nearest refuge and shelter destinations for one place; the place is not stored."""
+        if not session['user_id']:
+            fail(401, '製作避難卡需要先登入帳號；登入後卡片存在手機上，之後沒有網路也能開啟')
+        rate_attempt('card:' + session['user_id'], 20)
+        if not in_taipei(body.lat, body.lon):
+            fail(422, '服務範圍限臺北市，這個位置不在臺北市內', error='OUTSIDE_TAIPEI')
+        try:
+            return build_card(public_repository, body.lat, body.lon)
+        except LookupError as error:
+            fail(409, str(error), error='NO_WALKING_GRAPH_NEARBY')
+
     # ------------------------------------------------------------------ static pages
 
     @app.get('/', include_in_schema=False)
     def index():
         return FileResponse(ROOT / 'static/index.html')
+
+    @app.get('/card', include_in_schema=False)
+    def card_page():
+        return FileResponse(ROOT / 'static/card.html')
 
     @app.get('/test', include_in_schema=False)
     def test_page():
@@ -873,6 +970,10 @@ def create_app(db_path=None, admin_token=None, public_data_dir=None):
         )
 
     app.include_router(make_router(public_repository, db, rate_attempt))
+    # /api/v1 (B0): shared pieces later v1 endpoints use for writes and paging.
+    app.state.idempotency = Idempotency(db)
+    app.state.cursors = CursorCodec(hashlib.sha256(('cursor:' + secret).encode()).digest())
+    app.include_router(make_v1_router(db, str(public_repository.directory)))
     app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
     return app
 
