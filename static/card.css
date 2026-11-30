@@ -99,6 +99,34 @@ select {
   background: #fff3cd;
   font-weight: 700;
 }
+.lookup-controls {
+  display: flex;
+  gap: 8px;
+}
+.lookup-controls input {
+  min-width: 0;
+  margin-top: 0;
+}
+.lookup-controls button {
+  flex-shrink: 0;
+}
+.place-results {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.place-results:empty {
+  display: none;
+}
+.place-results button {
+  width: 100%;
+  text-align: left;
+}
+.place-results .hint {
+  display: block;
+}
 #map {
   height: 300px;
   border: 2px solid #777;

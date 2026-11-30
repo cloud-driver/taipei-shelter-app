@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'anxing-shell-v3';
+const CACHE = 'anxing-shell-v4';
 const FILES = [
   '/',
   '/static/style.css',

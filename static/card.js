@@ -4,11 +4,13 @@
 const STORE_KEY = 'anxing.card.v1';
 const TOKEN_KEY = 'anxing.card.token';
 const TAIPEI = [25.05, 121.54];
+const LOOKUP_OFFLINE = '查詢地址需要網路';
 
 const $ = (id) => document.getElementById(id);
 let picked = null;
 let map = null;
 let marker = null;
+let lookupRequest = null;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -98,6 +100,7 @@ function renderCard(saved) {
   root.hidden = false;
   $('card-actions').hidden = false;
   $('maker').hidden = true;
+  resetLookup();
 }
 
 // ------------------------------------------------------------------ image export
@@ -235,7 +238,7 @@ function saveImage() {
 
 // ------------------------------------------------------------------ making a card
 
-async function api(path, body) {
+async function api(path, body, signal) {
   const token = sessionStorage.getItem(TOKEN_KEY);
   const response = await fetch(path, {
     method: 'POST',
@@ -244,6 +247,7 @@ async function api(path, body) {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify(body),
+    signal,
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -258,13 +262,15 @@ function showMaker() {
   $('maker').hidden = false;
   const loggedIn = Boolean(sessionStorage.getItem(TOKEN_KEY));
   $('login-form').hidden = loggedIn;
-  $('place-form').hidden = !loggedIn;
-  if (loggedIn) initMap();
+  $('place-picker').hidden = !loggedIn;
+  if (loggedIn) updateOnline();
+  else resetLookup();
 }
 
-function setPicked(lat, lon, how) {
+function setPicked(lat, lon, how, needsConfirmation = false) {
   picked = { lat, lon };
   $('picked').textContent = `已選位置（${how}）：${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+  $('confirm-picked').textContent = needsConfirmation ? '請在地圖上確認位置，再產生避難卡' : '';
   if (map) {
     if (!marker) marker = L.marker([lat, lon]).addTo(map);
     marker.setLatLng([lat, lon]);
@@ -280,6 +286,95 @@ function initMap() {
     attribution: '&copy; OpenStreetMap contributors',
   }).addTo(map);
   map.on('click', (e) => setPicked(e.latlng.lat, e.latlng.lng, '地圖'));
+}
+
+function clearLookupResults() {
+  lookupRequest?.abort();
+  lookupRequest = null;
+  $('lookup-submit').disabled = false;
+  $('place-results').replaceChildren();
+  $('lookup-status').textContent = navigator.onLine ? '' : LOOKUP_OFFLINE;
+  $('lookup-attribution').replaceChildren();
+  $('lookup-attribution').hidden = true;
+}
+
+function resetLookup() {
+  $('lookup-form').reset();
+  clearLookupResults();
+}
+
+function showLookupResults(data) {
+  const results = $('place-results');
+  for (const item of data.items) {
+    const li = el('li');
+    const button = el('button', 'secondary');
+    button.type = 'button';
+    const sameArea = data.items.some(
+      (other) =>
+        other !== item &&
+        other.label === item.label &&
+        other.district === item.district &&
+        other.village === item.village,
+    );
+    const area = item.village ? `${item.village}（${item.district}）` : item.district;
+    const detail = sameArea ? `${area} · ${item.lat.toFixed(5)}, ${item.lon.toFixed(5)}` : area;
+    button.append(el('span', '', item.label), el('span', 'hint', detail));
+    button.addEventListener('click', () => {
+      initMap();
+      setPicked(item.lat, item.lon, item.kind === 'address' ? '地址查詢' : '地標查詢', true);
+    });
+    li.append(button);
+    results.append(li);
+  }
+  $('lookup-status').textContent = data.hint || `找到 ${data.items.length} 個地點，請選擇。`;
+  const { address, osm } = data.attribution;
+  const attribution = $('lookup-attribution');
+  const addressLink = el('a', '', `${address.title}（${address.agency}，${address.license}）`);
+  addressLink.href = address.page;
+  const osmLink = el('a', '', `${osm.title}（${osm.license}）`);
+  osmLink.href = osm.page;
+  attribution.append('資料來源：', addressLink, '・', osmLink);
+  attribution.hidden = false;
+}
+
+async function lookupPlace(event) {
+  event.preventDefault();
+  clearLookupResults();
+  const status = $('lookup-status');
+  if (!navigator.onLine) {
+    status.textContent = LOOKUP_OFFLINE;
+    return;
+  }
+  const query = $('place-query').value.trim();
+  if (!query) {
+    status.textContent = '請輸入地址或地標。';
+    return;
+  }
+  const request = new AbortController();
+  lookupRequest = request;
+  $('lookup-submit').disabled = true;
+  status.textContent = '查詢中…';
+  try {
+    const data = await api('/api/card/places', { query }, request.signal);
+    if (!request.signal.aborted) showLookupResults(data);
+  } catch (error) {
+    if (request.signal.aborted) return;
+    if (error.status === 401) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      showMaker();
+      $('login-error').textContent = error.message;
+      $('username').focus();
+    } else if (!navigator.onLine) {
+      status.textContent = LOOKUP_OFFLINE;
+    } else {
+      status.textContent = error.status ? error.message : '查詢連線失敗，請稍後再試。';
+    }
+  } finally {
+    if (lookupRequest === request) {
+      lookupRequest = null;
+      $('lookup-submit').disabled = false;
+    }
+  }
 }
 
 async function login(event) {
@@ -345,10 +440,20 @@ function locate() {
 
 function updateOnline() {
   $('offline-flag').hidden = navigator.onLine || !loadSaved();
+  if ($('maker').hidden || $('place-picker').hidden) return;
+  const status = $('lookup-status');
+  if (navigator.onLine) {
+    if (status.textContent === LOOKUP_OFFLINE) status.textContent = '';
+    initMap();
+  } else {
+    clearLookupResults();
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   $('login-form').addEventListener('submit', login);
+  $('lookup-form').addEventListener('submit', lookupPlace);
+  $('place-query').addEventListener('input', clearLookupResults);
   $('place-form').addEventListener('submit', make);
   $('locate').addEventListener('click', locate);
   $('print').addEventListener('click', () => window.print());

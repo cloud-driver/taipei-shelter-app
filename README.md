@@ -102,12 +102,13 @@ cd taipei-shelter
 | `app/origins.py`、`app/daytime.py`、`app/access.py`、`app/supply.py`、`app/osm_parks.py` | W2–W3 分析：居住起點、捷運日間敏感度、步行可達性、供需缺口、OSM 公園敏感度 |
 | `app/daan_experiment.py` | W4：A／B／C 策略套用大安區真實路網與名冊容量 |
 | `app/card.py` | 地震避難卡資料（`POST /api/card`，頁面 `/card`） |
+| `app/card_places.py` | 網頁避難卡地址與地標查詢（`POST /api/card/places`） |
 | `app/api_v1.py` | App 用新版 API 骨架（`/api/v1`）：錯誤格式、`Idempotency-Key`、分頁游標、健康檢查；契約見 `docs/api/` |
 | `app/v1_auth.py` | App 的 Google 登入、工作階段與管理員權限 |
 | `app/v1_navigation.py` | App 的演練事件、名冊場所分頁、步行算路與本人路線查詢 |
 | `static/` | 原生 HTML/CSS/JS 前端（`vendor/` 為 Leaflet） |
 | `scripts/` | 公開資料同步與快照建置、里人口核對與地圖、HTTP smoke 測試 |
-| `data/public/` | 官方名冊與 OSM 路網快照、`population/` 里人口與里界；`data/demo.json` 為合成演練資料 |
+| `data/public/` | 官方名冊、OSM 路網與地標快照、網頁避難卡門牌索引、`population/` 里人口與里界；`data/demo.json` 為合成演練資料 |
 | `docs/` | 規劃（`ROADMAP.md`）、情境定義（`SCENARIOS.md`）、週報（`weekly/`）、對外聯繫草稿（`outreach/`） |
 | `tests/` | pytest 測試 |
 | `deploy/`、`Dockerfile` | systemd、Nginx、容器部署範例 |
@@ -166,6 +167,16 @@ SHELTER_DATA_DIR=/path/to/new-store ./start.sh
 匯入會拒絕重複代碼、人口期別不同、孤立的外鍵、無效座標、錯誤容量關係與非 WGS84；不連通元件、未知容量與無障礙資料另列品質報告。匯入資料仍以演練模式運作。
 
 公開名冊與 OSM 已有獨立整備流程（見 `docs/PUBLIC_DATA.md`），不會用合成資料覆蓋官方紀錄。下述標準匯入用於演練。真實里界與人口（2026-10）已放在 `data/public/population/`，以 `scripts/check_population.py` 核對。人口總計／男女／年齡總計不可重複加總；以區域代碼串接並另保留未匹配項目；TWD97 先投影計算面積再轉 EPSG:4326；入口需查核。`source`、`version`、`stat_period` 和 `boundary_version` 不可用下載日期代替。
+
+網頁避難卡使用隨專案提供的門牌索引。重建時，使用已取得的臺北市政府民政局原始 CSV：
+
+```bash
+.venv/bin/python scripts/build_address_index.py \
+  --raw '.local/address/臺北市門牌位置數值資料_20261102.CSV' \
+  --output data/public/addresses.json.gz
+```
+
+原始 CSV 留在 `.local/address/`。部署沿用 `data/public/` 內的索引、名冊、地標快照及里界。索引的 `meta` 記錄原檔名稱、SHA-256、授權與行政區核對結果。門牌資料採政府資料開放授權條款-第1版。[臺北市門牌位置數值資料](https://data.gov.tw/dataset/155472)
 
 ## 個資、保存與權限
 

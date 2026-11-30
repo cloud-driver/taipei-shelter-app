@@ -54,33 +54,51 @@
           <p class="error" id="login-error" role="alert"></p>
         </form>
 
-        <form id="place-form" hidden>
-          <h2>選地點</h2>
-          <label
-            >這張卡是哪裡的
-            <select id="place-kind">
-              <option>住家</option>
-              <option>公司</option>
-              <option>學校</option>
-              <option>其他</option>
-            </select>
-          </label>
-          <label
-            >卡片標題（選填，只存在手機上）
-            <input id="place-label" maxlength="20" placeholder="例如：外婆家" />
-          </label>
-          <button type="button" id="locate" class="secondary">使用目前位置</button>
-          <p class="hint">或在地圖上點一下你的位置（地圖需要網路）。</p>
-          <div id="map" role="application" aria-label="選擇位置的地圖"></div>
-          <p class="hint" id="picked">還沒選位置。</p>
-          <label
-            >家人集合點（選填，只存在手機上）
-            <input id="meeting" maxlength="40" placeholder="例如：巷口便利商店前" />
-          </label>
-          <button type="submit" id="make">產生避難卡</button>
-          <p class="hint">位置只用來計算這一次，伺服器不會保存。服務範圍限臺北市。</p>
-          <p class="error" id="place-error" role="alert"></p>
-        </form>
+        <section id="place-picker" aria-labelledby="place-heading" hidden>
+          <h2 id="place-heading">選地點</h2>
+          <form id="lookup-form" method="post" autocomplete="off">
+            <label for="place-query">輸入地址或地標</label>
+            <div class="lookup-controls">
+              <input id="place-query" type="search" maxlength="80" spellcheck="false" required />
+              <button type="submit" id="lookup-submit" class="secondary">查詢</button>
+            </div>
+            <p class="hint" id="lookup-status" role="status"></p>
+            <ul
+              class="place-results"
+              id="place-results"
+              aria-label="查詢結果"
+              aria-live="polite"
+            ></ul>
+            <p class="hint" id="lookup-attribution" hidden></p>
+          </form>
+          <form id="place-form">
+            <label
+              >這張卡是哪裡的
+              <select id="place-kind">
+                <option>住家</option>
+                <option>公司</option>
+                <option>學校</option>
+                <option>其他</option>
+              </select>
+            </label>
+            <label
+              >卡片標題（選填，只存在手機上）
+              <input id="place-label" maxlength="20" placeholder="例如：外婆家" />
+            </label>
+            <button type="button" id="locate" class="secondary">使用目前位置</button>
+            <p class="hint">或在地圖上點一下你的位置（地圖需要網路）。</p>
+            <div id="map" role="application" aria-label="選擇位置的地圖"></div>
+            <p class="hint" id="picked" aria-live="polite">還沒選位置。</p>
+            <p class="hint" id="confirm-picked" aria-live="polite"></p>
+            <label
+              >家人集合點（選填，只存在手機上）
+              <input id="meeting" maxlength="40" placeholder="例如：巷口便利商店前" />
+            </label>
+            <button type="submit" id="make">產生避難卡</button>
+            <p class="hint">位置只用來計算這一次，伺服器不會保存。服務範圍限臺北市。</p>
+            <p class="error" id="place-error" role="alert"></p>
+          </form>
+        </section>
       </section>
     </main>
   </body>

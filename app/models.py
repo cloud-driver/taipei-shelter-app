@@ -165,3 +165,7 @@ class CardRequest(Model):
 
     lat: float = Field(ge=24.94, le=25.23)
     lon: float = Field(ge=121.44, le=121.69)
+
+
+class CardPlacesRequest(Model, str_strip_whitespace=False):
+    query: str = Field(min_length=1, max_length=80, strict=True)

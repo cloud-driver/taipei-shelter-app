@@ -1,6 +1,6 @@
 # 官方名冊與 OpenStreetMap
 
-本次2026-10-21下載的公開來源全部保留紀錄，不以下載日冒充逐筆觀測日期。來源連結、來源版本、原始檔SHA-256與筆數見 `data/public/sources.json`。
+官方名冊與 OSM 快照的來源連結、版本、原始檔 SHA-256 與筆數見 `data/public/sources.json`。2026-10-21 是快照下載日。門牌索引另在檔案內保留原檔名稱、SHA-256 及建置日期。
 
 | 公開來源 | 筆數 | 用途 |
 |---|---:|---|
@@ -16,6 +16,10 @@
 教育局名冊另保留「室內」「室外」「類型」「服務里別」「收容所面積」欄（`indoor`、`outdoor`、`facility_type`、`service_area`、`floor_area_m2`），用來區分立即避險與收容兩種情境，見 `docs/SCENARIOS.md`。防災公園一律記為室外。聯絡人與管理人姓名、電話不收錄。
 
 里人口與里界（2026-10，456 里）放在 `data/public/population/`，來源、串接規則與核對方式見該資料夾的 README。
+
+## 網頁避難卡門牌與地標
+
+臺北市政府民政局的門牌資料採政府資料開放授權條款-第1版。門牌索引位於 `data/public/addresses.json.gz`，地標採官方名冊及 `data/public/osm-places.json.gz` 的臺北市內具名點位。OSM 資料採 ODbL 1.0。查詢與重建方式見 README 及 `docs/weekly/W5.md`。[臺北市門牌位置數值資料](https://data.gov.tw/dataset/155472) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 
 ## 座標品質
 

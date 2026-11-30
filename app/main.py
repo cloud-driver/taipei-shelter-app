@@ -46,8 +46,10 @@ from .api_v1 import (
 )
 from .api_v1 import make_router as make_v1_router
 from .card import build_card
+from .card_places import CardPlaces
 from .db import Database, admin_secret, bump_revision, expire, get_dataset, loads
 from .models import (
+    CardPlacesRequest,
     CardRequest,
     Event,
     Login,
@@ -85,6 +87,7 @@ logger = logging.getLogger('anxing')
 DATA_DIR = Path(os.environ.get('SHELTER_DATA_DIR', ROOT / '.local'))
 API_VERSION = '2.0.0'
 DEFAULT_ALLOWED_HOSTS = '127.0.0.1,localhost,[::1],testserver'
+HTML_PAGES = {'/', '/card', '/admin', '/test', '/docs'}
 
 # Lifetimes (seconds)
 SESSION_TTL = 24 * 3600
@@ -208,8 +211,11 @@ def create_app(
         if response is None:
             response = await call_next(request)
         response.headers.update(SECURITY_HEADERS)
-        if request.url.path.startswith('/api/'):
+        path = request.url.path
+        if path.startswith('/api/'):
             response.headers['Cache-Control'] = 'no-store'
+        elif path in HTML_PAGES or path == '/sw.js' or path.startswith('/static/'):
+            response.headers['Cache-Control'] = 'no-cache'
         if v1:
             response.headers['X-Request-ID'] = request_id
         return response
@@ -929,11 +935,15 @@ def create_app(
     # ------------------------------------------------------------------ evacuation card
 
     villages = {}
+    card_places = CardPlaces(public_repository)
 
-    def in_taipei(lat, lon):
+    def village_index():
         if 'index' not in villages:
             villages['index'] = VillageIndex(read_boundaries())
-        return villages['index'].locate(lon, lat) is not None
+        return villages['index']
+
+    def in_taipei(lat, lon):
+        return village_index().locate(lon, lat) is not None
 
     @app.post('/api/card', tags=['避難卡'])
     def evacuation_card(body: CardRequest, session=Depends(auth)):
@@ -947,6 +957,17 @@ def create_app(
             return build_card(public_repository, body.lat, body.lon)
         except LookupError as error:
             fail(409, str(error), error='NO_WALKING_GRAPH_NEARBY')
+
+    @app.post('/api/card/places', tags=['避難卡'])
+    def lookup_card_places(body: CardPlacesRequest, session=Depends(auth)):
+        """用請求內容查門牌及地標，查詢文字不留存。"""
+        if not session['user_id']:
+            fail(401, '查詢地址或地標需要先登入帳號')
+        rate_attempt('card-places:' + session['user_id'], 30)
+        try:
+            return card_places.lookup(body.query, village_index())
+        except (OSError, ValueError, EOFError):
+            fail(503, '地址或地標資料暫時無法使用')
 
     # ------------------------------------------------------------------ static pages
 
@@ -974,7 +995,7 @@ def create_app(
     def service_worker():
         return FileResponse(
             ROOT / 'static/sw.js',
-            headers={'Service-Worker-Allowed': '/', 'Cache-Control': 'no-cache'},
+            headers={'Service-Worker-Allowed': '/'},
         )
 
     app.include_router(make_router(public_repository, db, rate_attempt))

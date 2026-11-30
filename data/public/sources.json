@@ -61,6 +61,13 @@
       "url": "https://overpass-api.de/api/interpreter",
       "published_version": "見 data/public/reviewed-coordinates.json",
       "license": "ODbL 1.0"
+    },
+    "addresses": {
+      "title": "臺北市門牌位置數值資料",
+      "agency": "臺北市政府民政局",
+      "license": "政府資料開放授權條款-第1版",
+      "page": "https://data.gov.tw/dataset/155472",
+      "published_version": "網頁避難卡專用，期別及雜湊見 data/public/addresses.json.gz"
     }
   },
   "raw_counts": {

@@ -11,6 +11,8 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+from .address_index import ADDRESS_SOURCE
+
 DISTRICTS = [
     '中正區',
     '大同區',
@@ -73,6 +75,10 @@ SOURCES = {
         'url': 'https://overpass-api.de/api/interpreter',
         'published_version': '見 data/public/reviewed-coordinates.json',
         'license': 'ODbL 1.0',
+    },
+    'addresses': {
+        **ADDRESS_SOURCE,
+        'published_version': '網頁避難卡專用，期別及雜湊見 data/public/addresses.json.gz',
     },
 }
 
