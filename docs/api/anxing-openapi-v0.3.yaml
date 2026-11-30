@@ -82,7 +82,7 @@ paths:
         '401':
           $ref: '#/components/responses/HTTP401'
         '403':
-          $ref: '#/components/responses/HTTP403'
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '422':
           $ref: '#/components/responses/HTTP422'
         '429':
@@ -166,6 +166,8 @@ paths:
           description: 已登出
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '429':
           $ref: '#/components/responses/HTTP429'
         '503':
@@ -174,6 +176,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /me:
     get:
       tags:
@@ -198,6 +202,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '429':
           $ref: '#/components/responses/HTTP429'
         '503':
@@ -206,6 +212,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /devices/{device_id}:
     put:
       tags:
@@ -264,6 +272,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
     delete:
       tags:
       - 推播
@@ -295,6 +306,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
   /events/active:
     get:
       tags:
@@ -343,6 +357,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '429':
@@ -353,6 +369,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '404':
         - NO_ACTIVE_EVENT
   /earthquakes:
@@ -406,6 +424,8 @@ paths:
           $ref: '#/components/responses/HTTP400'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '422':
           $ref: '#/components/responses/HTTP422'
         '429':
@@ -441,6 +461,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /earthquakes/{earthquake_id}:
     get:
       tags:
@@ -486,6 +508,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '422':
@@ -506,6 +530,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /shelters:
     get:
       tags:
@@ -556,6 +582,8 @@ paths:
           $ref: '#/components/responses/HTTP400'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '409':
@@ -614,6 +642,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
   /shelters/{shelter_id}/occupancy:
@@ -652,6 +682,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '409':
@@ -683,6 +715,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
   /routes:
@@ -742,6 +776,8 @@ paths:
           $ref: '#/components/responses/HTTP400'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '409':
@@ -775,6 +811,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
         - DESTINATION_UNAVAILABLE
@@ -840,6 +878,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '422':
@@ -860,6 +900,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /check-ins:
     post:
       tags:
@@ -920,6 +962,8 @@ paths:
           $ref: '#/components/responses/HTTP400'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '409':
@@ -951,6 +995,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
         - ROUTE_NOT_ACTIVE
@@ -995,6 +1041,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '422':
@@ -1015,6 +1063,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /check-ins/{check_in_id}:
     get:
       tags:
@@ -1049,6 +1099,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '422':
@@ -1069,6 +1121,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /check-ins/{check_in_id}/departure:
     put:
       tags:
@@ -1105,6 +1159,8 @@ paths:
           $ref: '#/components/responses/HTTP400'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '422':
@@ -1133,6 +1189,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '422':
         - GPS_FIX_INVALID
         - GPS_INSIDE_DEPARTURE_ZONE
@@ -1172,6 +1230,8 @@ paths:
           $ref: '#/components/responses/HTTP400'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '409':
@@ -1202,6 +1262,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - RATING_WINDOW_CLOSED
         - RATING_ALREADY_SUBMITTED
@@ -1242,6 +1304,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '409':
@@ -1298,6 +1362,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
         - GRAPH_VERSION_MISMATCH
@@ -1361,6 +1427,8 @@ paths:
           $ref: '#/components/responses/HTTP400'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '409':
@@ -1396,6 +1464,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
         - GRAPH_VERSION_MISMATCH
@@ -1438,6 +1508,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '422':
@@ -1458,6 +1530,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /road-segments/{edge_id}/traffic:
     get:
       tags:
@@ -1495,6 +1569,8 @@ paths:
               description: 含使用者資料時使用 no-store。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '409':
@@ -1535,6 +1611,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
         - GRAPH_VERSION_MISMATCH
@@ -1569,6 +1647,8 @@ paths:
           $ref: '#/components/responses/HTTP400'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '404':
           $ref: '#/components/responses/HTTP404'
         '422':
@@ -1613,6 +1693,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /admin/road-reports:
     get:
       tags:
@@ -1705,6 +1787,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
   /admin/road-reports/{report_id}:
     patch:
       tags:
@@ -1777,6 +1862,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
         - INVALID_TRANSITION
@@ -1870,6 +1958,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
   /admin/events/{event_id}/announcements:
@@ -1942,6 +2033,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
         '409':
         - EVENT_NOT_ACTIVE
         - IDEMPOTENCY_KEY_REUSED
@@ -2035,6 +2129,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
   /admin/users/{user_id}/access:
     patch:
       tags:
@@ -2099,6 +2196,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
         '409':
         - VERSION_CONFLICT
         - LAST_ACTIVE_ADMIN
@@ -2175,6 +2275,8 @@ paths:
           description: 版本沒變，App 沿用手機上的資料包。
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '429':
           $ref: '#/components/responses/HTTP429'
         '503':
@@ -2183,6 +2285,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
   /evacuation-cards:
     post:
       tags:
@@ -2253,6 +2357,8 @@ paths:
           $ref: '#/components/responses/HTTP422'
         '401':
           $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
         '429':
           $ref: '#/components/responses/HTTP429'
         '503':
@@ -2261,6 +2367,8 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
         '409':
         - NO_ROUTE
         '422':
@@ -2354,6 +2462,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
         '404':
         - NOT_FOUND
         '409':
@@ -2445,6 +2556,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
         '404':
         - NOT_FOUND
   /admin/shelters/{shelter_id}/opening:
@@ -2536,6 +2650,9 @@ paths:
         '401':
         - AUTH_REQUIRED
         - SESSION_EXPIRED
+        '403':
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
         '404':
         - NOT_FOUND
         '409':
@@ -2582,7 +2699,7 @@ components:
             type: string
           description: 含使用者資料時使用 no-store。
     HTTP403:
-      description: 此操作需要管理員權限。
+      description: 權限不足（例如需要管理員權限，或裝置 ID 與登入裝置不符），或帳號已停用；以 code 區分。
       content:
         application/json:
           schema:
@@ -2590,6 +2707,21 @@ components:
           example:
             code: FORBIDDEN
             message: 此操作需要管理員權限。
+            request_id: fa709e52-8b42-4565-a94a-664bcd3bd244
+      headers:
+        Cache-Control:
+          schema:
+            type: string
+          description: 含使用者資料時使用 no-store。
+    HTTP403AccountDisabled:
+      description: 帳號已停用。App 清除本機登入狀態並回到登入畫面。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: ACCOUNT_DISABLED
+            message: 帳號已停用。
             request_id: fa709e52-8b42-4565-a94a-664bcd3bd244
       headers:
         Cache-Control:

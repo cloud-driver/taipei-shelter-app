@@ -19,6 +19,8 @@
 
 **與 ROADMAP 的一處差異（2026-11-30 已確認採用）**：ROADMAP 寫離線資料包含「本人避難卡」。v0.3 改成伺服器**不保存**避難卡的位置：`POST /evacuation-cards` 只計算、不寫入，卡片由 App 存在手機上，離線資料包只有不含個人資料的公共資料。理由是住家位置屬於敏感個資，伺服器不需要保存它也能做到離線。若要跨裝置同步避難卡，再另外設計同意與刪除流程。
 
+**勘誤（2026-11-30）**：v0.3 原本只在 `POST /auth/google` 列出 `403 ACCOUNT_DISABLED`，但後端會先檢查每個需登入請求的帳號狀態，帳號停用時一律回這個錯誤。OpenAPI 現在在所有需登入的操作（含 `POST /auth/logout`、`GET /me` 與管理端）都列出 `403`，並新增 `HTTP403AccountDisabled` 回應；管理端與推播裝置端點的 `403` 仍可能是 `FORBIDDEN`，以 `code` 區分。欄位與範例沒有變動。
+
 ## 串接順序
 
 | 時機 | App 呼叫 | 畫面與操作 |
@@ -40,7 +42,7 @@
 |---|---|
 | Base URL | `https://{backend-host}/api/v1`。開發環境主機名稱由部署人員提供。本文路徑均相對於 Base URL。 |
 | JSON | 請求使用 `Content-Type: application/json`，含資料的成功回應直接回傳物件。HTTP 204 沒有 body。個人資料回應使用 `Cache-Control: no-store`。 |
-| 登入 | 除健康檢查、Google 登入與 token 刷新外，請帶 `Authorization: Bearer <access_token>`。管理端另外檢查伺服器配置的角色。 |
+| 登入 | 除健康檢查、Google 登入與 token 刷新外，請帶 `Authorization: Bearer <access_token>`。管理端另外檢查伺服器配置的角色。帳號停用時，所有需登入的端點都回 `403 ACCOUNT_DISABLED`。 |
 | 時間 | 使用 UTC RFC 3339，尾碼 `Z`，例如 `2027-01-11T02:04:00Z` 對應臺北時間 10:04。有效期限由後端時間判斷。 |
 | 座標 | 表單與查詢用 WGS84 `lat` 和 `lon`。GeoJSON 路線中的每點依 `[lon, lat]` 排列。後端用臺北市行政邊界驗證定位與路況查詢點。 |
 | ID | 使用者、裝置、事件、地震、路線、報到、回報、公告均為 UUID。名冊 ID 和 OSM 路段 ID 是區分大小寫的字串。App 原樣保存與送回。 |
@@ -180,7 +182,7 @@ App 用 `code` 判斷流程，用 `message` 顯示繁中提示，回報問題時
 |---|---|---|
 | 400 | `BAD_REQUEST` | JSON 或分頁游標格式錯誤。修正後重送。 |
 | 401 | `AUTH_REQUIRED`、`GOOGLE_TOKEN_INVALID`、`SESSION_EXPIRED`、`REFRESH_INVALID` | App token 失效先刷新；Google 或 refresh 驗證失敗時引導重新登入。 |
-| 403 | `FORBIDDEN`、`ACCOUNT_DISABLED` | 顯示權限不足、裝置 ID 與登入裝置不符，或帳號停用。 |
+| 403 | `FORBIDDEN`、`ACCOUNT_DISABLED` | `FORBIDDEN` 顯示權限不足或裝置 ID 與登入裝置不符。`ACCOUNT_DISABLED` 可能出現在任何需登入的端點：顯示帳號停用，清除本機登入憑證並回到登入畫面。 |
 | 404 | `NOT_FOUND`、`NO_ACTIVE_EVENT` | ID 不存在或不屬於本人時顯示查無資料；沒有演練時停留在事件入口。 |
 | 409 | `EVENT_NOT_ACTIVE`、`GRAPH_VERSION_MISMATCH`、`ROUTING_STATE_CHANGED` | 重取事件或導航資料，再由使用者發起操作。 |
 | 409 | `DESTINATION_UNAVAILABLE`、`NO_ROUTE`、`ROUTE_NOT_ACTIVE` | 顯示場所或路線狀態。依畫面改選目的地、調整位置或重新導航。 |
@@ -290,6 +292,8 @@ GPS 半徑、擁擠門檻、評分期限、輪詢週期、道路權重和氣象�
 
 **204** 已登出
 
+**403** `ACCOUNT_DISABLED`
+
 #### `GET /me` · 取得目前使用者
 
 供 App 啟動或恢復時確認登入狀態與角色。
@@ -304,6 +308,8 @@ GPS 半徑、擁擠門檻、評分期限、輪詢週期、道路權重和氣象�
   "role": "member"
 }
 ```
+
+**403** `ACCOUNT_DISABLED`
 
 ### 推播
 
