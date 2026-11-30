@@ -35,21 +35,24 @@ from app.population import polygons, read_boundaries
 from app.scenarios import destinations
 
 BREAKS = (5, 10, 15, 20, 30, 45)
+STATAREA_SOURCE = (
+    '起點：各里人口依內政部統計處一級發布區人口（2024-12）在里內分配，政府資料開放授權第 1 版'
+)
 CASES = {
     'w3-refuge-minutes.svg': (
-        'refuge_residential_walking',
+        'refuge_statarea_walking',
         'refuge',
         False,
         '各里到最近立即避險目的地的平均步行時間',
     ),
     'w3-refuge-school-minutes.svg': (
-        'refuge_with_school_grounds_residential_walking',
+        'refuge_with_school_grounds_statarea_walking',
         'refuge_with_school_grounds',
         True,
         '敏感度：學校操場也算空曠處時的平均步行時間',
     ),
     'w3-refuge-osm-parks-minutes.svg': (
-        'refuge_with_osm_parks_residential_walking',
+        'refuge_with_osm_parks_statarea_walking',
         'refuge_with_osm_parks',
         False,
         '敏感度：名冊外的 OSM 公園也算空曠處時的平均步行時間',
@@ -132,8 +135,8 @@ def render(features, frame, table, prefix, result, sites, title, schools):
             f'平均 {city["mean_minutes"]:.1f} 分鐘，P95 {city["p95_minutes"]:.1f} 分鐘',
             MAP_TOP + 386,
         ),
-        ('起點：每里最多 10 個居住起點，', MAP_TOP + 416),
-        ('依戶籍人口加權', MAP_TOP + 436),
+        ('起點：每個一級發布區一點，', MAP_TOP + 416),
+        ('依里內各區人口分配戶籍人口', MAP_TOP + 436),
         ('不含震後道路受損、擁擠與排隊', MAP_TOP + 466),
     ]
     body = (
@@ -150,7 +153,7 @@ def render(features, frame, table, prefix, result, sites, title, schools):
             POPULATION_SOURCE,
             '路網：OpenStreetMap（2026-07-15），© OpenStreetMap contributors，ODbL；'
             '目的地：教育局避難收容處所一覽表、公園處防災公園，21 處為人工審核 OSM 座標',
-            *extra_sources,
+            *(extra_sources or [STATAREA_SOURCE]),
         ],
     )
 
@@ -235,6 +238,7 @@ def render_unplaced(features, frame, table, scenario, result, sites, title):
             POPULATION_SOURCE,
             '路網：OpenStreetMap（2026-07-15），© OpenStreetMap contributors，ODbL；'
             '場所與容量：教育局避難收容處所一覽表、公園處防災公園',
+            STATAREA_SOURCE,
         ],
     )
 
@@ -257,7 +261,7 @@ def main():
         result = next(
             r
             for r in report['results']
-            if (r['destinations'], r['origins'], r['speed']) == (set_key, 'residential', 'walking')
+            if (r['destinations'], r['origins'], r['speed']) == (set_key, 'statarea', 'walking')
         )
         sites = destinations(catalog, 'refuge', include_school_grounds=schools)['usable']
         sites = sites + [p for g in OSM_PARK_SETS.get(set_key, ()) for p in osm_parks[g]]

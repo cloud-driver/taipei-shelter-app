@@ -1,7 +1,7 @@
 """Render the W2 report maps as standalone SVG files.
 
 Compared with the W1 sanity-check maps these add district outlines and names, rounded class
-breaks, a scale bar, a north arrow and the data dates, plus a map of the residential start
+breaks, a scale bar, a north arrow and the data dates, plus a map of the start
 points (``data/public/population/origins-2026-10.json``) that shows the allocation assumption.
 Hovering a village or point in a browser shows its value.
 
@@ -19,9 +19,13 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.origins import METHOD_RESIDENTIAL
 from app.population import POPULATION_DIR, STAT_MONTH, polygons, read_boundaries, twd97_tm2
 from app.scenarios import destinations
+from app.statarea import METHOD_STATAREA
+
+# Start-point dots: a point for ORIGIN_DOT_PEOPLE people has this radius (area ∝ people).
+ORIGIN_DOT_PEOPLE = 1000
+ORIGIN_DOT_RADIUS = 2.2
 
 # Sequential blue ramp (dataviz reference palette steps 100–700) and categorical slots 1–2,
 # validated with the dataviz palette script on the light surface.
@@ -201,27 +205,32 @@ def choropleth(features, frame, field, title, unit, share):
 
 
 def origins_map(features, frame, origins, refuge_sites, unlocated):
+    """Start points sized by population (一級發布區 weighting, 11/30 revision)."""
     villages = ''.join(
         f'<path d="{" ".join(frame.path(r) for poly in polygons(f["geometry"]) for r in poly)}" '
         f'fill="#f0f0ee" fill-rule="evenodd"/>'
         for f in features
     )
     outline, labels = district_layer(features, frame)
+
+    def radius(people):
+        return max(0.6, math.sqrt(people / ORIGIN_DOT_PEOPLE) * ORIGIN_DOT_RADIUS)
+
     dots = []
     for entry in origins['entries']:
-        residential = entry['method'] == METHOD_RESIDENTIAL
-        for o in entry['origins']:
+        weighted = entry['method'] == METHOD_STATAREA
+        for o in sorted(entry['origins'], key=lambda o: -o['population']):
             x, y = frame.point(o['lon'], o['lat'])
             tip = escape(f'{entry["district"]}{entry["village"]}：{o["population"]:,} 人')
-            if residential:
+            if weighted:
                 dots.append(
-                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{SERIES_1}">'
-                    f'<title>{tip}</title></circle>'
+                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius(o["population"]):.2f}" '
+                    f'fill="{SERIES_1}" fill-opacity="0.55"><title>{tip}</title></circle>'
                 )
             else:
                 dots.append(
                     f'<rect x="{x - 2:.1f}" y="{y - 2:.1f}" width="4" height="4" '
-                    f'fill="{SERIES_2}"><title>{tip}（里內無 OSM 住宅區）</title></rect>'
+                    f'fill="{SERIES_2}"><title>{tip}（沒有一級發布區，平均分配）</title></rect>'
                 )
     marks = []
     for site in refuge_sites:
@@ -233,33 +242,27 @@ def origins_map(features, frame, origins, refuge_sites, unlocated):
         )
     methods = Counter(e['method'] for e in origins['entries'])
     reviewed = sum(s.get('coordinate_source') == 'osm_reviewed' for s in refuge_sites)
-    residential_count = sum(
-        len(e['origins']) for e in origins['entries'] if e['method'] == METHOD_RESIDENTIAL
-    )
-    fallback_count = origins['origins'] - residential_count
-    fallback_villages = len(origins['entries']) - methods[METHOD_RESIDENTIAL]
-    legend = (
-        f'<text x="{LEGEND_X}" y="{MAP_TOP + 10}" font-weight="600">圖例</text>'
-        f'<circle cx="{LEGEND_X + 9}" cy="{MAP_TOP + 37}" r="4" fill="{SERIES_1}"/>'
-        f'<text x="{LEGEND_X + 28}" y="{MAP_TOP + 42}">住宅區內的路網節點</text>'
-        f'<text x="{LEGEND_X + 28}" y="{MAP_TOP + 60}" fill="{MUTED}" font-size="12">'
-        f'{methods[METHOD_RESIDENTIAL]} 里，{residential_count:,} 點</text>'
-        f'<rect x="{LEGEND_X + 5}" y="{MAP_TOP + 79}" width="8" height="8" fill="{SERIES_2}"/>'
-        f'<text x="{LEGEND_X + 28}" y="{MAP_TOP + 88}">里內沒有住宅區，改用路網節點</text>'
-        f'<text x="{LEGEND_X + 28}" y="{MAP_TOP + 106}" fill="{MUTED}" font-size="12">'
-        f'{fallback_villages} 里，{fallback_count:,} 點</text>'
-        f'<path d="M{LEGEND_X + 9},{MAP_TOP + 122}l6,10h-12z" fill="{INK}"/>'
-        f'<text x="{LEGEND_X + 28}" y="{MAP_TOP + 134}">立即避險目的地（{len(refuge_sites)} 處）</text>'
+    areas = origins.get('statistical_areas') or {}
+    legend = [f'<text x="{LEGEND_X}" y="{MAP_TOP + 10}" font-weight="600">圖例</text>']
+    for i, people in enumerate((300, 1000, 3000)):
+        y = MAP_TOP + 40 + i * 30
+        legend.append(
+            f'<circle cx="{LEGEND_X + 12}" cy="{y}" r="{radius(people):.2f}" fill="{SERIES_1}" '
+            f'fill-opacity="0.55"/><text x="{LEGEND_X + 32}" y="{y + 5}">{people:,} 人</text>'
+        )
+    fallback = len(origins['entries']) - methods[METHOD_STATAREA]
+    legend.append(
+        f'<text x="{LEGEND_X + 32}" y="{MAP_TOP + 136}" fill="{MUTED}" font-size="12">'
+        f'{methods[METHOD_STATAREA]} 里用一級發布區；{fallback} 里平均分配</text>'
+        f'<path d="M{LEGEND_X + 12},{MAP_TOP + 152}l6,10h-12z" fill="{INK}"/>'
+        f'<text x="{LEGEND_X + 32}" y="{MAP_TOP + 164}">立即避險目的地（{len(refuge_sites)} 處）</text>'
     )
     notes = [
-        (f'每里最多 {origins["max_origins_per_village"]} 個起點，', MAP_TOP + 184),
-        ('取自 OSM 步行路網節點，以最遠點', MAP_TOP + 204),
-        ('抽樣分散在里內。每點平均分到該里', MAP_TOP + 224),
-        ('戶籍人口（整數，總數不變）。', MAP_TOP + 244),
-        ('橘色集中在市中心：OSM 在這些里', MAP_TOP + 274),
-        ('很少標住宅區，是圖資缺口，', MAP_TOP + 294),
-        ('不代表沒人住。', MAP_TOP + 314),
-        ('W3 會和「全用路網節點」的版本並列。', MAP_TOP + 344),
+        ('每個有人口的一級發布區一個起點：', MAP_TOP + 214),
+        ('區內最接近區中心的路網節點。', MAP_TOP + 234),
+        (f'各里 {STAT_MONTH} 戶籍人口依里內各區', MAP_TOP + 264),
+        (f'{areas.get("population_period", "")} 人口比例分配，總數不變。', MAP_TOP + 284),
+        ('點的面積代表分到的人數。', MAP_TOP + 314),
     ]
     body = (
         f'{villages}<g>{"".join(dots)}</g>{outline}{"".join(marks)}{labels}{scale_and_north(frame)}'
@@ -268,12 +271,12 @@ def origins_map(features, frame, origins, refuge_sites, unlocated):
         '臺北市各里居住起點與立即避險目的地',
         f'{origins["villages"]} 里、{origins["origins"]:,} 個起點，分配 {origins["registered_population"]:,} 人（{STAT_MONTH} 戶籍）',
         body,
-        legend,
+        ''.join(legend),
         notes,
         [
             POPULATION_SOURCE,
-            f'起點：OpenStreetMap 步行路網（{origins["walking_graph_timestamp"][:10]}）與住宅區 landuse=residential'
-            f'（{origins["residential_osm_timestamp"][:10]}），© OpenStreetMap contributors，ODbL',
+            f'一級發布區人口（{areas.get("population_period", "")}）與界線：內政部統計處（政府資料開放授權第 1 版）；'
+            f'起點：OpenStreetMap 步行路網（{origins["walking_graph_timestamp"][:10]}），ODbL',
             '目的地：教育局避難收容處所一覽表、公園處防災公園（2026-10-21 快照），'
             f'其中 {reviewed} 處為人工審核的 OSM 座標；{unlocated} 處沒有座標，未畫出',
         ],

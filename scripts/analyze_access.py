@@ -1,8 +1,8 @@
-"""W3 walking access: residential start points → nearest refuge destination.
+"""W3 walking access: village start points → nearest refuge destination.
 
 Runs every combination of destination set (registry refuge sites; plus school grounds;
 plus OSM parks outside the registry, named only or also unnamed),
-start-point version (residential-first; all graph nodes) and walking speed (1.2 and 0.7 m/s),
+start-point version (一級發布區-weighted; all graph nodes, equal shares) and walking speed (1.2 and 0.7 m/s),
 and writes a JSON summary and a village table. See ``app/access.py`` for the method and
 ``docs/SCENARIOS.md`` for the definitions.
 
@@ -49,11 +49,11 @@ DESTINATION_SETS = {
 }
 OSM_PARKS_FILE = 'data/public/osm-park-destinations.json'
 ORIGIN_FILES = {
-    'residential': f'origins-{STAT_MONTH}.json',
+    'statarea': f'origins-{STAT_MONTH}.json',
     'all_nodes': f'origins-all-nodes-{STAT_MONTH}.json',
 }
 SPEEDS = {'walking': WALKING_SPEED_MPS, 'slow': SLOW_WALKING_SPEED_MPS}
-BASE = ('refuge', 'residential', 'walking')
+BASE = ('refuge', 'statarea', 'walking')
 
 
 def district_summary(rows):
@@ -135,7 +135,7 @@ def main():
                     result['nearest_population_by_destination'] = dict(
                         sorted(served.items(), key=lambda kv: -kv[1])
                     )
-                if (set_key, origin_key) == ('refuge', 'residential'):
+                if (set_key, origin_key) == ('refuge', 'statarea'):
                     total = sum(day_pop.values())
                     result['city']['daytime_mrt_weighted'] = {
                         f'share_within_{m}': round(

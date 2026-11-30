@@ -28,13 +28,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 241807,
-   "placed": 51520,
-   "unplaced": 190287,
-   "unplaced_share": 0.7869,
+   "placed": 51304,
+   "unplaced": 190502,
+   "unplaced_share": 0.7878,
    "capacity_open": 60672,
    "sites_open": 255,
    "sites_full": 246,
-   "mean_minutes_placed": 5.52
+   "mean_minutes_placed": 5.23
   },
   {
    "scenario": "shelter",
@@ -44,13 +44,13 @@
    "limit_min": 30,
    "runs": 1,
    "demand": 241807,
-   "placed": 60643,
-   "unplaced": 181164,
-   "unplaced_share": 0.7492,
+   "placed": 60672,
+   "unplaced": 181135,
+   "unplaced_share": 0.7491,
    "capacity_open": 60672,
    "sites_open": 255,
-   "sites_full": 254,
-   "mean_minutes_placed": 7.39
+   "sites_full": 255,
+   "mean_minutes_placed": 7.12
   },
   {
    "scenario": "shelter",
@@ -60,13 +60,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 241807,
-   "placed": 39163,
-   "unplaced": 202644,
-   "unplaced_share": 0.838,
+   "placed": 41379,
+   "unplaced": 200428,
+   "unplaced_share": 0.8289,
    "capacity_open": 60672,
    "sites_open": 255,
-   "sites_full": 226,
-   "mean_minutes_placed": 6.13
+   "sites_full": 235,
+   "mean_minutes_placed": 6.1
   },
   {
    "scenario": "shelter",
@@ -76,12 +76,12 @@
    "limit_min": 30,
    "runs": 1,
    "demand": 241807,
-   "placed": 55332,
-   "unplaced": 186474,
-   "unplaced_share": 0.7712,
+   "placed": 56622,
+   "unplaced": 185185,
+   "unplaced_share": 0.7658,
    "capacity_open": 60672,
    "sites_open": 255,
-   "sites_full": 247,
+   "sites_full": 249,
    "mean_minutes_placed": 10.74
   },
   {
@@ -92,15 +92,15 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 241807,
-   "placed": 36035,
-   "unplaced": 205772,
-   "unplaced_share": 0.851,
+   "placed": 35809,
+   "unplaced": 205998,
+   "unplaced_share": 0.8519,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 172.8,
-   "mean_minutes_placed": 5.39,
-   "unplaced_share_min": 0.8286,
-   "unplaced_share_max": 0.8763
+   "sites_full": 172.2,
+   "mean_minutes_placed": 5.09,
+   "unplaced_share_min": 0.8304,
+   "unplaced_share_max": 0.8761
   },
   {
    "scenario": "shelter",
@@ -110,13 +110,13 @@
    "limit_min": 30,
    "runs": 20,
    "demand": 241807,
-   "placed": 40853,
-   "unplaced": 200954,
-   "unplaced_share": 0.8311,
+   "placed": 40865,
+   "unplaced": 200942,
+   "unplaced_share": 0.831,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 177.6,
-   "mean_minutes_placed": 6.74,
+   "sites_full": 178,
+   "mean_minutes_placed": 6.5,
    "unplaced_share_min": 0.8006,
    "unplaced_share_max": 0.876
   },
@@ -128,15 +128,15 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 241807,
-   "placed": 27790,
-   "unplaced": 214016,
-   "unplaced_share": 0.8851,
+   "placed": 29090,
+   "unplaced": 212717,
+   "unplaced_share": 0.8797,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 159.6,
-   "mean_minutes_placed": 6.14,
-   "unplaced_share_min": 0.8759,
-   "unplaced_share_max": 0.891
+   "sites_full": 165.2,
+   "mean_minutes_placed": 6.06,
+   "unplaced_share_min": 0.8687,
+   "unplaced_share_max": 0.8849
   },
   {
    "scenario": "shelter",
@@ -146,15 +146,15 @@
    "limit_min": 30,
    "runs": 20,
    "demand": 241807,
-   "placed": 38435,
-   "unplaced": 203372,
-   "unplaced_share": 0.8411,
+   "placed": 39051,
+   "unplaced": 202756,
+   "unplaced_share": 0.8385,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 173.9,
-   "mean_minutes_placed": 10.32,
-   "unplaced_share_min": 0.8126,
-   "unplaced_share_max": 0.8762
+   "sites_full": 174.8,
+   "mean_minutes_placed": 10.22,
+   "unplaced_share_min": 0.8097,
+   "unplaced_share_max": 0.8761
   },
   {
    "scenario": "shelter",
@@ -164,15 +164,15 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 241807,
-   "placed": 26438,
-   "unplaced": 215368,
-   "unplaced_share": 0.8907,
+   "placed": 26260,
+   "unplaced": 215547,
+   "unplaced_share": 0.8914,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 124.4,
-   "mean_minutes_placed": 5.36,
-   "unplaced_share_min": 0.8634,
-   "unplaced_share_max": 0.9184
+   "sites_full": 123.7,
+   "mean_minutes_placed": 5.08,
+   "unplaced_share_min": 0.865,
+   "unplaced_share_max": 0.9186
   },
   {
    "scenario": "shelter",
@@ -182,13 +182,13 @@
    "limit_min": 30,
    "runs": 20,
    "demand": 241807,
-   "placed": 29800,
-   "unplaced": 212007,
-   "unplaced_share": 0.8768,
+   "placed": 29807,
+   "unplaced": 212000,
+   "unplaced_share": 0.8767,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 127.8,
-   "mean_minutes_placed": 6.51,
+   "sites_full": 128,
+   "mean_minutes_placed": 6.28,
    "unplaced_share_min": 0.8332,
    "unplaced_share_max": 0.9169
   },
@@ -200,15 +200,15 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 241807,
-   "placed": 20104,
-   "unplaced": 221703,
-   "unplaced_share": 0.9169,
+   "placed": 21044,
+   "unplaced": 220763,
+   "unplaced_share": 0.913,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 115.2,
-   "mean_minutes_placed": 6.15,
-   "unplaced_share_min": 0.9069,
-   "unplaced_share_max": 0.9243
+   "sites_full": 119.1,
+   "mean_minutes_placed": 6.05,
+   "unplaced_share_min": 0.9021,
+   "unplaced_share_max": 0.9221
   },
   {
    "scenario": "shelter",
@@ -218,15 +218,15 @@
    "limit_min": 30,
    "runs": 20,
    "demand": 241807,
-   "placed": 28311,
-   "unplaced": 213496,
-   "unplaced_share": 0.8829,
+   "placed": 28700,
+   "unplaced": 213107,
+   "unplaced_share": 0.8813,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 125.4,
-   "mean_minutes_placed": 10.21,
-   "unplaced_share_min": 0.8473,
-   "unplaced_share_max": 0.9173
+   "sites_full": 126.2,
+   "mean_minutes_placed": 10.06,
+   "unplaced_share_min": 0.8455,
+   "unplaced_share_max": 0.918
   },
   {
    "scenario": "shelter",
@@ -236,13 +236,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 725420,
-   "placed": 58514,
-   "unplaced": 666905,
-   "unplaced_share": 0.9193,
+   "placed": 59418,
+   "unplaced": 666002,
+   "unplaced_share": 0.9181,
    "capacity_open": 60672,
    "sites_open": 255,
    "sites_full": 250,
-   "mean_minutes_placed": 4.98
+   "mean_minutes_placed": 4.66
   },
   {
    "scenario": "shelter",
@@ -258,7 +258,7 @@
    "capacity_open": 60672,
    "sites_open": 255,
    "sites_full": 255,
-   "mean_minutes_placed": 5.42
+   "mean_minutes_placed": 4.89
   },
   {
    "scenario": "shelter",
@@ -268,13 +268,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 725420,
-   "placed": 45242,
-   "unplaced": 680178,
-   "unplaced_share": 0.9376,
+   "placed": 47794,
+   "unplaced": 677626,
+   "unplaced_share": 0.9341,
    "capacity_open": 60672,
    "sites_open": 255,
-   "sites_full": 239,
-   "mean_minutes_placed": 5.63
+   "sites_full": 243,
+   "mean_minutes_placed": 5.35
   },
   {
    "scenario": "shelter",
@@ -284,13 +284,13 @@
    "limit_min": 30,
    "runs": 1,
    "demand": 725420,
-   "placed": 59299,
-   "unplaced": 666121,
-   "unplaced_share": 0.9183,
+   "placed": 60545,
+   "unplaced": 664875,
+   "unplaced_share": 0.9165,
    "capacity_open": 60672,
    "sites_open": 255,
-   "sites_full": 252,
-   "mean_minutes_placed": 8.78
+   "sites_full": 253,
+   "mean_minutes_placed": 8.34
   },
   {
    "scenario": "shelter",
@@ -300,14 +300,14 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 725420,
-   "placed": 39833,
-   "unplaced": 685586,
-   "unplaced_share": 0.9451,
+   "placed": 40233,
+   "unplaced": 685187,
+   "unplaced_share": 0.9445,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 175.4,
-   "mean_minutes_placed": 4.69,
-   "unplaced_share_min": 0.934,
+   "sites_full": 175.5,
+   "mean_minutes_placed": 4.33,
+   "unplaced_share_min": 0.9339,
    "unplaced_share_max": 0.9587
   },
   {
@@ -324,7 +324,7 @@
    "capacity_open": 40865,
    "sites_open": 178,
    "sites_full": 178,
-   "mean_minutes_placed": 4.99,
+   "mean_minutes_placed": 4.51,
    "unplaced_share_min": 0.9335,
    "unplaced_share_max": 0.9587
   },
@@ -336,15 +336,15 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 725420,
-   "placed": 31597,
-   "unplaced": 693823,
-   "unplaced_share": 0.9564,
+   "placed": 33182,
+   "unplaced": 692238,
+   "unplaced_share": 0.9543,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 168.3,
-   "mean_minutes_placed": 5.57,
-   "unplaced_share_min": 0.9511,
-   "unplaced_share_max": 0.9601
+   "sites_full": 170.4,
+   "mean_minutes_placed": 5.26,
+   "unplaced_share_min": 0.9476,
+   "unplaced_share_max": 0.9594
   },
   {
    "scenario": "shelter",
@@ -354,14 +354,14 @@
    "limit_min": 30,
    "runs": 20,
    "demand": 725420,
-   "placed": 40239,
-   "unplaced": 685181,
-   "unplaced_share": 0.9445,
+   "placed": 40781,
+   "unplaced": 684639,
+   "unplaced_share": 0.9438,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 176.3,
-   "mean_minutes_placed": 8.23,
-   "unplaced_share_min": 0.934,
+   "sites_full": 176.7,
+   "mean_minutes_placed": 7.68,
+   "unplaced_share_min": 0.9336,
    "unplaced_share_max": 0.9587
   },
   {
@@ -372,14 +372,14 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 725420,
-   "placed": 29141,
-   "unplaced": 696279,
-   "unplaced_share": 0.9598,
+   "placed": 29398,
+   "unplaced": 696021,
+   "unplaced_share": 0.9595,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 126.5,
-   "mean_minutes_placed": 4.58,
-   "unplaced_share_min": 0.9467,
+   "sites_full": 126.2,
+   "mean_minutes_placed": 4.24,
+   "unplaced_share_min": 0.9455,
    "unplaced_share_max": 0.9728
   },
   {
@@ -396,7 +396,7 @@
    "capacity_open": 29807,
    "sites_open": 128,
    "sites_full": 128,
-   "mean_minutes_placed": 4.86,
+   "mean_minutes_placed": 4.4,
    "unplaced_share_min": 0.9444,
    "unplaced_share_max": 0.9723
   },
@@ -408,15 +408,15 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 725420,
-   "placed": 22875,
-   "unplaced": 702545,
-   "unplaced_share": 0.9685,
+   "placed": 24103,
+   "unplaced": 701317,
+   "unplaced_share": 0.9668,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 121.6,
-   "mean_minutes_placed": 5.55,
-   "unplaced_share_min": 0.9623,
-   "unplaced_share_max": 0.9735
+   "sites_full": 122.4,
+   "mean_minutes_placed": 5.26,
+   "unplaced_share_min": 0.9593,
+   "unplaced_share_max": 0.9739
   },
   {
    "scenario": "shelter",
@@ -426,15 +426,15 @@
    "limit_min": 30,
    "runs": 20,
    "demand": 725420,
-   "placed": 29397,
-   "unplaced": 696023,
-   "unplaced_share": 0.9595,
+   "placed": 29755,
+   "unplaced": 695665,
+   "unplaced_share": 0.959,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 126.9,
-   "mean_minutes_placed": 8.03,
-   "unplaced_share_min": 0.9462,
-   "unplaced_share_max": 0.9723
+   "sites_full": 127.2,
+   "mean_minutes_placed": 7.49,
+   "unplaced_share_min": 0.9444,
+   "unplaced_share_max": 0.9724
   },
   {
    "scenario": "shelter",
@@ -444,13 +444,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 1209033,
-   "placed": 59128,
-   "unplaced": 1149905,
-   "unplaced_share": 0.9511,
+   "placed": 60266,
+   "unplaced": 1148767,
+   "unplaced_share": 0.9502,
    "capacity_open": 60672,
    "sites_open": 255,
-   "sites_full": 251,
-   "mean_minutes_placed": 4.56
+   "sites_full": 252,
+   "mean_minutes_placed": 4.17
   },
   {
    "scenario": "shelter",
@@ -466,7 +466,7 @@
    "capacity_open": 60672,
    "sites_open": 255,
    "sites_full": 255,
-   "mean_minutes_placed": 4.88
+   "mean_minutes_placed": 4.25
   },
   {
    "scenario": "shelter",
@@ -476,13 +476,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 1209033,
-   "placed": 48950,
-   "unplaced": 1160084,
-   "unplaced_share": 0.9595,
+   "placed": 52818,
+   "unplaced": 1156214,
+   "unplaced_share": 0.9563,
    "capacity_open": 60672,
    "sites_open": 255,
    "sites_full": 244,
-   "mean_minutes_placed": 5.79
+   "mean_minutes_placed": 5.53
   },
   {
    "scenario": "shelter",
@@ -492,13 +492,13 @@
    "limit_min": 30,
    "runs": 1,
    "demand": 1209033,
-   "placed": 60106,
-   "unplaced": 1148927,
-   "unplaced_share": 0.9503,
+   "placed": 60646,
+   "unplaced": 1148387,
+   "unplaced_share": 0.9498,
    "capacity_open": 60672,
    "sites_open": 255,
-   "sites_full": 252,
-   "mean_minutes_placed": 8.14
+   "sites_full": 254,
+   "mean_minutes_placed": 7.27
   },
   {
    "scenario": "shelter",
@@ -508,14 +508,14 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 1209033,
-   "placed": 40092,
-   "unplaced": 1168941,
-   "unplaced_share": 0.9668,
+   "placed": 40600,
+   "unplaced": 1168433,
+   "unplaced_share": 0.9664,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 175.7,
-   "mean_minutes_placed": 4.29,
-   "unplaced_share_min": 0.9604,
+   "sites_full": 176,
+   "mean_minutes_placed": 3.84,
+   "unplaced_share_min": 0.9601,
    "unplaced_share_max": 0.9752
   },
   {
@@ -532,7 +532,7 @@
    "capacity_open": 40865,
    "sites_open": 178,
    "sites_full": 178,
-   "mean_minutes_placed": 4.51,
+   "mean_minutes_placed": 3.92,
    "unplaced_share_min": 0.9601,
    "unplaced_share_max": 0.9752
   },
@@ -544,15 +544,15 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 1209033,
-   "placed": 33977,
-   "unplaced": 1175056,
-   "unplaced_share": 0.9719,
+   "placed": 36480,
+   "unplaced": 1172553,
+   "unplaced_share": 0.9698,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 171.1,
-   "mean_minutes_placed": 5.68,
-   "unplaced_share_min": 0.9676,
-   "unplaced_share_max": 0.9759
+   "sites_full": 170.6,
+   "mean_minutes_placed": 5.37,
+   "unplaced_share_min": 0.9645,
+   "unplaced_share_max": 0.9756
   },
   {
    "scenario": "shelter",
@@ -562,14 +562,14 @@
    "limit_min": 30,
    "runs": 20,
    "demand": 1209033,
-   "placed": 40602,
-   "unplaced": 1168431,
-   "unplaced_share": 0.9664,
+   "placed": 40847,
+   "unplaced": 1168186,
+   "unplaced_share": 0.9662,
    "capacity_open": 40865,
    "sites_open": 178,
-   "sites_full": 176.3,
-   "mean_minutes_placed": 7.59,
-   "unplaced_share_min": 0.9604,
+   "sites_full": 177.3,
+   "mean_minutes_placed": 6.71,
+   "unplaced_share_min": 0.9601,
    "unplaced_share_max": 0.9752
   },
   {
@@ -580,14 +580,14 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 1209033,
-   "placed": 29311,
-   "unplaced": 1179722,
-   "unplaced_share": 0.9758,
+   "placed": 29636,
+   "unplaced": 1179397,
+   "unplaced_share": 0.9755,
    "capacity_open": 29807,
    "sites_open": 128,
    "sites_full": 126.5,
-   "mean_minutes_placed": 4.2,
-   "unplaced_share_min": 0.9676,
+   "mean_minutes_placed": 3.76,
+   "unplaced_share_min": 0.9667,
    "unplaced_share_max": 0.9837
   },
   {
@@ -604,7 +604,7 @@
    "capacity_open": 29807,
    "sites_open": 128,
    "sites_full": 128,
-   "mean_minutes_placed": 4.4,
+   "mean_minutes_placed": 3.83,
    "unplaced_share_min": 0.9666,
    "unplaced_share_max": 0.9834
   },
@@ -616,15 +616,15 @@
    "limit_min": 15,
    "runs": 20,
    "demand": 1209033,
-   "placed": 24680,
-   "unplaced": 1184353,
-   "unplaced_share": 0.9796,
+   "placed": 26688,
+   "unplaced": 1182346,
+   "unplaced_share": 0.9779,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 123.1,
-   "mean_minutes_placed": 5.64,
-   "unplaced_share_min": 0.9745,
-   "unplaced_share_max": 0.984
+   "sites_full": 122.5,
+   "mean_minutes_placed": 5.35,
+   "unplaced_share_min": 0.9715,
+   "unplaced_share_max": 0.9842
   },
   {
    "scenario": "shelter",
@@ -634,14 +634,14 @@
    "limit_min": 30,
    "runs": 20,
    "demand": 1209033,
-   "placed": 29639,
-   "unplaced": 1179394,
-   "unplaced_share": 0.9755,
+   "placed": 29795,
+   "unplaced": 1179238,
+   "unplaced_share": 0.9754,
    "capacity_open": 29807,
    "sites_open": 128,
-   "sites_full": 126.9,
-   "mean_minutes_placed": 7.41,
-   "unplaced_share_min": 0.9671,
+   "sites_full": 127.5,
+   "mean_minutes_placed": 6.56,
+   "unplaced_share_min": 0.9667,
    "unplaced_share_max": 0.9834
   },
   {
@@ -652,13 +652,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 241807,
-   "placed": 65715,
-   "unplaced": 176092,
-   "unplaced_share": 0.7282,
+   "placed": 66033,
+   "unplaced": 175774,
+   "unplaced_share": 0.7269,
    "capacity_open": 153961,
    "sites_open": 40,
    "sites_full": 26,
-   "mean_minutes_placed": 8.39
+   "mean_minutes_placed": 8.44
   },
   {
    "scenario": "refuge",
@@ -668,13 +668,13 @@
    "limit_min": 30,
    "runs": 1,
    "demand": 241807,
-   "placed": 127130,
-   "unplaced": 114677,
-   "unplaced_share": 0.4742,
+   "placed": 129044,
+   "unplaced": 112763,
+   "unplaced_share": 0.4663,
    "capacity_open": 153961,
    "sites_open": 40,
-   "sites_full": 35,
-   "mean_minutes_placed": 14.85
+   "sites_full": 36,
+   "mean_minutes_placed": 15.0
   },
   {
    "scenario": "refuge",
@@ -684,13 +684,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 241807,
-   "placed": 35790,
-   "unplaced": 206016,
-   "unplaced_share": 0.852,
+   "placed": 36310,
+   "unplaced": 205497,
+   "unplaced_share": 0.8498,
    "capacity_open": 153961,
    "sites_open": 40,
-   "sites_full": 16,
-   "mean_minutes_placed": 9.59
+   "sites_full": 19,
+   "mean_minutes_placed": 9.71
   },
   {
    "scenario": "refuge",
@@ -700,13 +700,13 @@
    "limit_min": 30,
    "runs": 1,
    "demand": 241807,
-   "placed": 76912,
-   "unplaced": 164895,
-   "unplaced_share": 0.6819,
+   "placed": 78503,
+   "unplaced": 163304,
+   "unplaced_share": 0.6753,
    "capacity_open": 153961,
    "sites_open": 40,
    "sites_full": 26,
-   "mean_minutes_placed": 16.37
+   "mean_minutes_placed": 16.58
   },
   {
    "scenario": "refuge",
@@ -716,13 +716,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 725420,
-   "placed": 122768,
-   "unplaced": 602652,
-   "unplaced_share": 0.8308,
+   "placed": 122208,
+   "unplaced": 603211,
+   "unplaced_share": 0.8315,
    "capacity_open": 153961,
    "sites_open": 40,
    "sites_full": 34,
-   "mean_minutes_placed": 8.44
+   "mean_minutes_placed": 8.57
   },
   {
    "scenario": "refuge",
@@ -738,7 +738,7 @@
    "capacity_open": 153961,
    "sites_open": 40,
    "sites_full": 39,
-   "mean_minutes_placed": 10.23
+   "mean_minutes_placed": 10.33
   },
   {
    "scenario": "refuge",
@@ -748,13 +748,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 725420,
-   "placed": 64686,
-   "unplaced": 660733,
-   "unplaced_share": 0.9108,
+   "placed": 61905,
+   "unplaced": 663515,
+   "unplaced_share": 0.9147,
    "capacity_open": 153961,
    "sites_open": 40,
-   "sites_full": 28,
-   "mean_minutes_placed": 9.01
+   "sites_full": 26,
+   "mean_minutes_placed": 8.96
   },
   {
    "scenario": "refuge",
@@ -764,13 +764,13 @@
    "limit_min": 30,
    "runs": 1,
    "demand": 725420,
-   "placed": 140002,
-   "unplaced": 585418,
-   "unplaced_share": 0.807,
+   "placed": 141918,
+   "unplaced": 583502,
+   "unplaced_share": 0.8044,
    "capacity_open": 153961,
    "sites_open": 40,
    "sites_full": 37,
-   "mean_minutes_placed": 16.1
+   "mean_minutes_placed": 16.5
   },
   {
    "scenario": "refuge",
@@ -780,13 +780,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 1209033,
-   "placed": 148834,
-   "unplaced": 1060198,
-   "unplaced_share": 0.8769,
+   "placed": 149855,
+   "unplaced": 1059178,
+   "unplaced_share": 0.8761,
    "capacity_open": 153961,
    "sites_open": 40,
-   "sites_full": 38,
-   "mean_minutes_placed": 8.07
+   "sites_full": 37,
+   "mean_minutes_placed": 8.23
   },
   {
    "scenario": "refuge",
@@ -802,7 +802,7 @@
    "capacity_open": 153961,
    "sites_open": 40,
    "sites_full": 39,
-   "mean_minutes_placed": 8.32
+   "mean_minutes_placed": 8.41
   },
   {
    "scenario": "refuge",
@@ -812,13 +812,13 @@
    "limit_min": 15,
    "runs": 1,
    "demand": 1209033,
-   "placed": 81331,
-   "unplaced": 1127702,
-   "unplaced_share": 0.9327,
+   "placed": 78347,
+   "unplaced": 1130686,
+   "unplaced_share": 0.9352,
    "capacity_open": 153961,
    "sites_open": 40,
    "sites_full": 30,
-   "mean_minutes_placed": 8.87
+   "mean_minutes_placed": 8.77
   },
   {
    "scenario": "refuge",
@@ -834,7 +834,7 @@
    "capacity_open": 153961,
    "sites_open": 40,
    "sites_full": 39,
-   "mean_minutes_placed": 14.26
+   "mean_minutes_placed": 14.42
   }
  ],
  "districts_map_case": {
@@ -846,151 +846,151 @@
   },
   "districts": {
    "shelter": {
-    "士林區": {
-     "registered_population": 255401,
-     "demand": 25540,
-     "unplaced": 21614,
-     "unplaced_share": 0.8463
-    },
     "萬華區": {
      "registered_population": 167057,
      "demand": 16706,
-     "unplaced": 14127,
-     "unplaced_share": 0.8456
+     "unplaced": 14247,
+     "unplaced_share": 0.8528
     },
     "信義區": {
      "registered_population": 199142,
      "demand": 19914,
-     "unplaced": 16833,
-     "unplaced_share": 0.8453
+     "unplaced": 16892,
+     "unplaced_share": 0.8482
+    },
+    "士林區": {
+     "registered_population": 255401,
+     "demand": 25540,
+     "unplaced": 21628,
+     "unplaced_share": 0.8468
     },
     "內湖區": {
      "registered_population": 265417,
      "demand": 26542,
-     "unplaced": 22406,
-     "unplaced_share": 0.8442
+     "unplaced": 22384,
+     "unplaced_share": 0.8433
     },
     "北投區": {
      "registered_population": 233970,
      "demand": 23397,
-     "unplaced": 19332,
-     "unplaced_share": 0.8263
-    },
-    "中正區": {
-     "registered_population": 142557,
-     "demand": 14256,
-     "unplaced": 11744,
-     "unplaced_share": 0.8238
-    },
-    "南港區": {
-     "registered_population": 111382,
-     "demand": 11138,
-     "unplaced": 9074,
-     "unplaced_share": 0.8147
+     "unplaced": 19367,
+     "unplaced_share": 0.8278
     },
     "大同區": {
      "registered_population": 115611,
      "demand": 11561,
-     "unplaced": 9410,
-     "unplaced_share": 0.8139
+     "unplaced": 9461,
+     "unplaced_share": 0.8184
+    },
+    "南港區": {
+     "registered_population": 111382,
+     "demand": 11138,
+     "unplaced": 9115,
+     "unplaced_share": 0.8183
+    },
+    "中正區": {
+     "registered_population": 142557,
+     "demand": 14256,
+     "unplaced": 11573,
+     "unplaced_share": 0.8118
     },
     "文山區": {
      "registered_population": 252020,
      "demand": 25202,
-     "unplaced": 20046,
-     "unplaced_share": 0.7954
+     "unplaced": 19584,
+     "unplaced_share": 0.7771
     },
     "中山區": {
      "registered_population": 210371,
      "demand": 21037,
-     "unplaced": 15593,
-     "unplaced_share": 0.7412
+     "unplaced": 15475,
+     "unplaced_share": 0.7356
     },
     "大安區": {
      "registered_population": 279535,
      "demand": 27954,
-     "unplaced": 19464,
-     "unplaced_share": 0.6963
+     "unplaced": 20059,
+     "unplaced_share": 0.7176
     },
     "松山區": {
      "registered_population": 185603,
      "demand": 18560,
-     "unplaced": 10643,
-     "unplaced_share": 0.5734
+     "unplaced": 10719,
+     "unplaced_share": 0.5775
     }
    },
    "refuge": {
+    "內湖區": {
+     "registered_population": 265417,
+     "demand": 26542,
+     "unplaced": 23890,
+     "unplaced_share": 0.9001
+    },
     "文山區": {
      "registered_population": 252020,
      "demand": 25202,
      "unplaced": 22565,
      "unplaced_share": 0.8954
     },
-    "內湖區": {
-     "registered_population": 265417,
-     "demand": 26542,
-     "unplaced": 23494,
-     "unplaced_share": 0.8852
-    },
     "大安區": {
      "registered_population": 279535,
      "demand": 27954,
-     "unplaced": 22246,
-     "unplaced_share": 0.7958
-    },
-    "信義區": {
-     "registered_population": 199142,
-     "demand": 19914,
-     "unplaced": 15026,
-     "unplaced_share": 0.7546
+     "unplaced": 22014,
+     "unplaced_share": 0.7875
     },
     "松山區": {
      "registered_population": 185603,
      "demand": 18560,
-     "unplaced": 13678,
-     "unplaced_share": 0.7369
+     "unplaced": 14077,
+     "unplaced_share": 0.7585
+    },
+    "信義區": {
+     "registered_population": 199142,
+     "demand": 19914,
+     "unplaced": 14979,
+     "unplaced_share": 0.7522
     },
     "南港區": {
      "registered_population": 111382,
      "demand": 11138,
-     "unplaced": 7913,
-     "unplaced_share": 0.7105
+     "unplaced": 7903,
+     "unplaced_share": 0.7095
     },
     "中正區": {
      "registered_population": 142557,
      "demand": 14256,
-     "unplaced": 9491,
-     "unplaced_share": 0.6658
-    },
-    "中山區": {
-     "registered_population": 210371,
-     "demand": 21037,
-     "unplaced": 13868,
-     "unplaced_share": 0.6592
-    },
-    "北投區": {
-     "registered_population": 233970,
-     "demand": 23397,
-     "unplaced": 15363,
-     "unplaced_share": 0.6566
-    },
-    "士林區": {
-     "registered_population": 255401,
-     "demand": 25540,
-     "unplaced": 16367,
-     "unplaced_share": 0.6409
+     "unplaced": 9654,
+     "unplaced_share": 0.6772
     },
     "萬華區": {
      "registered_population": 167057,
      "demand": 16706,
-     "unplaced": 10613,
-     "unplaced_share": 0.6353
+     "unplaced": 10758,
+     "unplaced_share": 0.644
+    },
+    "士林區": {
+     "registered_population": 255401,
+     "demand": 25540,
+     "unplaced": 16323,
+     "unplaced_share": 0.6391
+    },
+    "中山區": {
+     "registered_population": 210371,
+     "demand": 21037,
+     "unplaced": 13352,
+     "unplaced_share": 0.6347
+    },
+    "北投區": {
+     "registered_population": 233970,
+     "demand": 23397,
+     "unplaced": 14576,
+     "unplaced_share": 0.623
     },
     "大同區": {
      "registered_population": 115611,
      "demand": 11561,
-     "unplaced": 5466,
-     "unplaced_share": 0.4728
+     "unplaced": 5682,
+     "unplaced_share": 0.4915
     }
    }
   }

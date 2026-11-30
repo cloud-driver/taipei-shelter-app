@@ -3,7 +3,7 @@
 Cases: shelter (indoor, opening 100 / 70 / 50 %) and refuge (open space, capacity load), each at
 evacuation rates 10 / 30 / 50 %, walking limits 15 and 30 minutes, and walking speeds 1.2 and
 0.7 m/s. Partial opening draws ``SEEDS`` reproducible random subsets of sites. Start points are
-the residential-first village origins. See ``app/supply.py`` for the allocation rule.
+the village start points (一級發布區-weighted, ``origins-*.json``). See ``app/supply.py`` for the allocation rule.
 
 Usage::
 

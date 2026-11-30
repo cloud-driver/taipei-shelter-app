@@ -15,6 +15,7 @@ from app.origins import (
 )
 from app.osm_areas import outer_rings, stitch
 from app.population import read_villages
+from app.statarea import METHOD_STATAREA
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGINS = ROOT / 'data/public/population/origins-2026-10.json'
@@ -135,7 +136,12 @@ def test_origin_files_preserve_population_and_use_graph_nodes(path, graph_ids):
     assert data['villages'] == len(villages) == 456
     assert {e['boundary_code'] for e in data['entries']} == set(villages)
     for entry in data['entries']:
-        assert 1 <= len(entry['origins']) <= data['max_origins_per_village']
+        assert len(entry['origins']) >= 1
+        assert len({o['node'] for o in entry['origins']}) == len(entry['origins'])
+        if entry['method'] == METHOD_STATAREA:
+            assert all(o['areas'] for o in entry['origins'])
+        else:
+            assert len(entry['origins']) <= data['max_origins_per_village']
         total = sum(o['population'] for o in entry['origins'])
         assert total == villages[entry['boundary_code']]['registered_population']
         assert all(o['node'] in graph_ids for o in entry['origins'])
@@ -146,3 +152,15 @@ def test_comparison_file_ignores_residential():
     data = json.loads(ALL_NODES.read_text(encoding='utf-8'))
     assert data['residential_used'] is False
     assert set(data['methods']) <= {METHOD_ALL_NODES, METHOD_NEAREST}
+
+
+def test_base_file_uses_statistical_areas():
+    data = json.loads(ORIGINS.read_text(encoding='utf-8'))
+    areas = data['statistical_areas']
+    assert areas['population_period'] == '2024-12'
+    assert set(data['methods']) == {METHOD_STATAREA}
+    join = areas['join']
+    assert join['areas_outside_villages'] == [] and join['areas_without_node'] == []
+    assert join['fallback_villages'] == []
+    used = {c for e in data['entries'] for o in e['origins'] for c in o['areas']}
+    assert len(used) == join['areas'] - join['areas_without_people']

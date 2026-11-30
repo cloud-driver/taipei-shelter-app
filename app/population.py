@@ -36,6 +36,16 @@ _ALPHA = (
     61 * _N**3 / 240,
 )
 _E2N = 2 * math.sqrt(_N) / (1 + _N)
+_BETA = (
+    _N / 2 - 2 * _N**2 / 3 + 37 * _N**3 / 96,
+    _N**2 / 48 + _N**3 / 15,
+    17 * _N**3 / 480,
+)
+_DELTA = (
+    2 * _N - 2 * _N**2 / 3 - 2 * _N**3,
+    7 * _N**2 / 3 - 8 * _N**3 / 5,
+    56 * _N**3 / 15,
+)
 
 INTEGER_FIELDS = ('registered_population', 'population_65_plus')
 FLOAT_FIELDS = ('share_65_plus', 'area_km2', 'people_per_km2')
@@ -65,6 +75,20 @@ def twd97_tm2(lon: float, lat: float) -> tuple[float, float]:
         eta += alpha * math.cos(2 * j * xi_prime) * math.sinh(2 * j * eta_prime)
     k = TM2_K0 * _RECTIFYING_RADIUS
     return TM2_FALSE_EASTING + k * eta, k * xi
+
+
+def twd97_tm2_inverse(x: float, y: float) -> tuple[float, float]:
+    """TWD97 TM2 metres back to WGS84 ``(lon, lat)`` degrees (inverse Krüger series)."""
+    k = TM2_K0 * _RECTIFYING_RADIUS
+    xi, eta = y / k, (x - TM2_FALSE_EASTING) / k
+    xi_prime, eta_prime = xi, eta
+    for j, beta in enumerate(_BETA, start=1):
+        xi_prime -= beta * math.sin(2 * j * xi) * math.cosh(2 * j * eta)
+        eta_prime -= beta * math.cos(2 * j * xi) * math.sinh(2 * j * eta)
+    chi = math.asin(math.sin(xi_prime) / math.cosh(eta_prime))
+    lat = chi + sum(d * math.sin(2 * j * chi) for j, d in enumerate(_DELTA, start=1))
+    lon = TM2_LON0 + math.degrees(math.atan2(math.sinh(eta_prime), math.cos(xi_prime)))
+    return lon, math.degrees(lat)
 
 
 def polygons(geometry: dict) -> list[list[list[list[float]]]]:
