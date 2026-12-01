@@ -45,6 +45,11 @@ struct OfflineHomeSections: View {
             }
         }
         Section {
+            if model.showsOfflineHome, let route = model.offline.latestRoute {
+                NavigationLink {
+                    RouteReferenceView(route: route, offline: true)
+                } label: { Label("最近路線", systemImage: "map") }
+            }
             NavigationLink {
                 OfflineCardList(model: model)
             } label: {

@@ -17,17 +17,20 @@ struct EvacuationMapView: View {
     @State private var road = RoadReportDraft()
     @State private var rating: CheckIn?
 
+    private let isAdmin: Bool
     private let roadContext: (client: APIClient, offline: OfflineModel)?
 
-    init(model: EvacuationMapModel, client: APIClient, offline: OfflineModel) {
+    init(model: EvacuationMapModel, client: APIClient, offline: OfflineModel, isAdmin: Bool = false) {
         self.model = model
         roadContext = (client, offline)
+        self.isAdmin = isAdmin
     }
 
     #if DEBUG
     fileprivate init(preview model: EvacuationMapModel) {
         self.model = model
         roadContext = nil
+        isAdmin = false
     }
     #endif
 
@@ -48,6 +51,15 @@ struct EvacuationMapView: View {
         .navigationTitle("避難地圖")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { model.hasOpened = true }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if model.event.mode == .known(.real) {
+                Label("依使用者回報，未經官方查證", systemImage: "info.circle")
+                    .font(.footnote.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(Theme.Spacing.sm)
+                    .background(.regularMaterial)
+            }
+        }
         .onChange(of: mapSelection) { _, id in
             if let id { sheetSelection = Selection(id: id) }
         }
@@ -444,6 +456,36 @@ struct EvacuationMapView: View {
                             .font(.subheadline)
                         }
                         .themeCard()
+
+                        if let opening = shelter.opening {
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                                LabeledContent("公告來源", value: opening.basisSource)
+                                LabeledContent("公告發布時間") { Text(opening.basisPublishedAt, format: .dateTime) }
+                                if let url = opening.basisURL { Link("查看開設依據", destination: url) }
+                            }
+                            .themeCard()
+                        }
+                        if isAdmin, let client = roadContext?.client {
+                            NavigationLink {
+                                CrowdOverrideView(client: client, event: model.event, shelter: shelter) { saved in
+                                    model.applyCrowdOverride(saved)
+                                    await model.refreshNavigation()
+                                }
+                            } label: {
+                                Label("擁擠設定", systemImage: "slider.horizontal.3")
+                                    .frame(minHeight: Theme.minTouchTarget)
+                            }
+                            if shelter.kind == .known(.shelter) {
+                                NavigationLink {
+                                    ShelterOpeningAdminView(client: client, eventID: model.event.eventID, shelter: shelter) { saved in
+                                        model.applyOpening(saved)
+                                    }
+                                } label: {
+                                    Label("場所開設狀態", systemImage: "building.2.crop.circle")
+                                        .frame(minHeight: Theme.minTouchTarget)
+                                }
+                            }
+                        }
 
                         if shelter.navigationEnabled {
                             Button {

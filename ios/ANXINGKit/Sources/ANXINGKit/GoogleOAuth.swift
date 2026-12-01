@@ -40,11 +40,17 @@ public struct GoogleAuthorizationRequest: Sendable {
     private let state: String
     public let authorizationURL: URL
 
-    public init(configuration: GoogleOAuthConfiguration) throws {
-        self.init(configuration: configuration, verifier: try Self.randomValue(), state: try Self.randomValue())
+    public init(configuration: GoogleOAuthConfiguration, requestsVerifiedEmail: Bool = false) throws {
+        self.init(
+            configuration: configuration, verifier: try Self.randomValue(), state: try Self.randomValue(),
+            requestsVerifiedEmail: requestsVerifiedEmail
+        )
     }
 
-    init(configuration: GoogleOAuthConfiguration, verifier: String, state: String) {
+    init(
+        configuration: GoogleOAuthConfiguration, verifier: String, state: String,
+        requestsVerifiedEmail: Bool = false
+    ) {
         self.configuration = configuration
         self.verifier = verifier
         self.state = state
@@ -58,7 +64,7 @@ public struct GoogleAuthorizationRequest: Sendable {
             URLQueryItem(name: "client_id", value: configuration.clientID),
             URLQueryItem(name: "redirect_uri", value: configuration.redirectURI),
             URLQueryItem(name: "response_type", value: "code"),
-            URLQueryItem(name: "scope", value: "openid"),
+            URLQueryItem(name: "scope", value: requestsVerifiedEmail ? "openid email" : "openid"),
             URLQueryItem(name: "code_challenge", value: challenge),
             URLQueryItem(name: "code_challenge_method", value: "S256"),
             URLQueryItem(name: "state", value: state),

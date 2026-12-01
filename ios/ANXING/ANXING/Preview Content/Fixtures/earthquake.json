@@ -1,0 +1,31 @@
+{
+  "earthquake_id": "352d5c40-e9f7-465a-8672-b9660b521d25",
+  "source": "CWA",
+  "source_dataset": "E-A0015-001",
+  "source_report_no": "116001",
+  "source_url": null,
+  "occurred_at": "2027-01-11T01:55:00Z",
+  "issued_at": "2027-01-11T01:58:00Z",
+  "synced_at": "2027-01-11T01:59:00Z",
+  "version": 1,
+  "epicenter": {
+    "lat": 24.12,
+    "lon": 121.75
+  },
+  "location_text": "臺灣東部海域（範例）",
+  "magnitude": 5.1,
+  "magnitude_type": "ML",
+  "depth_km": 22.4,
+  "intensities": [
+    {
+      "area": "花蓮縣地區",
+      "county": "花蓮縣",
+      "intensity": "4"
+    },
+    {
+      "area": "臺北市地區",
+      "county": "臺北市",
+      "intensity": "2"
+    }
+  ]
+}

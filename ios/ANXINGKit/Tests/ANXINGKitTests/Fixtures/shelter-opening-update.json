@@ -1,0 +1,29 @@
+{
+  "shelter": {
+    "shelter_id": "SA106-0033",
+    "name": "國立臺北教育大學",
+    "district": "大安區",
+    "location": {
+      "lat": 25.023176,
+      "lon": 121.545055
+    },
+    "operational_status": "open",
+    "status_source": "official_notice",
+    "crowd_status": "unknown",
+    "navigation_enabled": true,
+    "navigation_disabled_reason": null,
+    "entrance_step_free": "unknown",
+    "status_updated_at": "2027-03-02T03:20:00Z",
+    "entrance": null,
+    "kind": "shelter",
+    "opening": {
+      "status": "open",
+      "basis_source": "大安區公所公告（範例）",
+      "basis_url": null,
+      "basis_published_at": "2027-03-02T03:10:00Z",
+      "set_at": "2027-03-02T03:20:00Z",
+      "version": 1
+    }
+  },
+  "routing_revision": 7
+}

@@ -459,3 +459,104 @@ public actor APIClient {
         }
     }
 }
+
+extension APIClient {
+    private func pageParameters(limit: Int?, cursor: String?) -> [URLQueryItem] {
+        var query: [URLQueryItem] = []
+        if let limit { query.append(.init(name: "limit", value: String(limit))) }
+        if let cursor { query.append(.init(name: "cursor", value: cursor)) }
+        return query
+    }
+
+    private func writeRequest<Input: Encodable>(
+        _ path: [String], method: String, input: Input, key: UUID? = nil
+    ) throws -> URLRequest {
+        var request = try request(path, method: method, body: ANXINGJSON.encoder().encode(input))
+        if let key { request.setValue(key.uuidString.lowercased(), forHTTPHeaderField: "Idempotency-Key") }
+        return request
+    }
+
+    public func notifications(
+        unreadOnly: Bool = false, limit: Int? = nil, cursor: String? = nil
+    ) async throws -> NotificationPage {
+        var query = pageParameters(limit: limit, cursor: cursor)
+        if unreadOnly { query.append(.init(name: "unread_only", value: "true")) }
+        return try await decode(NotificationPage.self, authorized(request(["me", "notifications"], query: query)))
+    }
+
+    public func markNotificationsRead(_ ids: [UUID]) async throws {
+        let request = try writeRequest(["me", "notifications", "read"], method: "POST", input: NotificationRead(notificationIDs: ids))
+        _ = try await authorized(request)
+    }
+
+    public func notificationSettings() async throws -> NotificationSettings {
+        try await decode(NotificationSettings.self, authorized(request(["me", "notification-settings"])))
+    }
+
+    public func updateNotificationSettings(_ input: NotificationSettingsInput) async throws -> NotificationSettings {
+        let request = try writeRequest(["me", "notification-settings"], method: "PUT", input: input)
+        return try await decode(NotificationSettings.self, authorized(request))
+    }
+
+    public func earthquakes(
+        taipeiOnly: Bool = false, limit: Int? = nil, cursor: String? = nil
+    ) async throws -> EarthquakePage {
+        var query = pageParameters(limit: limit, cursor: cursor)
+        if taipeiOnly { query.append(.init(name: "taipei_only", value: "true")) }
+        return try await decode(EarthquakePage.self, authorized(request(["earthquakes"], query: query)))
+    }
+
+    public func earthquake(_ id: UUID) async throws -> Earthquake {
+        try await decode(Earthquake.self, authorized(request(["earthquakes", id.uuidString.lowercased()])))
+    }
+
+    public func startEvent(_ input: EventStartInput, idempotencyKey: UUID = UUID()) async throws -> Event {
+        let request = try writeRequest(["admin", "events"], method: "POST", input: input, key: idempotencyKey)
+        return try await decode(Event.self, authorized(request))
+    }
+
+    public func endEvent(_ eventID: UUID, _ input: EventEndInput) async throws -> Event {
+        let request = try writeRequest(["admin", "events", eventID.uuidString.lowercased(), "end"], method: "POST", input: input)
+        return try await decode(Event.self, authorized(request))
+    }
+
+    public func announcements(
+        eventID: UUID, announcementID: UUID? = nil, limit: Int? = nil, cursor: String? = nil
+    ) async throws -> AnnouncementPage {
+        var query = pageParameters(limit: limit, cursor: cursor)
+        if let announcementID { query.append(.init(name: "announcement_id", value: announcementID.uuidString.lowercased())) }
+        let request = try request(["events", eventID.uuidString.lowercased(), "announcements"], query: query)
+        return try await decode(AnnouncementPage.self, authorized(request))
+    }
+
+    public func publishAnnouncement(
+        eventID: UUID, _ input: AnnouncementInput, idempotencyKey: UUID = UUID()
+    ) async throws -> EventAnnouncement {
+        let request = try writeRequest(
+            ["admin", "events", eventID.uuidString.lowercased(), "announcements"], method: "POST",
+            input: input, key: idempotencyKey
+        )
+        return try await decode(EventAnnouncement.self, authorized(request))
+    }
+
+    public func setShelterOpening(_ shelterID: String, _ input: ShelterOpeningInput) async throws -> ShelterOpeningUpdate {
+        let request = try writeRequest(["admin", "shelters", shelterID, "opening"], method: "PUT", input: input)
+        return try await decode(ShelterOpeningUpdate.self, authorized(request))
+    }
+
+    public func adminUsers(
+        userID: UUID? = nil, role: User.Role? = nil, status: AdminUser.Status? = nil,
+        limit: Int? = nil, cursor: String? = nil
+    ) async throws -> AdminUserPage {
+        var query = pageParameters(limit: limit, cursor: cursor)
+        if let userID { query.append(.init(name: "user_id", value: userID.uuidString.lowercased())) }
+        if let role { query.append(.init(name: "role", value: role.rawValue)) }
+        if let status { query.append(.init(name: "status", value: status.rawValue)) }
+        return try await decode(AdminUserPage.self, authorized(request(["admin", "users"], query: query)))
+    }
+
+    public func updateUserAccess(_ userID: UUID, _ input: AccountAccessInput) async throws -> AdminUser {
+        let request = try writeRequest(["admin", "users", userID.uuidString.lowercased(), "access"], method: "PATCH", input: input)
+        return try await decode(AdminUser.self, authorized(request))
+    }
+}

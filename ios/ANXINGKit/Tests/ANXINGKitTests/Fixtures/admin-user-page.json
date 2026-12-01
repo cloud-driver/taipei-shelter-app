@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "user_id": "9dd1a61b-5379-4dca-923f-4b4be53d2178",
+      "role": "member",
+      "status": "active",
+      "version": 1
+    }
+  ],
+  "next_cursor": null
+}

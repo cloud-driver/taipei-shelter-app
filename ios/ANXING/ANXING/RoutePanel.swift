@@ -6,6 +6,7 @@ struct RoutePanel: View {
     let state: RouteTracker.State
     let geometryUnavailable: Bool
     let canNavigate: Bool
+    var readOnly = false
     let replan: () -> Void
     @State private var stepsExpanded = false
 
@@ -21,15 +22,16 @@ struct RoutePanel: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             destinationHeader
             banners
-            if state.activity == .rerouting && rerouteBanner == nil {
+            if !readOnly && state.activity == .rerouting && rerouteBanner == nil {
                 ProgressView("正在重新規劃")
-            } else if state.activity == .idle && route.status != .known(.active) {
+            } else if !readOnly && state.activity == .idle && route.status != .known(.active)
+                        && route.status != .known(.completed) && route.checkInID == nil {
                 Button("重新規劃", action: replan)
                     .buttonStyle(.bordered)
                     .frame(minHeight: Theme.minTouchTarget)
                     .disabled(!canNavigate)
             }
-            if route.status.isPollable {
+            if route.status.isPollable || readOnly {
                 heroSummary
                 warningsAndDisclaimers
                 stepsDisclosure
@@ -66,10 +68,11 @@ struct RoutePanel: View {
                 Text(rerouteBanner)
                     .font(.subheadline.bold())
                     .foregroundStyle(.primary)
-                Text("依使用者回報，未經官方查證")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                TranslationDraftNotice()
+                if isUserReportedReroute {
+                    Text("依使用者回報，未經官方查證")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             }
             .accessibilityElement(children: .combine)
         } else if let name = state.newShelterName {
@@ -239,7 +242,20 @@ struct RoutePanel: View {
         reason == .known(.roadClosed) || reason == .known(.roadCongested)
     }
 
+    private var isUserReportedReroute: Bool {
+        let reason = route.status == .known(.rerouteRequired) ? route.rerouteReason : state.completedRerouteReason
+        return Self.isRoadReason(reason) || reason == .known(.shelterCrowded)
+    }
+
     private var rerouteBanner: String? {
+        if route.status == .known(.rerouteRequired) {
+            if route.rerouteReason == .known(.shelterPaused) {
+                return String(localized: "管理員暫停推薦此場所")
+            }
+            if route.rerouteReason == .known(.shelterUnavailable) {
+                return String(localized: "此場所目前無法導航")
+            }
+        }
         if route.status == .known(.rerouteRequired), route.rerouteReason == .known(.shelterCrowded) {
             return state.activity == .rerouting
                 ? String(localized: "目的地擁擠，正在改到其他場所")
@@ -259,7 +275,7 @@ struct RoutePanel: View {
                 : String(localized: "前方道路擁擠")
         }
         if route.status == .known(.active),
-           Self.isRoadReason(state.completedRerouteReason) || state.completedRerouteReason == .known(.shelterCrowded) {
+           state.completedRerouteReason != nil {
             if let name = state.newShelterName {
                 return String(localized: "已改道，前往 \(name)")
             }
@@ -307,6 +323,7 @@ struct RoutePanel: View {
         case .known(.roadClosed): String(localized: "道路封閉")
         case .known(.roadCongested): String(localized: "道路擁擠")
         case .known(.shelterCrowded): String(localized: "場所擁擠")
+        case .known(.shelterPaused): String(localized: "管理員暫停推薦此場所")
         case .known(.shelterUnavailable): String(localized: "場所暫停")
         case .unknown, nil: String(localized: "原因未確認")
         }

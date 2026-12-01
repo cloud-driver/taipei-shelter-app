@@ -1,0 +1,6 @@
+{
+  "role": "admin",
+  "status": "active",
+  "expected_version": 1,
+  "reason": "新增演練管理人員"
+}

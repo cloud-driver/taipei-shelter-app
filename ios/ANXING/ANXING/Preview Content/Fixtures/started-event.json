@@ -1,0 +1,29 @@
+{
+  "event_id": "0b7f3c2e-3f4a-4d55-9b0e-6f1d2c3b4a59",
+  "mode": "real",
+  "title": "地震後分流（真實事件）",
+  "starts_at": "2027-03-02T03:05:00Z",
+  "ends_at": null,
+  "graph_version": "osm-20270215",
+  "catalog_version": "shelters-20270201",
+  "routing_revision": 0,
+  "earthquake_id": "352d5c40-e9f7-465a-8672-b9660b521d25",
+  "notice": "依使用者回報，未經官方查證。請以防災臺北、廣播與 119 指示為準；目前只導向室外空曠處。",
+  "policy": {
+    "crowd_level_5_threshold": 3,
+    "crowd_window_seconds": 900,
+    "rating_window_seconds": 1800,
+    "route_lifetime_seconds": 3600,
+    "congestion_ttl_seconds": 1800,
+    "congestion_multiplier": 2,
+    "route_poll_seconds": 15,
+    "road_congestion_high_multiplier": 2.5,
+    "road_congestion_reporter_threshold": 2,
+    "road_congestion_level_threshold": 4,
+    "arrival_radius_m": 75,
+    "departure_radius_m": 120,
+    "gps_max_accuracy_m": 30,
+    "gps_max_age_seconds": 60,
+    "gps_min_sample_gap_seconds": 5
+  }
+}

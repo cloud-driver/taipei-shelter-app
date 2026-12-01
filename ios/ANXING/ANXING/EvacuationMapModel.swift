@@ -124,6 +124,11 @@ final class EvacuationMapModel {
         shelters = shelters?.map { $0.shelterID == result.shelter.shelterID ? result.shelter : $0 }
     }
 
+    func applyOpening(_ result: ShelterOpeningUpdate) {
+        guard result.routingRevision >= (catalogRevision ?? 0) else { return }
+        shelters = shelters?.map { $0.shelterID == result.shelter.shelterID ? result.shelter : $0 }
+    }
+
     func updateEvent(_ event: Event) async {
         self.event = event
         if !isDrill { manualOrigin = nil }

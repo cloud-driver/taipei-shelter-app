@@ -9,30 +9,58 @@ struct HomeView: View {
     @State private var isLoading = false
     @State private var roadSegments = RoadSegmentCache()
     @State private var rating: CheckIn?
-    @State private var overrideShelter: ShelterSelection?
-
-    private struct ShelterSelection: Identifiable {
-        let shelter: Shelter
-        var id: String { shelter.shelterID }
-    }
-
     var body: some View {
         homeList
             .navigationDestination(for: Destination.self) { _ in
-                HomeMapDestination(model: model)
+                HomeMapDestination(model: model, isAdmin: user?.role == .known(.admin) || model.isAdmin)
             }
             .sheet(item: $rating, content: ratingSheet)
-            .sheet(item: $overrideShelter, content: crowdOverrideSheet)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if model.canUseOnlineFeatures, event?.activeEvent?.mode == .known(.real) {
+                    Label("依使用者回報，未經官方查證", systemImage: "info.circle")
+                        .font(.footnote.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(Theme.Spacing.sm)
+                        .background(.regularMaterial)
+                }
+            }
+            .toolbar {
+                if model.canUseOnlineFeatures, let client = model.client {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        NavigationLink {
+                            NotificationInboxView(client: client, inbox: model.notifications)
+                        } label: {
+                            Image(systemName: "bell")
+                                .frame(minWidth: Theme.minTouchTarget, minHeight: Theme.minTouchTarget)
+                                .overlay(alignment: .topTrailing) {
+                                    let count = model.notifications.unread.count
+                                    if count > 0 {
+                                        Text(min(count, 99), format: .number)
+                                            .font(.caption2.bold())
+                                            .foregroundStyle(.white)
+                                            .padding(3)
+                                            .background(Theme.accent, in: Capsule())
+                                            .accessibilityHidden(true)
+                                    }
+                                }
+                        }
+                        .accessibilityLabel(Text("通知"))
+                        .accessibilityValue(Text("\(model.notifications.unread.count) 則未讀"))
+                    }
+                }
+            }
             .task(id: model.canUseOnlineFeatures) { await load() }
             .refreshable { await refreshHome() }
     }
 
     private var homeList: some View {
         List {
-            TranslationDraftNotice()
             if model.canUseOnlineFeatures, let client = model.client {
+                if event?.activeEvent?.mode == .known(.real) { RealEventGuidanceSection(model: model.offline) }
+                TranslationDraftNotice()
                 onlineContent(client: client)
             } else {
+                TranslationDraftNotice()
                 OfflineHomeSections(model: model)
                 HomeOfflineEventSection()
             }
@@ -47,9 +75,35 @@ struct HomeView: View {
         if let navigation = model.mapModel, let presence = navigation.presence {
             presenceRows(navigation, presence: presence)
         }
+        Section {
+            NavigationLink {
+                EarthquakeListView(client: client)
+            } label: { Label("地震報告", systemImage: "waveform.path") }
+            NavigationLink {
+                NotificationSettingsView(client: client)
+            } label: { Label("通知設定", systemImage: "bell.badge") }
+            if let event = event?.activeEvent {
+                NavigationLink {
+                    EventAnnouncementListView(client: client, eventID: event.eventID)
+                } label: { Label("事件公告", systemImage: "megaphone") }
+            }
+        }
+        if user?.role == .known(.admin) {
+            Section {
+                NavigationLink {
+                    EventAdminView(client: client, current: event?.activeEvent) { updated in
+                        await model.setNavigationEvent(updated, from: client)
+                        await load()
+                    }
+                } label: { Label("事件管理", systemImage: "calendar.badge.clock") }
+                NavigationLink {
+                    UserAdminView(client: client)
+                } label: { Label("帳號管理", systemImage: "person.2") }
+            }
+        }
         OfflineHomeSections(model: model)
         if let shelters = model.mapModel?.shelters {
-            HomeShelterSection(shelters: shelters, onCrowdSettings: crowdSettingsAction)
+            HomeShelterSection(shelters: displayedShelters(shelters))
         }
         if let user {
             HomeAccountSection(user: user)
@@ -75,7 +129,7 @@ struct HomeView: View {
                     }
                 }
             } header: {
-                ThemeSectionHeader(title: "演練與路線", systemImage: "map", tone: .accent)
+                ThemeSectionHeader(title: active.mode == .known(.real) ? "分流與路線" : "演練與路線", systemImage: "map", tone: .accent)
             }
         } else if model.offline.isReady {
             Section {
@@ -105,17 +159,6 @@ struct HomeView: View {
         }
     }
 
-    @ViewBuilder
-    private func crowdOverrideSheet(_ selection: ShelterSelection) -> some View {
-        if let client = model.client, let navigation = model.mapModel, user?.role == .known(.admin) {
-            CrowdOverrideView(client: client, event: navigation.event, shelter: selection.shelter) { saved in
-                guard model.mapModel === navigation else { return }
-                navigation.applyCrowdOverride(saved)
-                await load()
-            }
-        }
-    }
-
     private func refreshHome() async {
         if model.isSignedIn, let client = model.client { await model.offline.refresh(using: client) }
         await load()
@@ -128,9 +171,9 @@ struct HomeView: View {
         return model.noActiveEvent ? .inactive : nil
     }
 
-    private var crowdSettingsAction: ((Shelter) -> Void)? {
-        guard user?.role == .known(.admin) else { return nil }
-        return { shelter in overrideShelter = ShelterSelection(shelter: shelter) }
+    private func displayedShelters(_ shelters: [Shelter]) -> [Shelter] {
+        guard event?.activeEvent?.mode == .known(.real) else { return shelters }
+        return shelters.filter { $0.kind == .known(.refuge) } + shelters.filter { $0.kind != .known(.refuge) }
     }
 
     @ViewBuilder
@@ -166,7 +209,7 @@ struct HomeView: View {
     }
 
     private func departureTarget(_ current: CheckIn?, shelters: [Shelter]?) -> PresenceSampling.Target? {
-        guard rating == nil, overrideShelter == nil, let current,
+        guard rating == nil, let current,
               let center = shelters?.first(where: { $0.shelterID == current.shelterID })?.location
         else { return nil }
         return .init(id: current.id, center: center, isDeparture: true)
@@ -281,12 +324,15 @@ private struct HomeOfflineEventSection: View {
 private struct HomeMapDestination: View {
     @Environment(\.dismiss) private var dismiss
     let model: AppModel
+    let isAdmin: Bool
 
     var body: some View {
         Group {
             if model.canUseOnlineFeatures, let client = model.client, let navigation = model.mapModel {
-                EvacuationMapView(model: navigation, client: client, offline: model.offline)
+                EvacuationMapView(model: navigation, client: client, offline: model.offline, isAdmin: isAdmin)
                     .id(ObjectIdentifier(navigation))
+            } else if model.showsOfflineHome, let route = model.offline.latestRoute {
+                RouteReferenceView(route: route, offline: true)
             } else {
                 Text("需要網路與登入").padding()
             }
@@ -327,7 +373,7 @@ private struct HomeEventStatusSection: View {
                     Image(systemName: "calendar")
                         .foregroundStyle(Theme.unknown)
                         .accessibilityHidden(true)
-                    Text("目前沒有進行中的演練")
+                    Text("目前沒有進行中的事件")
                         .foregroundStyle(.secondary)
                 }
                 .padding(.vertical, Theme.Spacing.xs)
@@ -352,14 +398,13 @@ private struct HomeEventStatusSection: View {
                             modeChip(activeEvent.mode)
                         }
                     }
-                    ThemeBanner(
-                        tone: activeEvent.mode == .known(.real) ? .danger : .notice,
-                        systemImage: "info.circle"
-                    ) {
-                        Text(activeEvent.notice)
-                            .font(.footnote)
-                            .foregroundStyle(.primary)
-                            .fixedSize(horizontal: false, vertical: true)
+                    if activeEvent.mode != .known(.real) {
+                        ThemeBanner(tone: .notice, systemImage: "info.circle") {
+                            Text(activeEvent.notice)
+                                .font(.footnote)
+                                .foregroundStyle(.primary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
                 .padding(.vertical, Theme.Spacing.xs)
@@ -434,7 +479,6 @@ private struct HomeAccountSection: View {
 
 private struct HomeShelterSection: View {
     let shelters: [Shelter]
-    var onCrowdSettings: ((Shelter) -> Void)? = nil
 
     var body: some View {
         Section {
@@ -443,19 +487,7 @@ private struct HomeShelterSection: View {
                     .foregroundStyle(.secondary)
             }
             ForEach(shelters, id: \.shelterID) { shelter in
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    ShelterRow(shelter: shelter)
-                    if let onCrowdSettings {
-                        Button {
-                            onCrowdSettings(shelter)
-                        } label: {
-                            Label("擁擠設定", systemImage: "slider.horizontal.3")
-                                .font(.subheadline.weight(.medium))
-                        }
-                        .buttonStyle(.borderless)
-                        .frame(minHeight: Theme.minTouchTarget, alignment: .leading)
-                    }
-                }
+                ShelterRow(shelter: shelter)
             }
         } header: {
             ThemeSectionHeader(title: "場所", systemImage: "mappin.and.ellipse", tone: .shelter)
@@ -549,3 +581,23 @@ func previewFixture<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
     return try? ANXINGJSON.decoder().decode(type, from: data)
 }
 #endif
+
+private struct RealEventGuidanceSection: View {
+    let model: OfflineModel
+
+    var body: some View {
+        Section {
+            NavigationLink {
+                OfflineGuidanceView(model: model)
+            } label: { Label("官方避難指引", systemImage: "list.bullet.clipboard") }
+            Link(destination: URL(string: "tel:119")!) {
+                Label("緊急電話 119", systemImage: "phone.fill")
+                    .frame(minHeight: Theme.minTouchTarget)
+            }
+            Text("搖晃時先趴下、掩護、穩住。搖晃停止後，優先前往室外空曠處並遵循官方指引。")
+                .font(.subheadline)
+        } header: {
+            ThemeSectionHeader(title: "官方避難指引", systemImage: "info.circle", tone: .notice)
+        }
+    }
+}

@@ -216,3 +216,25 @@ private struct TemporaryOfflineStore {
     #expect(try await store.loadBundle(account: account) == nil)
     #expect(try await store.listCards(account: account).isEmpty)
 }
+
+@Test func latestRouteKeepsGeometryAndIsRemovedWhenAccountChangesOrLogsOut() async throws {
+    let temporary = TemporaryOfflineStore()
+    defer { temporary.cleanUp() }
+    let store = temporary.store
+    let first = OfflineStore.Account(id: UUID())
+    let second = OfflineStore.Account(id: UUID())
+    let route = try model(Route.self, "route")
+    try await store.activate(account: first)
+    try await store.saveLatestRoute(route, account: first)
+    let read = try #require(try await temporary.store.loadLatestRoute(account: first))
+    #expect(read.shelterName == route.shelterName)
+    #expect(read.geometry.coordinates == route.geometry.coordinates)
+    #expect(read.steps.map(\.edgeIDs) == route.steps.map(\.edgeIDs))
+    try await store.activate(account: second)
+    #expect(try await store.loadLatestRoute(account: first) == nil)
+    #expect(try await store.loadLatestRoute(account: second) == nil)
+    try await store.saveLatestRoute(route, account: second)
+    try await store.wipe(account: second)
+    #expect(try await store.loadLatestRoute(account: second) == nil)
+    #expect(try temporary.accountDirectories().isEmpty)
+}

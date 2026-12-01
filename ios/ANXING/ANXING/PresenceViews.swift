@@ -381,46 +381,44 @@ struct CrowdOverrideView: View {
     @State private var failure: DisplayError?
 
     var body: some View {
-        NavigationStack {
-            Form {
+        Form {
+            Section {
+                Text(shelter.name)
+                    .font(.title3.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Picker("推薦設定", selection: $action) {
+                    Text("暫停推薦").tag(CrowdOverrideAction.forcePause)
+                    Text("解除擁擠限制").tag(CrowdOverrideAction.forceAllow)
+                    Text("自動").tag(CrowdOverrideAction.auto)
+                }
+                if action != .auto {
+                    Picker("有效時間", selection: $minutes) {
+                        ForEach([15, 30, 60], id: \.self) { Text("\($0) 分鐘").tag($0) }
+                    }
+                    Text("有效時間最晚到事件結束。").font(.footnote).foregroundStyle(.secondary)
+                }
+                Picker("理由", selection: $reason) {
+                    ForEach(Reason.allCases) { Text($0.label).tag($0) }
+                }
+            }
+            if let failure {
                 Section {
-                    Text(shelter.name)
-                        .font(.title3.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    Picker("推薦設定", selection: $action) {
-                        Text("暫停推薦").tag(CrowdOverrideAction.forcePause)
-                        Text("解除擁擠限制").tag(CrowdOverrideAction.forceAllow)
-                        Text("自動").tag(CrowdOverrideAction.auto)
-                    }
-                    if action != .auto {
-                        Picker("有效時間", selection: $minutes) {
-                            ForEach([15, 30, 60], id: \.self) { Text("\($0) 分鐘").tag($0) }
-                        }
-                        Text("有效時間最晚到演練結束。").font(.footnote).foregroundStyle(.secondary)
-                    }
-                    Picker("理由", selection: $reason) {
-                        ForEach(Reason.allCases) { Text($0.label).tag($0) }
-                    }
-                }
-                if let failure {
-                    Section {
-                        ErrorMessageView(failure: failure)
-                    }
+                    ErrorMessageView(failure: failure)
                 }
             }
-            .navigationTitle("擁擠設定")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }.disabled(isSaving)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("儲存") { Task { await save() } }
-                        .disabled(isSaving || event.endsAt.map { $0 <= .now } == true)
-                }
-            }
-            .interactiveDismissDisabled(isSaving)
         }
+        .navigationTitle("擁擠設定")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("取消") { dismiss() }.disabled(isSaving)
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button("儲存") { Task { await save() } }
+                    .disabled(isSaving || event.endsAt.map { $0 <= .now } == true)
+            }
+        }
+        .interactiveDismissDisabled(isSaving)
     }
 
     private func save() async {

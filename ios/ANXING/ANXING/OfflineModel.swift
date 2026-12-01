@@ -15,6 +15,7 @@ final class OfflineModel {
     private(set) var bundleRefreshFailed = false
     private(set) var bundleRecord: OfflineStore.BundleRecord?
     private(set) var cards: [SavedEvacuationCard] = []
+    private(set) var latestRoute: Route?
 
     private let store = OfflineStore()
     private static let serverKey = "anxing.offline.serverURL"
@@ -22,7 +23,7 @@ final class OfflineModel {
     private var latestRefresh: UUID?
 
     var bundle: OfflineBundle? { bundleRecord?.bundle }
-    var hasLocalData: Bool { bundle != nil || !cards.isEmpty }
+    var hasLocalData: Bool { bundle != nil || !cards.isEmpty || latestRoute != nil }
 
     func observeNetwork() async {
         let monitor = NWPathMonitor()
@@ -73,9 +74,11 @@ final class OfflineModel {
     private func load(account: OfflineStore.Account, identity expected: UUID) async throws {
         let record = try await store.loadBundle(account: account)
         let savedCards = try await store.listCards(account: account)
+        let route = try? await store.loadLatestRoute(account: account)
         guard identity == expected, !Task.isCancelled else { return }
         bundleRecord = record
         cards = savedCards
+        latestRoute = route
     }
 
     func refresh(using client: APIClient) async {
@@ -138,8 +141,18 @@ final class OfflineModel {
         isReady = false
         bundleRecord = nil
         cards = []
+        latestRoute = nil
         bundleRefreshFailed = false
         signedIn()
+    }
+
+    func saveLatestRoute(_ route: Route) async {
+        guard let account, isReady, !accountDisabled, !Task.isCancelled else { return }
+        let expected = identity
+        do {
+            try await store.saveLatestRoute(route, account: account)
+            if identity == expected && !Task.isCancelled { latestRoute = route }
+        } catch { return }
     }
 
     func createCard(

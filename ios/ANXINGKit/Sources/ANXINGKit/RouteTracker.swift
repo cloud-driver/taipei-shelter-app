@@ -195,7 +195,7 @@ public actor RouteTracker {
 
     private func reroute(_ previous: Route, origin: Coordinates, generation id: UUID) async {
         let destination: String? = switch previous.rerouteReason {
-        case .known(.shelterCrowded), .known(.shelterUnavailable): nil
+        case .known(.shelterCrowded), .known(.shelterPaused), .known(.shelterUnavailable): nil
         default: previous.shelterID
         }
         await replaceRoute(previous, origin: origin, generation: id) {

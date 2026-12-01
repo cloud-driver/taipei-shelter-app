@@ -60,7 +60,7 @@ struct LoginView: View {
                 .foregroundStyle(Theme.accent)
                 .padding(.top, 2)
                 .accessibilityHidden(true)
-            Text("第一次使用需要登入；只用 Google 帳號辨識身分，不會取得姓名或 Email。")
+            Text("第一次使用需要使用 Google 登入。已驗證的 Email 只用於你開啟的通知。")
                 .font(.subheadline)
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)

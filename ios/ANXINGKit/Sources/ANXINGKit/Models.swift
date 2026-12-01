@@ -150,14 +150,15 @@ public struct Health: Codable, Sendable {
 }
 
 public struct User: Codable, Sendable, Equatable {
-    public enum Role: String, Sendable { case member, admin }
+    public enum Role: String, CaseIterable, Sendable { case member, admin }
 
     public let userID: UUID
+    public let email: String?
     public let role: OpenAPIValue<Role>
 
     enum CodingKeys: String, CodingKey {
         case userID = "user_id"
-        case role
+        case role, email
     }
 }
 
@@ -279,7 +280,7 @@ public struct Policy: Codable, Sendable {
     }
 }
 
-public enum District: String, Sendable {
+public enum District: String, CaseIterable, Sendable {
     case beitou = "北投區"
     case shilin = "士林區"
     case neihu = "內湖區"
@@ -484,6 +485,7 @@ public struct Route: Codable, Sendable {
         case roadClosed = "road_closed"
         case roadCongested = "road_congested"
         case shelterCrowded = "shelter_crowded"
+        case shelterPaused = "shelter_paused"
         case shelterUnavailable = "shelter_unavailable"
     }
 

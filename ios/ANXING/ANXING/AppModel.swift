@@ -15,6 +15,7 @@ final class AppModel {
     private(set) var noActiveEvent = false
     let loginConfigurationMessage: String?
     let offline = OfflineModel()
+    let notifications = NotificationInboxModel()
 
     private let googleConfiguration: GoogleOAuthConfiguration?
     private let tokenStore = KeychainTokenStore(service: "io.github.clouddriver.anxing.session")
@@ -76,6 +77,11 @@ final class AppModel {
         signedInUserID != nil
     }
 
+    var isAdmin: Bool {
+        if case let .signedIn(user) = authenticationState { return user.role == .known(.admin) }
+        return false
+    }
+
     private var signedInUserID: UUID? {
         if case let .signedIn(user) = authenticationState { return user.userID }
         return nil
@@ -118,7 +124,9 @@ final class AppModel {
                 .first(where: { $0.activationState == .foregroundActive })?.keyWindow
             else { throw AppIssue.googlePresentationUnavailable }
 
-            let authorization = try GoogleAuthorizationRequest(configuration: googleConfiguration)
+            let authorization = try GoogleAuthorizationRequest(
+                configuration: googleConfiguration, requestsVerifiedEmail: true
+            )
             let callback = try await GoogleWebSignIn(anchor: window).authenticate(
                 authorization, callbackScheme: googleConfiguration.redirectScheme
             )

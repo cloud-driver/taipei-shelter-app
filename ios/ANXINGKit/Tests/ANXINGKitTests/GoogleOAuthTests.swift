@@ -80,3 +80,11 @@ let rfc7636Verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
         #expect(throws: error) { try authorization.authorizationCode(from: callback) }
     }
 }
+
+@Test func requestsVerifiedEmailForTheAppLogin() throws {
+    let configuration = try GoogleOAuthConfiguration(clientID: fixtureGoogleClientID)
+    let request = try GoogleAuthorizationRequest(configuration: configuration, requestsVerifiedEmail: true)
+    let scopes = URLComponents(url: request.authorizationURL, resolvingAgainstBaseURL: false)?
+        .queryItems?.first(where: { $0.name == "scope" })?.value
+    #expect(scopes == "openid email")
+}

@@ -101,6 +101,16 @@ public actor OfflineStore {
         return record
     }
 
+    public func loadLatestRoute(account: Account) throws -> Route? {
+        guard activeAccount == account else { return nil }
+        return try read(Route.self, at: fileURL("latest-route.json", account))
+    }
+
+    public func saveLatestRoute(_ route: Route, account: Account) throws {
+        try requireActive(account)
+        try write(route, to: fileURL("latest-route.json", account))
+    }
+
     public func listCards(account: Account) throws -> [SavedEvacuationCard] {
         guard activeAccount == account else { return [] }
         return try read([SavedEvacuationCard].self, at: fileURL("cards.json", account)) ?? []

@@ -6,6 +6,7 @@ enum AppIssue: Error {
     case invalidServerURL
     case sessionBusy
     case roadAccountUnavailable
+    case invalidOpeningURL
 }
 
 struct DisplayError {
@@ -20,6 +21,9 @@ struct DisplayError {
             message = switch apiError.code {
             case "GOOGLE_TOKEN_INVALID": String(localized: "Google 登入憑證已失效，請重新登入。")
             case "ACCOUNT_DISABLED": String(localized: "此帳號已停用。")
+            case "EMAIL_UNAVAILABLE": String(localized: "Google 帳號未提供已驗證 Email")
+            case "ANNOUNCEMENT_LOOKS_OFFICIAL": String(localized: "公告含可能被誤認為官方警報或指示的文字。")
+            case "VERSION_CONFLICT": String(localized: "資料已更新，請重新讀取後再試。")
             case "RATE_LIMITED": String(localized: "請求過於頻繁，請稍後再試。")
             case "SERVICE_UNAVAILABLE" where isGoogleLogin:
                 String(localized: "伺服器尚未設定 Google 登入")
@@ -48,6 +52,8 @@ struct DisplayError {
                 message = String(localized: "請輸入 HTTPS 網址，或使用 HTTP 的 127.0.0.1／localhost。")
             case AppIssue.sessionBusy:
                 message = String(localized: "請等目前的登入操作結束再試。")
+            case AppIssue.invalidOpeningURL:
+                message = String(localized: "請輸入完整的公告網址。")
             case AppIssue.roadAccountUnavailable:
                 message = String(localized: "無法讀取本機回報帳號，請重新登入。")
             case is GoogleSignInError:
