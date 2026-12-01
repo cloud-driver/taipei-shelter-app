@@ -47,6 +47,17 @@ public struct RouteOperation: Sendable {
     }
 }
 
+/// 代表一次報到。重送時沿用原始資料與 key。
+public struct CheckInOperation: Sendable {
+    public let idempotencyKey: UUID
+    fileprivate let body: Data
+
+    public init(_ input: CheckInInput) throws {
+        idempotencyKey = UUID()
+        body = try ANXINGJSON.encoder().encode(input)
+    }
+}
+
 /// 代表一次路況回報。重送時沿用相同的內容及 key。
 public struct RoadReportOperation: Sendable {
     public let idempotencyKey: UUID
@@ -158,6 +169,49 @@ public actor APIClient {
         try await decode(
             Route.self, authorized(request(["routes", routeID.uuidString.lowercased()]))
         )
+    }
+
+    public func createCheckIn(_ input: CheckInInput) async throws -> CheckIn {
+        try await createCheckIn(CheckInOperation(input))
+    }
+
+    public func createCheckIn(_ operation: CheckInOperation) async throws -> CheckIn {
+        var request = try request(["check-ins"], method: "POST", body: operation.body)
+        request.setValue(operation.idempotencyKey.uuidString.lowercased(), forHTTPHeaderField: "Idempotency-Key")
+        return try await decode(CheckIn.self, authorized(request))
+    }
+
+    public func currentPresence(eventID: UUID) async throws -> CurrentPresence {
+        let query = [URLQueryItem(name: "event_id", value: eventID.uuidString.lowercased())]
+        return try await decode(CurrentPresence.self, authorized(request(["me", "presence"], query: query)))
+    }
+
+    public func checkIn(_ checkInID: UUID) async throws -> CheckIn {
+        try await decode(CheckIn.self, authorized(request(["check-ins", checkInID.uuidString.lowercased()])))
+    }
+
+    public func depart(_ checkInID: UUID, _ input: DepartureInput) async throws -> CheckIn {
+        let body = try ANXINGJSON.encoder().encode(input)
+        let request = try request(["check-ins", checkInID.uuidString.lowercased(), "departure"], method: "PUT", body: body)
+        return try await decode(CheckIn.self, authorized(request))
+    }
+
+    public func rateCrowd(_ checkInID: UUID, _ input: RatingInput) async throws -> CheckIn {
+        let body = try ANXINGJSON.encoder().encode(input)
+        let request = try request(["check-ins", checkInID.uuidString.lowercased(), "crowd-rating"], method: "PUT", body: body)
+        return try await decode(CheckIn.self, authorized(request))
+    }
+
+    public func shelterOccupancy(shelterID: String, eventID: UUID) async throws -> ShelterOccupancy {
+        let query = [URLQueryItem(name: "event_id", value: eventID.uuidString.lowercased())]
+        let request = try request(["shelters", shelterID, "occupancy"], query: query)
+        return try await decode(ShelterOccupancy.self, authorized(request))
+    }
+
+    public func overrideShelterCrowd(shelterID: String, _ input: CrowdOverrideInput) async throws -> CrowdOverride {
+        let body = try ANXINGJSON.encoder().encode(input)
+        let request = try request(["admin", "shelters", shelterID, "crowd-override"], method: "PATCH", body: body)
+        return try await decode(CrowdOverride.self, authorized(request))
     }
 
     public func nearbyRoadSegments(

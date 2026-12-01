@@ -1,0 +1,17 @@
+{
+  "event_id": "5666f19d-0527-40c6-a120-7f717ed34666",
+  "shelter_id": "drill-shelter-01",
+  "active_app_users": 4,
+  "rating_counts": {
+    "level_1": 0,
+    "level_2": 0,
+    "level_3": 0,
+    "level_4": 0,
+    "level_5": 3
+  },
+  "rating_window_started_at": "2027-01-11T01:55:00Z",
+  "crowd_status": "paused",
+  "navigation_enabled": false,
+  "routing_revision": 13,
+  "as_of": "2027-01-11T02:10:00Z"
+}

@@ -1977,6 +1977,61 @@
 | `reason` | TEXT | — | 操作理由。 |
 | `created_at` | REAL | Unix 秒 | 建立時間。 |
 
+### `sqlite:v1_check_ins`
+
+- 產生程式：`app/v1_presence.py`。
+- 記錄演練報到、離場與評分。每個帳號在同一事件中最多有一筆在場紀錄。GPS 樣本只供當次驗證。
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `check_in_id` | TEXT | UUID | 報到主鍵。 |
+| `event_id` | TEXT | UUID | 所屬演練事件。 |
+| `user_id` | TEXT | UUID | 報到帳號。 |
+| `shelter_id` | TEXT | — | 報到場所的名冊 ID。 |
+| `shelter_name` | TEXT | — | 報到場所的名冊名稱。 |
+| `route_id` | TEXT | UUID | 建立報到紀錄的路線。 |
+| `method` | TEXT | — | 手動或 GPS 報到。 |
+| `status` | TEXT | — | 在場、已離場或事件已結束。 |
+| `arrived_at` | REAL | Unix 秒 | 伺服器登記的報到時間。 |
+| `departed_at` | REAL／NULL | Unix 秒 | 離場或演練結束時間。 |
+| `departure_method` | TEXT／NULL | — | 手動離場、GPS 離場或事件結束。 |
+| `rating` | INTEGER／NULL | 級 | 擁擠評分。 |
+| `rated_at` | REAL／NULL | Unix 秒 | 伺服器收到評分的時間。 |
+| `rating_order` | INTEGER／NULL | — | 評分的收件順序，用來區分時間相同的評分。 |
+| `rating_deadline` | REAL | Unix 秒 | 此筆報到的評分截止時間。 |
+
+### `sqlite:v1_crowd_override_audit`
+
+- 產生程式：`app/v1_presence.py`。
+- 逐筆保留管理員變更。同一場所最新一筆設定到期後恢復自動。
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `change_id` | INTEGER | — | 變更主鍵及登記順序。 |
+| `event_id` | TEXT | UUID | 所屬演練事件。 |
+| `shelter_id` | TEXT | — | 設定場所的名冊 ID。 |
+| `operator_id` | TEXT | UUID | 提交設定的管理員。 |
+| `action` | TEXT | — | 暫停推薦、解除擁擠限制或自動。 |
+| `expires_at` | REAL／NULL | Unix 秒 | 人工設定到期時間。自動設定為空值。 |
+| `reason` | TEXT | — | 管理員提交的理由。 |
+| `changed_at` | REAL | Unix 秒 | 伺服器登記設定的時間。 |
+
+### `sqlite:v1_crowd_pauses`
+
+- 產生程式：`app/v1_presence.py`。
+- 記錄最近一次評估後暫停推薦的場所，以便在狀態改變時更新路線版本。
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `event_id` | TEXT | UUID | 所屬演練事件。 |
+| `shelter_id` | TEXT | — | 暫停推薦的名冊場所 ID。 |
+
 ### `sqlite:v1_drill_events`
 
 - 用途：新版 API 的演練事件。
@@ -2077,6 +2132,7 @@
 | `valid_until` | REAL | Unix 秒 | 路線有效期限。 |
 | `payload` | TEXT | — | 吸附到步行路網的幾何、步驟及 API 路線資料的 JSON 文字，清除後為空。 |
 | `reroute_reason` | TEXT／NULL | — | 路線首次被標為需要改道的原因。 |
+| `check_in_id` | TEXT／NULL | UUID | 此路線關聯的報到紀錄。 |
 
 ### `sqlite:v1_sessions`
 

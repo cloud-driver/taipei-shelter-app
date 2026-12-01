@@ -16,6 +16,7 @@ struct EvacuationMapView: View {
     @State private var sheetSelection: Selection?
     @State private var controlsHeight: CGFloat?
     @State private var road = RoadReportDraft()
+    @State private var rating: CheckIn?
 
     private let roadContext: (client: APIClient, offline: OfflineModel)?
 
@@ -63,6 +64,24 @@ struct EvacuationMapView: View {
         .sheet(item: $sheetSelection, onDismiss: { mapSelection = nil }) { selection in
             shelterSheet(selection)
         }
+        .sheet(item: $rating) { checkIn in
+            if let presence = model.presence {
+                CrowdRatingView(model: presence, checkIn: checkIn)
+            }
+        }
+        .modifier(PresenceSampling(
+            location: model.location, presence: model.presence,
+            target: presenceTarget, policy: model.event.policy
+        ) { target, fixes in
+            // 送出後在同一場景切換報到卡，仍需等伺服器確認。
+            Task {
+                if target.isDeparture, let current = model.presence?.current, current.id == target.id {
+                    await model.presence?.depart(current, fixes: fixes)
+                } else if let route = model.state.route, route.routeID == target.id {
+                    await checkIn(route, fixes: fixes)
+                }
+            }
+        })
         .onChange(of: shelterLocations, initial: true) { _, locations in
             if model.state.route == nil { fit(locations) }
         }
@@ -166,6 +185,7 @@ struct EvacuationMapView: View {
                     model.navigate(replan: true)
                 }
             }
+            presenceControls
             if let error = model.state.error,
                !RoutePanel.showsRoadNoRoute(route: model.state.route, error: error) {
                 ErrorMessageView(failure: DisplayError(error))
@@ -190,7 +210,7 @@ struct EvacuationMapView: View {
                     road.submit(event: model.event) { operation in
                         try await offline.submitRoadReport(operation, using: client)
                     } refreshEvent: {
-                        await model.refreshRoadEvent()
+                        await model.refreshNavigation()
                     }
                 }
             } else if let (_, offline) = roadContext, offline.isReady,
@@ -246,8 +266,55 @@ struct EvacuationMapView: View {
         }
     }
 
+    @ViewBuilder
+    private var presenceControls: some View {
+        if let presence = model.presence {
+            if presence.needsDeparture {
+                Text("已在其他場所報到，請先離場。").font(.subheadline)
+            }
+            if let route = model.state.route, route.status.isPollable,
+               route.validUntil > .now, presence.current?.routeID != route.routeID {
+                Button("我已抵達") { Task { await checkIn(route) } }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(presence.isWriting)
+                Text("GPS 報到與離場以名冊座標為參考中心。")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            PresenceCard(model: presence) { rating = $0 }
+            if let failure = presence.failure, !presence.needsDeparture {
+                ErrorMessageView(failure: failure)
+            }
+        }
+    }
+
+    private var presenceTarget: PresenceSampling.Target? {
+        guard let presence = model.presence, rating == nil, sheetSelection == nil, !road.isOpen
+        else { return nil }
+        let activeRoute = model.state.route.flatMap {
+            $0.status.isPollable && $0.validUntil > .now ? $0 : nil
+        }
+        if !presence.needsDeparture, let route = activeRoute, route.routeID != presence.current?.routeID,
+           presence.current == nil || presence.current?.shelterID == route.shelterID,
+           let center = model.shelters?.first(where: { $0.shelterID == route.shelterID })?.location {
+            return .init(id: route.routeID, center: center, isDeparture: false)
+        }
+        if let current = presence.current,
+           let center = model.shelters?.first(where: { $0.shelterID == current.shelterID })?.location {
+            return .init(id: current.id, center: center, isDeparture: true)
+        }
+        return nil
+    }
+
+    private func checkIn(_ route: Route, fixes: [GPSFix]? = nil) async {
+        guard let checkIn = await model.presence?.arrive(route: route, fixes: fixes) else { return }
+        if checkIn.canRate() { rating = checkIn }
+        await model.refreshRouteAfterCheckIn()
+    }
+
     private var visibleShelters: [Shelter] {
-        (model.shelters ?? []).filter { $0.navigationEnabled || showUnavailable }
+        (model.shelters ?? []).filter {
+            $0.navigationEnabled || $0.crowdStatus == .known(.paused) || showUnavailable
+        }
     }
 
     private var unmappedShelters: [Shelter] {
@@ -271,6 +338,7 @@ struct EvacuationMapView: View {
                         Text(shelter.name).font(.title2.bold())
                         Text(shelter.kindLabel)
                         Text(shelter.entranceLabel)
+                        LabeledContent("擁擠狀態", value: shelter.crowdLabel)
                         if shelter.navigationEnabled {
                             Button("導航到此") {
                                 model.navigate(to: shelter.shelterID)
@@ -320,7 +388,7 @@ struct EvacuationMapView: View {
     private func findRoads(_ source: @escaping () async throws -> (Coordinates, GPSFix?)) {
         guard let (client, _) = roadContext else { return }
         road.find(event: model.event, client: client, pointSource: source) {
-            await model.refreshRoadEvent()
+            await model.refreshNavigation()
         }
     }
 

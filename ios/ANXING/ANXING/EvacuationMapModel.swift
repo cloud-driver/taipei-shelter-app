@@ -7,6 +7,7 @@ import Observation
 @Observable
 final class EvacuationMapModel {
     let location = NavigationLocation()
+    let presence: PresenceModel?
     private(set) var event: Event
     private(set) var shelters: [Shelter]?
     private(set) var state = RouteTracker.State()
@@ -24,6 +25,7 @@ final class EvacuationMapModel {
     @ObservationIgnored private var activeSession: UUID?
     @ObservationIgnored private var handledReloadRequest: UUID?
     @ObservationIgnored private var handledExpiredRoute: UUID?
+    @ObservationIgnored private var catalogRevision: Int64?
     @ObservationIgnored private var action: Task<Void, Never>?
     private var requestingOrigin = false
 
@@ -33,12 +35,14 @@ final class EvacuationMapModel {
     ) {
         self.client = client
         self.event = event
+        presence = PresenceModel(client: client, eventID: event.eventID)
         self.onEventChanged = onEventChanged
     }
 
     #if DEBUG
     init(previewEvent: Event, shelters: [Shelter], route: Route) {
         client = nil
+        presence = nil
         onEventChanged = nil
         event = previewEvent
         self.shelters = shelters
@@ -100,9 +104,24 @@ final class EvacuationMapModel {
         }
     }
 
-    func refreshRoadEvent() async {
+    func refreshNavigation() async {
         guard let session = activeSession, !isLoading else { return }
         await loadNavigation(in: session, reloadEvent: true)
+    }
+
+    func refreshRouteAfterCheckIn() async {
+        await tracker?.refreshNow()
+    }
+
+    func updateCatalog(_ catalog: ShelterCatalog) {
+        guard catalog.routingRevision >= (catalogRevision ?? 0) else { return }
+        shelters = catalog.items
+        catalogRevision = catalog.routingRevision
+    }
+
+    func applyCrowdOverride(_ result: CrowdOverride) {
+        guard result.routingRevision >= (catalogRevision ?? 0) else { return }
+        shelters = shelters?.map { $0.shelterID == result.shelter.shelterID ? result.shelter : $0 }
     }
 
     func updateEvent(_ event: Event) async {
@@ -141,6 +160,9 @@ final class EvacuationMapModel {
                           handledExpiredRoute != route.routeID {
                     await loadNavigation(in: session, reloadEvent: true)
                     if isActive(session) { handledExpiredRoute = route.routeID }
+                } else if let revision = update.route?.routingRevision, let catalogRevision,
+                          revision > catalogRevision {
+                    await loadNavigation(in: session, reloadEvent: false)
                 }
                 if shouldDismiss { break }
             }
@@ -160,6 +182,7 @@ final class EvacuationMapModel {
 
     func retire() async {
         isRetired = true
+        presence?.retire()
         if activeSession != nil {
             await pause()
         } else {
@@ -231,7 +254,7 @@ final class EvacuationMapModel {
 
             let catalog = try await client.allShelters(eventID: active.eventID)
             guard isActive(session) else { return }
-            shelters = catalog.items
+            updateCatalog(catalog)
             await updateEvent(active)
         } catch let error as APIError where error.requiresNavigationReload && !reloadEvent {
             await loadNavigation(in: session, reloadEvent: true)

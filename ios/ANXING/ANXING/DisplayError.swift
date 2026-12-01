@@ -32,6 +32,10 @@ struct DisplayError {
             case "EVENT_NOT_ACTIVE": String(localized: "原事件已結束，請確認目前的事件。")
             case "GPS_EDGE_MISMATCH": String(localized: "定位點離選定的路段太遠，請重新選擇路段。")
             case "GPS_FIX_INVALID": String(localized: "定位樣本已過期或精確度不足，請重新定位。")
+            case "GPS_OUTSIDE_ARRIVAL_ZONE": String(localized: "定位超出報到範圍，可使用手動報到。")
+            case "GPS_INSIDE_DEPARTURE_ZONE": String(localized: "定位仍在離場範圍內，可使用手動離場。")
+            case "ACTIVE_PRESENCE_EXISTS": String(localized: "已在其他場所報到，請先離場。")
+            case "RATING_ALREADY_SUBMITTED": String(localized: "這筆報到已經評分。")
             case "ROUTING_STATE_CHANGED", "GRAPH_VERSION_MISMATCH":
                 String(localized: "導航資料已更新，請再試一次")
             default: apiError.message

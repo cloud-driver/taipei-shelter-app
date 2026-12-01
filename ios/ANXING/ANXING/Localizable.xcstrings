@@ -6270,6 +6270,926 @@
           }
         }
       }
+    },
+    "%lld · %@": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld · %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld · %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld · %@"
+          }
+        }
+      }
+    },
+    "%lld 分鐘": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld phút"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld menit"
+          }
+        }
+      }
+    },
+    "App 已報到在場人數：%lld": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App users checked in: %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số tài khoản ứng dụng đang có mặt: %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengguna aplikasi yang hadir: %lld"
+          }
+        }
+      }
+    },
+    "GPS 報到與離場以名冊座標為參考中心。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS check-in and departure use the shelter registry coordinates."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS dùng tọa độ trong danh sách nơi trú ẩn để xác định đến và rời đi."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS memakai koordinat pada daftar tempat evakuasi untuk kedatangan dan keberangkatan."
+          }
+        }
+      }
+    },
+    "人少": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Few people"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ít người"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedikit orang"
+          }
+        }
+      }
+    },
+    "只計算使用 App 報到的帳號。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts only accounts that checked in through the app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ tính tài khoản đã báo có mặt qua ứng dụng."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya menghitung akun yang melapor tiba melalui aplikasi."
+          }
+        }
+      }
+    },
+    "在場：%@": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked in at %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang có mặt tại %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hadir di %@"
+          }
+        }
+      }
+    },
+    "已在其他場所報到，請先離場。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are checked in elsewhere. Record your departure first."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đang có mặt tại một địa điểm khác. Hãy báo rời đi trước."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda tercatat hadir di lokasi lain. Laporkan keberangkatan terlebih dahulu."
+          }
+        }
+      }
+    },
+    "已送出評分：%lld": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rating submitted: %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã gửi đánh giá: %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penilaian terkirim: %lld"
+          }
+        }
+      }
+    },
+    "已離開：%@": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Departed from %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã rời %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah meninggalkan %@"
+          }
+        }
+      }
+    },
+    "很空": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very quiet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rất vắng"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sangat sepi"
+          }
+        }
+      }
+    },
+    "我已抵達": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have arrived"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đã đến"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya sudah tiba"
+          }
+        }
+      }
+    },
+    "我已離開": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have left"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đã rời đi"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya sudah pergi"
+          }
+        }
+      }
+    },
+    "擁擠到需要分流": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crowded enough to redirect arrivals"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quá đông, cần chuyển hướng"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terlalu padat, perlu pengalihan"
+          }
+        }
+      }
+    },
+    "擁擠狀態": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crowd status"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tình trạng đông người"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status kepadatan"
+          }
+        }
+      }
+    },
+    "擁擠設定": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crowd settings"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt tình trạng đông người"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengaturan kepadatan"
+          }
+        }
+      }
+    },
+    "擁擠評分": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crowd rating"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đánh giá mức độ đông người"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penilaian kepadatan"
+          }
+        }
+      }
+    },
+    "普通": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vừa phải"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang"
+          }
+        }
+      }
+    },
+    "暫停推薦": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommendations paused"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạm dừng đề xuất"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekomendasi dijeda"
+          }
+        }
+      }
+    },
+    "有回報": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crowd reports received"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã có báo cáo"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ada laporan"
+          }
+        }
+      }
+    },
+    "有效時間": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời hạn"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durasi"
+          }
+        }
+      }
+    },
+    "有效時間最晚到演練結束。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The setting expires by the end of the drill."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt hết hạn muộn nhất khi diễn tập kết thúc."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengaturan berlaku paling lama hingga latihan selesai."
+          }
+        }
+      }
+    },
+    "未知": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa rõ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak diketahui"
+          }
+        }
+      }
+    },
+    "測試演練": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drill testing"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm thử diễn tập"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uji latihan"
+          }
+        }
+      }
+    },
+    "現場回報擁擠": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crowding reported on site"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có báo cáo đông người tại chỗ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kepadatan dilaporkan di lokasi"
+          }
+        }
+      }
+    },
+    "分流演練結束": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diversion drill completed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diễn tập chuyển hướng đã kết thúc"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latihan pengalihan selesai"
+          }
+        }
+      }
+    },
+    "現場擁擠程度": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crowding on site"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mức độ đông người tại chỗ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tingkat kepadatan di lokasi"
+          }
+        }
+      }
+    },
+    "理由": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reason"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lý do"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alasan"
+          }
+        }
+      }
+    },
+    "目的地擁擠，正在改到其他場所": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination crowded. Rerouting to another shelter."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điểm đến đông người. Đang chuyển sang nơi trú ẩn khác."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan padat. Mengalihkan ke tempat evakuasi lain."
+          }
+        }
+      }
+    },
+    "目的地擁擠，請重新規劃": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination crowded. Plan a new route."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điểm đến đông người. Hãy lập lộ trình mới."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tujuan padat. Rencanakan rute baru."
+          }
+        }
+      }
+    },
+    "自動": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự động"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatis"
+          }
+        }
+      }
+    },
+    "評分": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate crowding"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đánh giá mức độ đông người"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nilai kepadatan"
+          }
+        }
+      }
+    },
+    "評分截止：%@": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rating deadline: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hạn đánh giá: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batas penilaian: %@"
+          }
+        }
+      }
+    },
+    "評分時間已截止。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rating window has closed."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hết thời gian đánh giá."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu penilaian telah berakhir."
+          }
+        }
+      }
+    },
+    "解除擁擠限制": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lift crowd restriction"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gỡ hạn chế do đông người"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabut pembatasan kepadatan"
+          }
+        }
+      }
+    },
+    "這筆報到已經評分。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have already rated this check-in."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lượt có mặt này đã được đánh giá."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kehadiran ini sudah dinilai."
+          }
+        }
+      }
+    },
+    "推薦設定": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommendation setting"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt đề xuất"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengaturan rekomendasi"
+          }
+        }
+      }
+    },
+    "離場尚未同步，請再試一次。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Departure has not synced. Try again."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đồng bộ việc rời đi. Vui lòng thử lại."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keberangkatan belum tersinkron. Coba lagi."
+          }
+        }
+      }
+    },
+    "定位超出報到範圍，可使用手動報到。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are outside the check-in area. You can check in manually."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn ở ngoài khu vực báo có mặt. Bạn có thể báo thủ công."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda berada di luar area kedatangan. Anda dapat melapor secara manual."
+          }
+        }
+      }
+    },
+    "定位仍在離場範圍內，可使用手動離場。": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are still within the departure area. You can record departure manually."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn vẫn ở trong phạm vi rời đi. Bạn có thể báo rời đi thủ công."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda masih berada dalam area keberangkatan. Anda dapat melapor pergi secara manual."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

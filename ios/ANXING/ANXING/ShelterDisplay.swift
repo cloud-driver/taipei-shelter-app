@@ -2,6 +2,14 @@ import ANXINGKit
 import Foundation
 
 extension Shelter {
+    var crowdLabel: String {
+        switch crowdStatus {
+        case .known(.reported): String(localized: "有回報")
+        case .known(.paused): String(localized: "暫停推薦")
+        case .known(.unknown), .unknown: String(localized: "未知")
+        }
+    }
+
     var kindLabel: String {
         switch kind {
         case .known(.refuge): String(localized: "室外空曠處")

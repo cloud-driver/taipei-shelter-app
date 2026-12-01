@@ -84,6 +84,8 @@ def create_tables(db):
         columns = {column['name'] for column in conn.execute('PRAGMA table_info(v1_routes)')}
         if 'reroute_reason' not in columns:
             conn.execute('ALTER TABLE v1_routes ADD COLUMN reroute_reason TEXT')
+        if 'check_in_id' not in columns:
+            conn.execute('ALTER TABLE v1_routes ADD COLUMN check_in_id TEXT')
 
 
 def snapshot_versions(repository):
@@ -175,10 +177,15 @@ def event_body(event):
     }
 
 
-def _event_for_navigation(conn, event_id, now):
+def _event(conn, event_id):
     event = conn.execute('SELECT * FROM v1_drill_events WHERE event_id=?', (event_id,)).fetchone()
     if event is None:
         raise ApiError(404, '找不到演練事件。')
+    return event
+
+
+def _event_for_navigation(conn, event_id, now):
+    event = _event(conn, event_id)
     if not event['starts_at'] <= now < event['ends_at']:
         raise ApiError(409, '演練事件尚未開始或已結束。', code='EVENT_NOT_ACTIVE')
     return event
@@ -197,17 +204,21 @@ def _selected_shelters(conn, repository, event_id):
         raise ApiError(503, '名冊快照缺少已排定的演練場所。') from error
 
 
-def _navigation_disabled_reason(repository, site):
+def _navigation_disabled_reason(repository, site, *, crowd_paused):
+    if crowd_paused:
+        return 'crowd_paused'
     if site['lat'] is None or site['lon'] is None or not repository.snaps(site):
         return 'unmapped'
     return None
 
 
-def _shelter_body(repository, site, event):
+def _shelter_body(repository, site, event, crowd_status):
     location = None
     if site['lat'] is not None and site['lon'] is not None:
         location = {'lat': site['lat'], 'lon': site['lon']}
-    disabled_reason = _navigation_disabled_reason(repository, site)
+    disabled_reason = _navigation_disabled_reason(
+        repository, site, crowd_paused=crowd_status == 'paused'
+    )
     return {
         'shelter_id': site['id'],
         'name': site['name'],
@@ -216,7 +227,7 @@ def _shelter_body(repository, site, event):
         'location': location,
         'operational_status': 'open',
         'status_source': 'drill',
-        'crowd_status': 'unknown',
+        'crowd_status': crowd_status,
         'navigation_enabled': disabled_reason is None,
         'navigation_disabled_reason': disabled_reason,
         'entrance_step_free': 'unknown',
@@ -319,13 +330,16 @@ def _route_steps(graph, edge_ids, node_ids):
     return steps
 
 
-def _destination_pool(repository, selected, destination_id):
+def _destination_pool(repository, selected, destination_id, paused):
+    def disabled_reason(site):
+        return _navigation_disabled_reason(repository, site, crowd_paused=site['id'] in paused)
+
     if destination_id is None:
-        return [site for site in selected if _navigation_disabled_reason(repository, site) is None]
+        return [site for site in selected if disabled_reason(site) is None]
     site = next((site for site in selected if site['id'] == destination_id), None)
     if site is None:
         raise ApiError(404, '找不到這場演練的指定場所。')
-    reason = _navigation_disabled_reason(repository, site)
+    reason = disabled_reason(site)
     if reason is not None:
         raise ApiError(
             409,
@@ -407,6 +421,11 @@ def _owned_route(conn, user_id, route_id):
 
 
 def _route_body(route, payload, status):
+    if route['check_in_id'] is not None:
+        payload = {
+            **payload,
+            'warnings': [*payload['warnings'], 'GPS 報到與離場以名冊座標為參考中心。'],
+        }
     return {
         **payload,
         'route_id': route['route_id'],
@@ -414,7 +433,7 @@ def _route_body(route, payload, status):
         'shelter_id': route['shelter_id'],
         'status': status,
         'reroute_reason': route['reroute_reason'],
-        'check_in_id': None,
+        'check_in_id': route['check_in_id'],
         'created_at': utc_iso(datetime.fromtimestamp(route['created_at'], UTC)),
         'valid_until': utc_iso(datetime.fromtimestamp(route['valid_until'], UTC)),
     }
@@ -430,7 +449,13 @@ def _prepare_route(conn, repository, user_id, body, now, in_taipei):
         previous = _owned_route(conn, user_id, body.previous_route_id)
         _check_previous_route(previous, event_id, now)
     selected = _selected_shelters(conn, repository, event_id)
-    destinations = _destination_pool(repository, selected, body.destination_shelter_id)
+    paused = {
+        row['shelter_id']
+        for row in conn.execute(
+            'SELECT shelter_id FROM v1_crowd_pauses WHERE event_id=?', (event_id,)
+        )
+    }
+    destinations = _destination_pool(repository, selected, body.destination_shelter_id, paused)
     return event, destinations
 
 
@@ -451,6 +476,7 @@ def _save_route(conn, repository, user_id, previous_route_id, now, event, shelte
         'event_id': event_id,
         'shelter_id': shelter_id,
         'reroute_reason': None,
+        'check_in_id': None,
         'created_at': now,
         'valid_until': min(now + POLICY['route_lifetime_seconds'], latest['ends_at']),
     }
@@ -478,21 +504,31 @@ def _save_route(conn, repository, user_id, previous_route_id, now, event, shelte
 
 
 def make_router(db, repository, current, clock, in_taipei):
+    from .v1_presence import refresh_crowd_state
     from .v1_road import refresh_road_state, routing_weights
 
     create_tables(db)
     router = APIRouter(prefix=PREFIX)
 
+    def refresh_routing(conn, event_id, now):
+        event = _event(conn, event_id)
+        revision = event['routing_revision']
+        refresh_road_state(conn, event_id, now)
+        latest = _event(conn, event_id)['routing_revision']
+        refresh_crowd_state(conn, event_id, now, bump_revision=revision == latest)
+        return _event(conn, event_id)['routing_revision']
+
     @router.get('/events/active', tags=['事件'], dependencies=[Depends(current)])
     def active_event():
         now = clock()
-        with closing(db.connect()) as conn:
+        with db.transaction() as conn:
             event = conn.execute(
                 'SELECT * FROM v1_drill_events WHERE starts_at<=? AND ends_at>?', (now, now)
             ).fetchone()
-        if event is None:
-            raise ApiError(404, '目前沒有進行中的演練。', code='NO_ACTIVE_EVENT')
-        return event_body(event)
+            if event is None:
+                raise ApiError(404, '目前沒有進行中的演練。', code='NO_ACTIVE_EVENT')
+            refresh_crowd_state(conn, event['event_id'], now)
+            return event_body(_event(conn, event['event_id']))
 
     @router.get('/shelters', tags=['場所'], dependencies=[Depends(current)])
     def list_shelters(
@@ -513,10 +549,14 @@ def make_router(db, repository, current, clock, in_taipei):
             if position.get('filters') != filters or not isinstance(position.get('after'), str):
                 raise ApiError(400, '分頁游標和查詢條件不符，請從第一頁重新查詢。')
             after = position['after']
-        with closing(db.connect()) as conn:
-            event = _event_for_navigation(conn, str(event_id), clock())
+        with db.transaction() as conn:
+            now = clock()
+            event_id = str(event_id)
+            event = _event_for_navigation(conn, event_id, now)
             _check_snapshots(repository, event)
-            selected = _selected_shelters(conn, repository, str(event_id))
+            selected = _selected_shelters(conn, repository, event_id)
+            states, _ = refresh_crowd_state(conn, event_id, now)
+            revision = _event(conn, event_id)['routing_revision']
         page = [
             site
             for site in selected
@@ -526,9 +566,12 @@ def make_router(db, repository, current, clock, in_taipei):
         if len(page) > size:
             next_cursor = cursors.encode({'after': page[size - 1]['id'], 'filters': filters})
         return {
-            'items': [_shelter_body(repository, site, event) for site in page[:size]],
+            'items': [
+                _shelter_body(repository, site, event, states.get(site['id'], 'unknown'))
+                for site in page[:size]
+            ],
             'next_cursor': next_cursor,
-            'routing_revision': event['routing_revision'],
+            'routing_revision': revision,
         }
 
     @router.post('/routes', tags=['導航'], status_code=201)
@@ -542,7 +585,7 @@ def make_router(db, repository, current, clock, in_taipei):
             try:
                 now = clock()
                 with db.transaction() as conn:
-                    refresh_road_state(conn, event_id, now)
+                    refresh_routing(conn, event_id, now)
                 with closing(db.connect()) as conn:
                     # 路況與事件版本來自同一份讀取快照；算路在交易結束後進行。
                     conn.execute('BEGIN')
@@ -560,7 +603,7 @@ def make_router(db, repository, current, clock, in_taipei):
                 if isinstance(prepared, ApiError):
                     raise prepared
                 now = clock()
-                refresh_road_state(conn, event_id, now)
+                refresh_routing(conn, event_id, now)
                 return _save_route(
                     conn, repository, user_id, body.previous_route_id, now, *prepared
                 )
@@ -584,11 +627,8 @@ def make_router(db, repository, current, clock, in_taipei):
                     details={'reason': 'retention_expired'},
                 )
             event_id = route['event_id']
-            if refresh_road_state(conn, event_id, now):
-                route = _owned_route(conn, session['user_id'], route_id)
-            revision = conn.execute(
-                'SELECT routing_revision FROM v1_drill_events WHERE event_id=?', (event_id,)
-            ).fetchone()['routing_revision']
+            revision = refresh_routing(conn, event_id, now)
+            route = _owned_route(conn, session['user_id'], route_id)
             payload = json.loads(route['payload'])
             payload['routing_revision'] = revision
         return _route_body(route, payload, _route_status(route, now))

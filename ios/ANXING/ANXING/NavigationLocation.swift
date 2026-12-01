@@ -79,6 +79,11 @@ final class NavigationLocation: NSObject, CLLocationManagerDelegate {
         return gps
     }
 
+    func presenceFix() async throws -> GPSFix {
+        let fix = try await sample()
+        return GPSFix(location: fix.coordinates, accuracyM: fix.horizontalAccuracy, observedAt: fix.timestamp)
+    }
+
     private func sample() async throws -> Fix {
         guard isAuthorized, pending == nil else { throw Issue.unavailable }
         let manager = CLLocationManager()
