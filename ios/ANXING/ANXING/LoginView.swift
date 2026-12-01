@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct LoginView: View {
+    @ScaledMetric(relativeTo: .largeTitle) private var logoSize = 56.0
+
     let canSignIn: Bool
     let configurationMessage: String?
     let isSigningIn: Bool
@@ -31,25 +33,19 @@ struct LoginView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .center, spacing: Theme.Spacing.md) {
-            Image(systemName: "figure.walk")
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-                .frame(minWidth: 48, minHeight: 48)
-                .background(
-                    Theme.Tone.accent.fill,
-                    in: RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous)
-                        .strokeBorder(Theme.Tone.accent.border, lineWidth: 1)
-                )
-                .accessibilityHidden(true)
+        let size = min(logoSize, 80)
+        return HStack(alignment: .center, spacing: Theme.Spacing.md) {
+            Image("AppLogo")
+                .resizable()
+                .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous))
+                .accessibilityLabel("安行")
+                .accessibilityAddTraits(.isHeader)
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Text("安行")
                     .font(.largeTitle.bold())
-                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityHidden(true)
                 Text("臺北市震後步行避難")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
