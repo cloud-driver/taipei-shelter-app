@@ -13,6 +13,11 @@ struct ANXINGApp: App {
         let client: ObjectIdentifier?
     }
 
+    private struct NavigationObservation: Equatable {
+        let map: ObjectIdentifier?
+        let isActive: Bool
+    }
+
     private var bundleRefresh: BundleRefresh {
         BundleRefresh(
             eligible: scenePhase == .active && model.isSignedIn && !model.isManagingSession
@@ -24,6 +29,11 @@ struct ANXINGApp: App {
 
     var body: some Scene {
         WindowGroup {
+            let navigation = model.mapModel
+            let navigationObservation = NavigationObservation(
+                map: navigation.map { ObjectIdentifier($0) },
+                isActive: scenePhase == .active && model.isSignedIn && navigation?.hasOpened == true
+            )
             NavigationStack {
                 Group {
                     if model.canUseOnlineFeatures || model.showsOfflineHome {
@@ -78,6 +88,14 @@ struct ANXINGApp: App {
                 await model.observeAuthentication()
             }
             .task { await model.offline.observeNetwork() }
+            .task(id: navigationObservation) {
+                guard !Task.isCancelled, let navigation else { return }
+                if navigationObservation.isActive {
+                    await navigation.observe()
+                } else {
+                    await navigation.pause()
+                }
+            }
             .task(id: bundleRefresh) {
                 if bundleRefresh.eligible, let client = model.client {
                     await model.offline.refresh(using: client)

@@ -15,23 +15,31 @@ final class EvacuationMapModel {
     private(set) var catalogError: (any Error)?
     private(set) var isLoading = false
     private(set) var shouldDismiss = false
+    var hasOpened = false
 
     private let client: APIClient?
+    private let onEventChanged: ((EvacuationMapModel, Event?) async -> Void)?
     @ObservationIgnored private var tracker: RouteTracker?
+    @ObservationIgnored private var isRetired = false
     @ObservationIgnored private var activeSession: UUID?
     @ObservationIgnored private var handledReloadRequest: UUID?
     @ObservationIgnored private var handledExpiredRoute: UUID?
     @ObservationIgnored private var action: Task<Void, Never>?
     private var requestingOrigin = false
 
-    init(client: APIClient, event: Event) {
+    init(
+        client: APIClient, event: Event,
+        onEventChanged: @escaping (EvacuationMapModel, Event?) async -> Void
+    ) {
         self.client = client
         self.event = event
+        self.onEventChanged = onEventChanged
     }
 
     #if DEBUG
     init(previewEvent: Event, shelters: [Shelter], route: Route) {
         client = nil
+        onEventChanged = nil
         event = previewEvent
         self.shelters = shelters
         state = RouteTracker.State(
@@ -97,8 +105,14 @@ final class EvacuationMapModel {
         await loadNavigation(in: session, reloadEvent: true)
     }
 
+    func updateEvent(_ event: Event) async {
+        self.event = event
+        if !isDrill { manualOrigin = nil }
+        await tracker?.updatePollInterval(seconds: event.policy.routePollSeconds)
+    }
+
     func observe() async {
-        guard let client, !Task.isCancelled else { return }
+        guard let client, !isRetired, !Task.isCancelled else { return }
         let session = UUID()
         activeSession = session
         if let tracker { await tracker.stop() }
@@ -142,6 +156,15 @@ final class EvacuationMapModel {
         isLoading = false
         requestingOrigin = false
         await tracker?.stop()
+    }
+
+    func retire() async {
+        isRetired = true
+        if activeSession != nil {
+            await pause()
+        } else {
+            await tracker?.stop()
+        }
     }
 
     private func finishAction(in session: UUID) {
@@ -194,26 +217,22 @@ final class EvacuationMapModel {
                 do {
                     active = try await client.activeEvent()
                 } catch let error as APIError where error.code == "NO_ACTIVE_EVENT" {
-                    if isActive(session) { shouldDismiss = true }
+                    guard isActive(session) else { return }
+                    shouldDismiss = true
+                    await onEventChanged?(self, nil)
                     return
                 }
             }
             guard isActive(session) else { return }
+            guard active.eventID == event.eventID else {
+                await onEventChanged?(self, active)
+                return
+            }
 
             let catalog = try await client.allShelters(eventID: active.eventID)
             guard isActive(session) else { return }
-            let changedEvent = active.eventID != event.eventID
-            event = active
             shelters = catalog.items
-            if !isDrill { manualOrigin = nil }
-            if changedEvent {
-                let previousTracker = tracker
-                tracker = makeTracker(client: client, event: active)
-                state = RouteTracker.State()
-                await previousTracker?.stop()
-            } else {
-                await tracker?.updatePollInterval(seconds: active.policy.routePollSeconds)
-            }
+            await updateEvent(active)
         } catch let error as APIError where error.requiresNavigationReload && !reloadEvent {
             await loadNavigation(in: session, reloadEvent: true)
         } catch {

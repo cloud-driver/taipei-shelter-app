@@ -6156,6 +6156,52 @@
         }
       }
     },
+    "導航中：%@": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigating to %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang dẫn đường đến %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang menuju %@"
+          }
+        }
+      }
+    },
+    "需要改道": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reroute required"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần đổi tuyến"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perlu pengalihan rute"
+          }
+        }
+      }
+    },
     "路段名稱": {
       "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
       "localizations": {

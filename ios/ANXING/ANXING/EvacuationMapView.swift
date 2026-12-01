@@ -8,10 +8,8 @@ struct EvacuationMapView: View {
         let id: String
     }
 
-    @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
-    @State private var model: EvacuationMapModel
+    private let model: EvacuationMapModel
     @State private var camera: MapCameraPosition = .automatic
     @State private var showUnavailable = false
     @State private var mapSelection: String?
@@ -19,20 +17,17 @@ struct EvacuationMapView: View {
     @State private var controlsHeight: CGFloat?
     @State private var road = RoadReportDraft()
 
-    private let onEventInactive: () -> Void
     private let roadContext: (client: APIClient, offline: OfflineModel)?
 
-    init(client: APIClient, event: Event, offline: OfflineModel, onEventInactive: @escaping () -> Void) {
-        _model = State(initialValue: EvacuationMapModel(client: client, event: event))
+    init(model: EvacuationMapModel, client: APIClient, offline: OfflineModel) {
+        self.model = model
         roadContext = (client, offline)
-        self.onEventInactive = onEventInactive
     }
 
     #if DEBUG
     fileprivate init(preview model: EvacuationMapModel) {
-        _model = State(initialValue: model)
+        self.model = model
         roadContext = nil
-        onEventInactive = {}
     }
     #endif
 
@@ -61,19 +56,7 @@ struct EvacuationMapView: View {
         }
         .navigationTitle("避難地圖")
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: scenePhase) {
-            if scenePhase == .active {
-                await model.observe()
-            } else {
-                await model.pause()
-            }
-        }
-        .onChange(of: model.shouldDismiss) { _, inactive in
-            if inactive {
-                dismiss()
-                onEventInactive()
-            }
-        }
+        .onAppear { model.hasOpened = true }
         .onChange(of: mapSelection) { _, id in
             if let id { sheetSelection = Selection(id: id) }
         }
@@ -91,7 +74,6 @@ struct EvacuationMapView: View {
                 fit(shelterLocations)
             }
         }
-        .onChange(of: model.event.eventID) { _, _ in road.eventChanged() }
         .onChange(of: model.event.graphVersion) { _, _ in road.eventChanged() }
         .onChange(of: road.point) { _, point in
             if let point { fit([point]) }

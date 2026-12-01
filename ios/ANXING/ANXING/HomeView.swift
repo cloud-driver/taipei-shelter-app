@@ -2,9 +2,11 @@ import ANXINGKit
 import SwiftUI
 
 struct HomeView: View {
+    private enum Destination: Hashable { case map }
+
     let model: AppModel
     @State private var user: User?
-    @State private var event: HomeEvent?
+    @State private var shelterPage: (eventID: UUID, items: [Shelter])?
     @State private var isLoading = false
     @State private var roadSegments = RoadSegmentCache()
 
@@ -14,34 +16,30 @@ struct HomeView: View {
             OfflineHomeSections(model: model)
             if model.canUseOnlineFeatures, let client = model.client {
                 HomeSections(user: user, event: event) { active in
-                    Section {
-                        NavigationLink("開啟地圖") {
-                            if model.canUseOnlineFeatures {
-                                EvacuationMapView(client: client, event: active, offline: model.offline) {
-                                    event = .inactive
-                                    model.report(nil, from: client)
+                    if let active {
+                        Section {
+                            if let state = model.mapModel?.state, let route = state.route, route.status.isPollable {
+                                NavigationLink(value: Destination.map) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text("導航中：\(route.shelterName)").font(.headline)
+                                        Text(routeStatus(route, state: state))
+                                            .font(.subheadline)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
-                            } else {
-                                Text("需要網路與登入").padding()
+                            }
+                            NavigationLink("開啟地圖", value: Destination.map)
+                            if model.offline.isReady { myReportsLink(client: client, activeEvent: active) }
+                            if user?.role == .known(.admin) {
+                                NavigationLink("審核路況") {
+                                    AdminRoadReportsView(
+                                        client: client, eventID: active.eventID, segments: roadSegments
+                                    )
+                                }
                             }
                         }
-                        if user?.role == .known(.admin) {
-                            NavigationLink("審核路況") {
-                                AdminRoadReportsView(
-                                    client: client, eventID: active.eventID, segments: roadSegments
-                                )
-                            }
-                        }
-                    }
-                }
-                if model.offline.isReady {
-                    Section {
-                        NavigationLink("我的回報") {
-                            MyRoadReportsView(
-                                client: client, offline: model.offline, segments: roadSegments,
-                                activeEvent: event?.activeEvent
-                            )
-                        }
+                    } else if model.offline.isReady {
+                        Section { myReportsLink(client: client, activeEvent: nil) }
                     }
                 }
                 if isLoading && event == nil {
@@ -53,6 +51,9 @@ struct HomeView: View {
                 }
             }
         }
+        .navigationDestination(for: Destination.self) { _ in
+            HomeMapDestination(model: model)
+        }
         .task(id: model.canUseOnlineFeatures) { await load() }
         .refreshable {
             if model.isSignedIn, let client = model.client { await model.offline.refresh(using: client) }
@@ -60,36 +61,79 @@ struct HomeView: View {
         }
     }
 
+    private var event: HomeEvent? {
+        if let active = model.mapModel?.event {
+            let shelters = shelterPage?.eventID == active.eventID ? shelterPage?.items : nil
+            return .active(active, shelters: shelters)
+        }
+        return model.noActiveEvent ? .inactive : nil
+    }
+
+    private func routeStatus(_ route: Route, state: RouteTracker.State) -> LocalizedStringKey {
+        if route.status == .known(.rerouteRequired) { return "需要改道" }
+        return state.completedRerouteReason != nil ? "已改道" : "路線有效"
+    }
+
+    private func myReportsLink(client: APIClient, activeEvent: Event?) -> some View {
+        NavigationLink("我的回報") {
+            MyRoadReportsView(
+                client: client, offline: model.offline, segments: roadSegments, activeEvent: activeEvent
+            )
+        }
+    }
+
     private func load() async {
         guard model.canUseOnlineFeatures, let client = model.client, !isLoading else { return }
         let account = model.offline.identity
+        func isCurrent() -> Bool {
+            model.offline.identity == account && !Task.isCancelled && model.canUseOnlineFeatures
+        }
+
         isLoading = true
         defer { isLoading = false }
         do {
-            user = try await client.currentUser()
-            let active = try await client.activeEvent()
-            event = .active(active, shelters: nil)
+            let currentUser = try await client.currentUser()
+            guard isCurrent() else { return }
+            user = currentUser
+            let previous = model.mapModel
+            let active: Event?
             do {
-                let page = try await client.shelters(eventID: active.eventID)
-                event = .active(active, shelters: page.items)
-                if model.offline.identity == account, !Task.isCancelled, model.canUseOnlineFeatures {
-                    model.report(nil, from: client)
-                }
-            } catch {
-                if model.offline.identity == account, !Task.isCancelled, model.canUseOnlineFeatures {
-                    model.report(error, from: client)
-                }
+                active = try await client.activeEvent()
+            } catch let error as APIError where error.code == "NO_ACTIVE_EVENT" {
+                active = nil
             }
-        } catch let error as APIError where error.code == "NO_ACTIVE_EVENT" {
-            event = .inactive
-            if model.offline.identity == account, !Task.isCancelled, model.canUseOnlineFeatures {
-                model.report(nil, from: client)
+            guard isCurrent(), model.mapModel === previous else { return }
+            await model.setNavigationEvent(active, from: client)
+            guard isCurrent(), model.mapModel?.event.eventID == active?.eventID else { return }
+            guard let active else {
+                shelterPage = nil
+                return
             }
+            let page = try await client.shelters(eventID: active.eventID)
+            guard isCurrent(), model.mapModel?.event.eventID == active.eventID else { return }
+            shelterPage = (active.eventID, page.items)
+            model.report(nil, from: client)
         } catch {
-            event = nil
-            if model.offline.identity == account, !Task.isCancelled, model.canUseOnlineFeatures {
-                model.report(error, from: client)
+            if isCurrent() { model.report(error, from: client) }
+        }
+    }
+}
+
+private struct HomeMapDestination: View {
+    @Environment(\.dismiss) private var dismiss
+    let model: AppModel
+
+    var body: some View {
+        Group {
+            if model.canUseOnlineFeatures, let client = model.client, let navigation = model.mapModel {
+                EvacuationMapView(model: navigation, client: client, offline: model.offline)
+                    .id(ObjectIdentifier(navigation))
+            } else {
+                Text("需要網路與登入").padding()
             }
+        }
+        .onChange(of: model.noActiveEvent, initial: true) { _, inactive in
+            if inactive { dismiss() }
         }
     }
 }
@@ -104,11 +148,11 @@ private enum HomeEvent {
     }
 }
 
-private struct HomeSections<MapLink: View>: View {
+private struct HomeSections<Actions: View>: View {
     @Environment(\.locale) private var locale
     let user: User?
     let event: HomeEvent?
-    @ViewBuilder let mapLink: (Event) -> MapLink
+    @ViewBuilder let actions: (Event?) -> Actions
 
     private var taipeiDate: Date.FormatStyle {
         Date.FormatStyle(
@@ -128,7 +172,7 @@ private struct HomeSections<MapLink: View>: View {
             Section("事件") {
                 Text("目前沒有進行中的演練")
             }
-        case let .active(event, shelters):
+        case let .active(event, _):
             Section("事件") {
                 Text(event.title).font(.headline)
                 LabeledContent("模式", value: modeLabel(event.mode))
@@ -141,15 +185,15 @@ private struct HomeSections<MapLink: View>: View {
                 )
                 Text(event.notice)
             }
-            mapLink(event)
-            if let shelters {
-                Section("場所") {
-                    if shelters.isEmpty { Text("目前沒有場所") }
-                    ForEach(shelters, id: \.shelterID) { ShelterRow(shelter: $0) }
-                }
-            }
         case nil:
             EmptyView()
+        }
+        actions(event?.activeEvent)
+        if case let .active(_, shelters)? = event, let shelters {
+            Section("場所") {
+                if shelters.isEmpty { Text("目前沒有場所") }
+                ForEach(shelters, id: \.shelterID) { ShelterRow(shelter: $0) }
+            }
         }
     }
 

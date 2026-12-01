@@ -11,6 +11,8 @@ final class AppModel {
     private(set) var serverURL: URL?
     private(set) var isManagingSession = false
     private(set) var failure: DisplayError?
+    private(set) var mapModel: EvacuationMapModel?
+    private(set) var noActiveEvent = false
     let loginConfigurationMessage: String?
     let offline = OfflineModel()
 
@@ -71,8 +73,12 @@ final class AppModel {
     var canSignIn: Bool { client != nil && googleConfiguration != nil }
 
     var isSignedIn: Bool {
-        if case .signedIn = authenticationState { return true }
-        return false
+        signedInUserID != nil
+    }
+
+    private var signedInUserID: UUID? {
+        if case let .signedIn(user) = authenticationState { return user.userID }
+        return nil
     }
 
     var showsOfflineHome: Bool {
@@ -90,8 +96,11 @@ final class AppModel {
             switch state {
             case let .signedIn(user):
                 if isManagingSession { continue }
+                if signedInUserID != user.userID { await clearNavigation() }
                 await offline.activate(user: user, server: serverURL)
-            case .signedOut: await offline.restore(server: serverURL)
+            case .signedOut:
+                await clearNavigation()
+                await offline.restore(server: serverURL)
             }
             guard !Task.isCancelled, self.client === client else { return }
             authenticationState = state
@@ -116,6 +125,7 @@ final class AppModel {
             let code = try authorization.authorizationCode(from: callback)
             let idToken = try await GoogleTokenExchanger().exchange(code: code, for: authorization)
             let session = try await client.signIn(GoogleLogin(idToken: idToken, deviceID: device.deviceID()))
+            if signedInUserID != session.user.userID { await clearNavigation() }
             await offline.activate(user: session.user, server: serverURL)
             offline.signedIn()
             authenticationState = .signedIn(session.user)
@@ -135,6 +145,7 @@ final class AppModel {
             let canReachServer = offline.networkAvailable && !offline.networkFailure
             try await offline.wipe()
             authenticationState = .signedOut
+            await clearNavigation()
             if canReachServer {
                 try await client.signOut()
             } else {
@@ -155,6 +166,37 @@ final class AppModel {
             || (error as? APIClientError) == .authenticationChanged { return }
         if !isGoogleLogin { offline.noteAuthenticationError(error) }
         failure = DisplayError(error, isGoogleLogin: isGoogleLogin)
+    }
+
+    func setNavigationEvent(_ event: Event?, from source: APIClient) async {
+        guard client === source, let userID = signedInUserID, !isManagingSession, !Task.isCancelled else { return }
+        let previous = mapModel
+        if let event, let previous, previous.event.eventID == event.eventID {
+            await previous.updateEvent(event)
+            return
+        }
+
+        let account = offline.identity
+        // 停止舊地圖也可能取消發現事件變更的重新載入工作。
+        await previous?.retire()
+        guard mapModel === previous, client === source, signedInUserID == userID,
+              offline.identity == account else { return }
+
+        mapModel = event.map { event in
+            EvacuationMapModel(client: source, event: event) { [weak self] previous, active in
+                guard let self, self.mapModel === previous else { return }
+                await self.setNavigationEvent(active, from: source)
+            }
+        }
+        noActiveEvent = event == nil
+        if noActiveEvent { report(nil, from: source) }
+    }
+
+    private func clearNavigation() async {
+        let previous = mapModel
+        mapModel = nil
+        noActiveEvent = false
+        await previous?.retire()
     }
 
     #if DEBUG
@@ -178,6 +220,7 @@ final class AppModel {
         failure = nil
         UserDefaults.standard.set(newURL.absoluteString, forKey: Self.sessionServerURLKey)
         UserDefaults.standard.set(newURL.absoluteString, forKey: Self.serverURLKey)
+        await clearNavigation()
         return newURL
     }
 
