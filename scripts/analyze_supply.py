@@ -22,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.access import reverse_adjacency
 from app.osm_graph import WalkingGraph
-from app.population import POPULATION_DIR, STAT_MONTH
+from app.population import STAT_MONTH
 from app.scenarios import (
     EVACUATION_RATES,
     SHELTER_OPENING_RATES,
@@ -75,12 +75,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--villages-csv', type=Path, required=True)
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
 
-    graph = WalkingGraph.load(root / 'data/public/walking-graph.json.gz')
+    graph = WalkingGraph.load(args.input_root / 'data/public/walking-graph.json.gz')
     reverse = reverse_adjacency(graph)
-    catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
-    origin_data = json.loads((POPULATION_DIR / f'origins-{STAT_MONTH}.json').read_text('utf-8'))
+    catalog = json.loads((args.input_root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    origin_data = json.loads(
+        (args.input_root / 'data/public/population' / f'origins-{STAT_MONTH}.json').read_text(
+            'utf-8'
+        )
+    )
     origins = [
         {'node': o['node'], 'population': o['population'], 'code': e['boundary_code']}
         for e in origin_data['entries']

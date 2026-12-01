@@ -204,13 +204,16 @@ def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
 
     checks = Checks()
-    rows = read_villages()
-    features = read_boundaries()
-    qa = read_qa()
-    catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    rows = read_villages(args.input_root / f'data/public/population/villages-{STAT_MONTH}.csv')
+    features = read_boundaries(
+        args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+    )
+    qa = read_qa(args.input_root / f'data/public/population/qa-{STAT_MONTH}.json')
+    catalog = json.loads((args.input_root / 'data/public/catalog.json').read_text(encoding='utf-8'))
 
     check_table(rows, checks)
     population, villages = check_totals(rows, qa, checks)

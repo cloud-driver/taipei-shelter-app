@@ -126,6 +126,22 @@ uv export --frozen --no-hashes -o requirements-dev.txt
 
 `requirements.txt`、`requirements-dev.txt` 由 `uv export` 產生，給 Dockerfile、Debian 部署與沒有 uv 的環境用 pip 安裝；**不要手動編輯**，CI 會檢查它們和 `uv.lock` 一致。
 
+## 重現分析
+
+在專案根目錄以現有的 Python 環境執行，過程只讀取本機檔案。
+
+```bash
+.venv/bin/python scripts/reproduce.py
+```
+
+本次完整重跑約 13 分鐘，以大安區兩版實驗最耗時。各步驟耗時顯示在終端。
+
+本機有原始檔時會重建居住起點、捷運敏感度、OSM 公園候選與敏感度目的地、門牌索引及站點，接著重算可達性、供需、大安區兩版實驗、W1–W3 地圖與文件引用數字。本次缺少公開名冊原始資料和人口原始包，依已確認的離線範圍沿用版本庫快照。程式記錄快照雜湊，並執行名冊、路網及人口核對。
+
+預設輸出到 `.local/reproduce/run/`。該目錄下的 `docs/reproduce-report.json` 列出各步驟狀態、檔案 SHA-256、略過原因及比對結果。`identical` 表示位元組相同，gzip 以解壓內容比對。`equivalent` 表示解析 JSON 並排除所列生成時間欄位後相等。`different` 附差異摘要。任何步驟失敗或有不同輸出時，程式以非零狀態結束。隨專案提供的[完整重跑報告](docs/reproduce-report.json)與[W7 週報](docs/weekly/W7.md)記錄這次的結果。
+
+用 `--list` 查步驟，用 `--steps access,w3_maps` 只跑指定步驟。未選的前置步驟沿用專案內的輸入。`--work-dir PATH` 可另指定輸出位置。只有明確加上 `--write`，且本次所有執行步驟都成功，才會將本次產出的檔案寫回專案。差異仍會回傳非零狀態。欄位、單位與輸入來源見[資料字典](docs/DATA_DICTIONARY.md)。
+
 ## 測試與驗證
 
 ```bash

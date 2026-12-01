@@ -15,7 +15,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.population import polygons, read_boundaries, twd97_tm2
+from app.population import STAT_MONTH, polygons, read_boundaries, twd97_tm2
 
 # Sequential blue ramp, light → dark (dataviz reference palette steps 100–700).
 RAMP = ('#cde2fb', '#9ec5f4', '#6da7ec', '#3987e5', '#256abf', '#184f95', '#0d366b')
@@ -128,9 +128,12 @@ def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--output-dir', type=Path, default=root / 'docs/figures')
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    features = read_boundaries()
+    features = read_boundaries(
+        args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+    )
     for name, spec in MAPS.items():
         path = args.output_dir / f'w1-{name}.svg'
         path.write_text(render(features, spec), encoding='utf-8')

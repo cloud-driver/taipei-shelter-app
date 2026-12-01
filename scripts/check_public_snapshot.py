@@ -16,9 +16,10 @@ def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
     started = time.perf_counter()
-    repo = PublicRepository(root / 'data/public')
+    repo = PublicRepository(args.input_root / 'data/public')
     catalog, meta = repo.load()
     assert len(catalog) == len({s['id'] for s in catalog}) == meta['catalog_count']
     assert set(s['district'] for s in catalog) == set(DISTRICTS)

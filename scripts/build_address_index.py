@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.address_index import ADDRESS_SOURCE, BASE_NUMBER, normalize_place_text, normalize_street
-from app.population import ROOT, VillageIndex, read_boundaries, twd97_tm2_inverse
+from app.population import ROOT, STAT_MONTH, VillageIndex, read_boundaries, twd97_tm2_inverse
 
 # 只供比對驗證。實際對照由名冊里的行政區集合交集得出。
 EXPECTED_DISTRICTS = {
@@ -152,11 +152,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--input-root', type=Path, default=ROOT)
     args = parser.parse_args()
-    catalog = json.loads((ROOT / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    catalog = json.loads((args.input_root / 'data/public/catalog.json').read_text(encoding='utf-8'))
     try:
         meta, size = build_index(
-            args.raw, args.output, catalog, VillageIndex(read_boundaries()), EXPECTED_DISTRICTS
+            args.raw,
+            args.output,
+            catalog,
+            VillageIndex(
+                read_boundaries(
+                    args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+                )
+            ),
+            EXPECTED_DISTRICTS,
         )
     except (OSError, ValueError) as error:
         parser.exit(1, f'門牌索引建置停止：{error}\n')

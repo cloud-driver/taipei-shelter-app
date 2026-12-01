@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.osm_areas import outer_rings, representative_point
-from app.population import VillageIndex, read_boundaries
+from app.population import STAT_MONTH, VillageIndex, read_boundaries
 from app.public_data import canonical_name
 from app.scenarios import destinations
 
@@ -141,19 +141,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--osm', type=Path, required=True)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
 
     osm = json.loads(args.osm.read_text(encoding='utf-8'))
     if osm.get('remark'):
         raise SystemExit('Incomplete Overpass response: ' + osm['remark'])
-    catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    catalog = json.loads((args.input_root / 'data/public/catalog.json').read_text(encoding='utf-8'))
     by_id = {s['id']: s for s in catalog}
     unlocated = [
         by_id[e['id']]
         for e in destinations(catalog, 'refuge')['excluded']
         if e['reason'] == 'unlocated'
     ]
-    index = VillageIndex(read_boundaries())
+    index = VillageIndex(
+        read_boundaries(args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson')
+    )
     sites = []
     for site in unlocated:
         sites.append(

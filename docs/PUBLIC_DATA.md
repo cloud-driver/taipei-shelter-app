@@ -75,4 +75,6 @@ OSM圖磚使用[官方政策](https://operations.osmfoundation.org/policies/tile
 
 `id`保留官方識別（防空加air-前綴），公園使用來源列號park-；`earthquake_role`為primary/backup/not_applicable/disaster_park，`status`為unknown或closed，`coordinate_source`與`coordinate_method`分開記錄位置證據。`entrance_verified`目前全為false。`lat/lon`為WGS84，`capacity`為規劃名冊容量，不是剩餘空位。`allocation_created`在公開路線永遠false。
 
+各檔的欄位、型別、單位與重建步驟列在[資料字典](DATA_DICTIONARY.md)。
+
 離線演練仍可按原功能預存合成示意圖；公開名冊查詢與道路路由需要本機後端運作，線上OSM底圖需要網路。並未實作可斷開後端的全市離線路由。

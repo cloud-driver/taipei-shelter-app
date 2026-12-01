@@ -1,0 +1,978 @@
+{
+  "steps": [
+    {
+      "name": "population_snapshot",
+      "script": "data/public/population/pipeline/rerun.sh",
+      "inputs": [],
+      "raw_inputs": [
+        {
+          "path": "data/public/population/pipeline/ages.full",
+          "origin": "raw",
+          "sha256": null
+        },
+        {
+          "path": "data/public/population/pipeline/city.zip",
+          "origin": "raw",
+          "sha256": null
+        },
+        {
+          "path": "data/public/population/pipeline/districts.csv",
+          "origin": "raw",
+          "sha256": null
+        }
+      ],
+      "outputs": [],
+      "status": "skipped",
+      "reason": "人口整備腳本需下載及 GDAL，離線重跑沿用已提交快照。",
+      "missing_raw_inputs": [
+        "data/public/population/pipeline/ages.full",
+        "data/public/population/pipeline/city.zip",
+        "data/public/population/pipeline/districts.csv"
+      ],
+      "committed_fallbacks": [
+        {
+          "path": "data/public/population/villages-2026-10.csv",
+          "origin": "committed",
+          "sha256": "c4b0efd5155e751bcc6418aec281eb237490ccd39aaba0a0fe344ecfc4417211"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/population/qa-2026-10.json",
+          "origin": "committed",
+          "sha256": "9431d285b87ccf247ec2fc9c5296398bc1661247515a3b600bd371414bcc048d"
+        }
+      ]
+    },
+    {
+      "name": "public_snapshot",
+      "script": "scripts/build_public_snapshot.py",
+      "inputs": [
+        {
+          "path": "data/public/osm-overpass.json.gz",
+          "origin": "committed",
+          "sha256": "6250edebe57948bfa02913e78c839b9b85111c39861a663a06fecfd8a7904f11"
+        },
+        {
+          "path": "data/public/reviewed-coordinates.json",
+          "origin": "committed",
+          "sha256": "8617dc0ea328005ed67697ea3fab735ca6326204ce201040ca86a19a3e9e3f20"
+        }
+      ],
+      "raw_inputs": [
+        {
+          "path": ".local/public-raw/taipei_shelters.ods",
+          "origin": "raw",
+          "sha256": null
+        },
+        {
+          "path": ".local/public-raw/national_shelters.csv",
+          "origin": "raw",
+          "sha256": null
+        },
+        {
+          "path": ".local/public-raw/parks.json",
+          "origin": "raw",
+          "sha256": null
+        },
+        {
+          "path": ".local/public-raw/airraid.csv",
+          "origin": "raw",
+          "sha256": null
+        }
+      ],
+      "outputs": [],
+      "status": "skipped",
+      "reason": "缺少本機原始檔。",
+      "missing_raw_inputs": [
+        ".local/public-raw/taipei_shelters.ods",
+        ".local/public-raw/national_shelters.csv",
+        ".local/public-raw/parks.json",
+        ".local/public-raw/airraid.csv"
+      ],
+      "committed_fallbacks": [
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/sources.json",
+          "origin": "committed",
+          "sha256": "65b858f575d221a20ef5b2953c2c031f2cba982ef1a72e74f1d091fb57792de7"
+        },
+        {
+          "path": "data/public/walking-graph.json.gz",
+          "origin": "committed",
+          "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+        },
+        {
+          "path": "data/public/osm-places.json.gz",
+          "origin": "committed",
+          "sha256": "844c93617eba7c3dcb8c81bacec96bf48d3588d7e6dc791dc867d95a4a95b102"
+        },
+        {
+          "path": "data/public/accessibility.json",
+          "origin": "committed",
+          "sha256": "8c36691eedf1604a2fa5666f180e21bf9e4d77c98750a9b0946b7e893eb803fa"
+        },
+        {
+          "path": "data/public/shelters.csv",
+          "origin": "committed",
+          "sha256": "eb680505fa69a18ade95d28e6fae592acab80f3cdd9db1bf9f0908ee24e18859"
+        },
+        {
+          "path": "data/public/unlocated.json",
+          "origin": "committed",
+          "sha256": "e6dcaea308e16f98ec5f97f7ee4d585a3044f86fa992cda5cf29981258f7a878"
+        }
+      ]
+    },
+    {
+      "name": "check_population",
+      "script": "scripts/check_population.py",
+      "inputs": [
+        {
+          "path": "data/public/population/villages-2026-10.csv",
+          "origin": "committed",
+          "sha256": "c4b0efd5155e751bcc6418aec281eb237490ccd39aaba0a0fe344ecfc4417211"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/population/qa-2026-10.json",
+          "origin": "committed",
+          "sha256": "9431d285b87ccf247ec2fc9c5296398bc1661247515a3b600bd371414bcc048d"
+        },
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/population-check.json",
+          "sha256": "d9487b1235c0ea968655c844d062b6317c3305b10dcf60146d30c93f7b61eecf",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "check_public_snapshot",
+      "script": "scripts/check_public_snapshot.py",
+      "inputs": [
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/sources.json",
+          "origin": "committed",
+          "sha256": "65b858f575d221a20ef5b2953c2c031f2cba982ef1a72e74f1d091fb57792de7"
+        },
+        {
+          "path": "data/public/walking-graph.json.gz",
+          "origin": "committed",
+          "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+        },
+        {
+          "path": "data/public/accessibility.json",
+          "origin": "committed",
+          "sha256": "8c36691eedf1604a2fa5666f180e21bf9e4d77c98750a9b0946b7e893eb803fa"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/public-snapshot-check.json",
+          "sha256": "fd572cbb9cfa27c43349974ef835cb0780274b81fd76946a3fda621d34557b94",
+          "sha256_content": "json_without_volatile_keys",
+          "volatile_keys": [
+            "elapsed_seconds"
+          ],
+          "comparison": "equivalent"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "match_osm_parks",
+      "script": "scripts/match_osm_parks.py",
+      "inputs": [
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        }
+      ],
+      "raw_inputs": [
+        {
+          "path": ".local/w2/osm-parks.json",
+          "origin": "raw",
+          "sha256": "222abf15debbd9dad7c81a2d8a6dc59656afb19c2720403067502ac29f2467ef"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "docs/w2-park-candidates-remaining.json",
+          "sha256": "5280d28c612bf0ab2d7b1c4e4315bce76cac8be107f2757af288fe4117a8b990",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "origins",
+      "script": "scripts/build_origins.py",
+      "inputs": [
+        {
+          "path": "data/public/population/villages-2026-10.csv",
+          "origin": "committed",
+          "sha256": "c4b0efd5155e751bcc6418aec281eb237490ccd39aaba0a0fe344ecfc4417211"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/walking-graph.json.gz",
+          "origin": "committed",
+          "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+        }
+      ],
+      "raw_inputs": [
+        {
+          "path": ".local/w2/osm-residential.json",
+          "origin": "raw",
+          "sha256": "f05ea5b642cafcc97af7e3c712b18b6889d83038dfc26b755d1fc92c7df274aa"
+        },
+        {
+          "path": ".local/statarea/boundaries/G97_63000_U0201_2015.shp",
+          "origin": "raw",
+          "sha256": "0d8a29d7cc976b337d309544fc5c55b10d2e5bc91c50e8692dac25468550037b"
+        },
+        {
+          "path": ".local/statarea/boundaries/G97_63000_U0201_2015.dbf",
+          "origin": "raw",
+          "sha256": "c1c732761a1e587c687cd8df9512cf5170253ae07e8dfde2370f47c233b23ac8"
+        },
+        {
+          "path": ".local/statarea/boundaries/G97_63000_U0201_2015.cpg",
+          "origin": "raw",
+          "sha256": "9a464830f99dd14f8208b4f5d980520d5e2aebc71fd4cece784b781bfae6c2d4"
+        },
+        {
+          "path": ".local/statarea/taipei-level1-age5.xml",
+          "origin": "raw",
+          "sha256": "e5e0afa443911dcba8ed8f8080c05b7d2eb3508ecf8bc5426af77d34eebf2525"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "data/public/population/origins-2026-10.json",
+          "sha256": "3d3e08d0c755ec34c88e5c9e36b0c599ba4519e13289c411cf55ead16a57f26a",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "origins_all_nodes",
+      "script": "scripts/build_origins.py",
+      "inputs": [
+        {
+          "path": "data/public/population/villages-2026-10.csv",
+          "origin": "committed",
+          "sha256": "c4b0efd5155e751bcc6418aec281eb237490ccd39aaba0a0fe344ecfc4417211"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/walking-graph.json.gz",
+          "origin": "committed",
+          "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+        }
+      ],
+      "raw_inputs": [
+        {
+          "path": ".local/w2/osm-residential.json",
+          "origin": "raw",
+          "sha256": "f05ea5b642cafcc97af7e3c712b18b6889d83038dfc26b755d1fc92c7df274aa"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "data/public/population/origins-all-nodes-2026-10.json",
+          "sha256": "b8fb5d71ee68388b93f4f3d77c7112f09e0f8e18b59ae521ceab84dfd9596d95",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "daytime",
+      "script": "scripts/build_daytime.py",
+      "inputs": [
+        {
+          "path": "data/public/population/villages-2026-10.csv",
+          "origin": "committed",
+          "sha256": "c4b0efd5155e751bcc6418aec281eb237490ccd39aaba0a0fe344ecfc4417211"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/population/origins-2026-10.json",
+          "origin": "run",
+          "sha256": "3d3e08d0c755ec34c88e5c9e36b0c599ba4519e13289c411cf55ead16a57f26a"
+        }
+      ],
+      "raw_inputs": [
+        {
+          "path": ".local/w2/mrt/od-202610.csv",
+          "origin": "raw",
+          "sha256": "0e1bf2a951ab7351cbd20cb496ba7a48b3cadde6839143a90edfa168e556cb03"
+        },
+        {
+          "path": ".local/w2/osm-subway.json",
+          "origin": "raw",
+          "sha256": "18801049531b6f6705a2681a397cdf5b1d1aa302a25ab2386a74042b6e3d443f"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "data/public/population/daytime-mrt-2026-10.json",
+          "sha256": "42bb841675d64c5d37be7a8858b3c3cf7aebc81001ba65c8b1d6b7e7a35ef404",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "osm_parks",
+      "script": "scripts/build_osm_parks.py",
+      "inputs": [
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/reviewed-coordinates.json",
+          "origin": "committed",
+          "sha256": "8617dc0ea328005ed67697ea3fab735ca6326204ce201040ca86a19a3e9e3f20"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        }
+      ],
+      "raw_inputs": [
+        {
+          "path": ".local/w2/osm-parks.json",
+          "origin": "raw",
+          "sha256": "222abf15debbd9dad7c81a2d8a6dc59656afb19c2720403067502ac29f2467ef"
+        },
+        {
+          "path": ".local/w3/osm-unnamed-parks.json",
+          "origin": "raw",
+          "sha256": "8bd06fcf6860807a0217fa746f90f496e005658346ba3aaac672067e8bc003b3"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "data/public/osm-park-destinations.json",
+          "sha256": "f266fd85208441aba03faa30c02a6b5448c4cb569eda4fa7b16715c79b52f311",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "address_index",
+      "script": "scripts/build_address_index.py",
+      "inputs": [
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        }
+      ],
+      "raw_inputs": [
+        {
+          "path": ".local/address/臺北市門牌位置數值資料_20261102.CSV",
+          "origin": "raw",
+          "sha256": "51b3d530445f5f6cc742ae4b0f2598891f48e760958278e500cf5a1d52c752e3"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "data/public/addresses.json.gz",
+          "sha256": "b103076edb4e75de7aea3a2d408acf6cad49bd02c133d77a3848d052ea122cd1",
+          "sha256_content": "json_without_volatile_keys",
+          "volatile_keys": [
+            "meta.build_date"
+          ],
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "card_stations",
+      "script": "scripts/build_card_stations.py",
+      "inputs": [],
+      "raw_inputs": [
+        {
+          "path": ".local/w2/osm-subway.json",
+          "origin": "raw",
+          "sha256": "18801049531b6f6705a2681a397cdf5b1d1aa302a25ab2386a74042b6e3d443f"
+        },
+        {
+          "path": ".local/w2/subway-wide.overpassql",
+          "origin": "raw",
+          "sha256": "86d555817320bc4585af3e7324e9f12d7d42fe726afd6a6e89c6d2c846743c14"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "data/public/osm-stations.json",
+          "sha256": "4e56a78b0b95d51ed97242e923b804028593d49c5c1a8a19ca5a0c4da083e9c7",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "access",
+      "script": "scripts/analyze_access.py",
+      "inputs": [
+        {
+          "path": "data/public/walking-graph.json.gz",
+          "origin": "committed",
+          "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+        },
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/osm-park-destinations.json",
+          "origin": "run",
+          "sha256": "f266fd85208441aba03faa30c02a6b5448c4cb569eda4fa7b16715c79b52f311"
+        },
+        {
+          "path": "data/public/population/origins-2026-10.json",
+          "origin": "run",
+          "sha256": "3d3e08d0c755ec34c88e5c9e36b0c599ba4519e13289c411cf55ead16a57f26a"
+        },
+        {
+          "path": "data/public/population/origins-all-nodes-2026-10.json",
+          "origin": "run",
+          "sha256": "b8fb5d71ee68388b93f4f3d77c7112f09e0f8e18b59ae521ceab84dfd9596d95"
+        },
+        {
+          "path": "data/public/population/daytime-mrt-2026-10.json",
+          "origin": "run",
+          "sha256": "42bb841675d64c5d37be7a8858b3c3cf7aebc81001ba65c8b1d6b7e7a35ef404"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/w3-access.json",
+          "sha256": "2840adafa7cfa9d60e2a677b6506af57192980c0cf4f2ec92b30503ad438e2b7",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/w3-access-villages.csv",
+          "sha256": "3e679a3b4423ffbdf658172b305200f578c8f4efe4fe161c1482e05891f9495c",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "supply",
+      "script": "scripts/analyze_supply.py",
+      "inputs": [
+        {
+          "path": "data/public/walking-graph.json.gz",
+          "origin": "committed",
+          "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+        },
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/population/origins-2026-10.json",
+          "origin": "run",
+          "sha256": "3d3e08d0c755ec34c88e5c9e36b0c599ba4519e13289c411cf55ead16a57f26a"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/w3-supply.json",
+          "sha256": "2ac432d7a46a5632fc855c51c7b6ea7e4a49e615f4c7ce14155428554b604c63",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/w3-supply-villages.csv",
+          "sha256": "b5c2acd83b441839d4fb1adb13039fab76af0834910af55f0981ca35f8b45d4f",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "daan",
+      "script": "scripts/run_daan_experiment.py",
+      "inputs": [
+        {
+          "path": "data/public/walking-graph.json.gz",
+          "origin": "committed",
+          "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+        },
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/population/origins-2026-10.json",
+          "origin": "run",
+          "sha256": "3d3e08d0c755ec34c88e5c9e36b0c599ba4519e13289c411cf55ead16a57f26a"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/w4-daan-experiment.json",
+          "sha256": "03905a828905f68b47f477cd37ba785b26e7072fd9fea097ffd8369efdeb6d63",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/w4-daan-summary.csv",
+          "sha256": "9e77be79480ff6f5fb64edd29819a2e3dd868ea5db582dc4a01e0ccce729e777",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "daan_without_sa106_0038",
+      "script": "scripts/run_daan_experiment.py",
+      "inputs": [
+        {
+          "path": "data/public/walking-graph.json.gz",
+          "origin": "committed",
+          "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+        },
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/population/origins-2026-10.json",
+          "origin": "run",
+          "sha256": "3d3e08d0c755ec34c88e5c9e36b0c599ba4519e13289c411cf55ead16a57f26a"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/w4-daan-experiment-no-SA106-0038.json",
+          "sha256": "d15822df335c7d6ec4f81e317ebb91609adc799a13d54bd285e2e86bf9bd7553",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/w4-daan-summary-no-SA106-0038.csv",
+          "sha256": "a25c1ce1bec2fe36b73581871963e6e488cf192b4abc403af6687f82ebc3636e",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "w1_maps",
+      "script": "scripts/render_village_maps.py",
+      "inputs": [
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/figures/w1-density.svg",
+          "sha256": "a43e7ab4575d8a8ffce5dde86a6c28668eb91a2e7eed3688f43d74d28f8e33e9",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/figures/w1-senior-share.svg",
+          "sha256": "895243fb9011cb6a1429360cc7d42277c07dec875304c8b1c020db69ebae0d45",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "w2_maps",
+      "script": "scripts/render_w2_maps.py",
+      "inputs": [
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/population/origins-2026-10.json",
+          "origin": "run",
+          "sha256": "3d3e08d0c755ec34c88e5c9e36b0c599ba4519e13289c411cf55ead16a57f26a"
+        },
+        {
+          "path": "data/public/population/daytime-mrt-2026-10.json",
+          "origin": "run",
+          "sha256": "42bb841675d64c5d37be7a8858b3c3cf7aebc81001ba65c8b1d6b7e7a35ef404"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/figures/w2-density.svg",
+          "sha256": "7417f71ca1c8b743a526a3f2e2a39b390120dfe297afb52c3428c733697e11e9",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/figures/w2-senior-share.svg",
+          "sha256": "da939a467b25495bac13fff0334dde3feaf3164b9c1f7040b8b2ac0e986d4fb8",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/figures/w2-origins.svg",
+          "sha256": "9a5dc92e5d2df63379a00615ceaf252ed6d85c97b2e68fd2e09175fc5c19d9ed",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/figures/w2-daytime-mrt.svg",
+          "sha256": "ac1eb5eb48a2f8dcf1a8489f5c83fdaa995d7cccc1f534be0d166402e1d770ce",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "w3_maps",
+      "script": "scripts/render_w3_maps.py",
+      "inputs": [
+        {
+          "path": "data/public/population/villages-2026-10.geojson",
+          "origin": "committed",
+          "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+        },
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "data/public/osm-park-destinations.json",
+          "origin": "run",
+          "sha256": "f266fd85208441aba03faa30c02a6b5448c4cb569eda4fa7b16715c79b52f311"
+        },
+        {
+          "path": "docs/w3-access.json",
+          "origin": "run",
+          "sha256": "2840adafa7cfa9d60e2a677b6506af57192980c0cf4f2ec92b30503ad438e2b7"
+        },
+        {
+          "path": "docs/w3-access-villages.csv",
+          "origin": "run",
+          "sha256": "3e679a3b4423ffbdf658172b305200f578c8f4efe4fe161c1482e05891f9495c"
+        },
+        {
+          "path": "docs/w3-supply.json",
+          "origin": "run",
+          "sha256": "2ac432d7a46a5632fc855c51c7b6ea7e4a49e615f4c7ce14155428554b604c63"
+        },
+        {
+          "path": "docs/w3-supply-villages.csv",
+          "origin": "run",
+          "sha256": "b5c2acd83b441839d4fb1adb13039fab76af0834910af55f0981ca35f8b45d4f"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/figures/w3-refuge-minutes.svg",
+          "sha256": "47bd1807c8dae6cf2ad710277b5c9fc4b5937051fc9d99c3b76e9c30ba8b6f28",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/figures/w3-refuge-school-minutes.svg",
+          "sha256": "54fb276c81db11fc54e0a72b280a3d2ad5b9eef27c2fda413ae0a4a84c8078ea",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/figures/w3-refuge-osm-parks-minutes.svg",
+          "sha256": "8f6a53de1f303237479cf4ce621c821c71cccde0a55f79ddd76c17ef86f3b352",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/figures/w3-shelter-unplaced.svg",
+          "sha256": "636c9814ec418fb68bf7bb285cb49cef79485a1fb6d6db272923d5369e1a1fdb",
+          "sha256_content": "file",
+          "comparison": "identical"
+        },
+        {
+          "path": "docs/figures/w3-refuge-unplaced.svg",
+          "sha256": "658d68ddca2e35b48659e0fab648d821f22e7995ebb2d225e82ff21006e5be8e",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "name": "key_numbers",
+      "script": "scripts/extract_key_numbers.py",
+      "inputs": [
+        {
+          "path": "docs/population-check.json",
+          "origin": "run",
+          "sha256": "d9487b1235c0ea968655c844d062b6317c3305b10dcf60146d30c93f7b61eecf"
+        },
+        {
+          "path": "data/public/population/villages-2026-10.csv",
+          "origin": "committed",
+          "sha256": "c4b0efd5155e751bcc6418aec281eb237490ccd39aaba0a0fe344ecfc4417211"
+        },
+        {
+          "path": "data/public/reviewed-coordinates.json",
+          "origin": "committed",
+          "sha256": "8617dc0ea328005ed67697ea3fab735ca6326204ce201040ca86a19a3e9e3f20"
+        },
+        {
+          "path": "data/public/catalog.json",
+          "origin": "committed",
+          "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+        },
+        {
+          "path": "docs/public-snapshot-check.json",
+          "origin": "run",
+          "sha256": "fd572cbb9cfa27c43349974ef835cb0780274b81fd76946a3fda621d34557b94",
+          "sha256_content": "json_without_volatile_keys"
+        },
+        {
+          "path": "data/public/sources.json",
+          "origin": "committed",
+          "sha256": "65b858f575d221a20ef5b2953c2c031f2cba982ef1a72e74f1d091fb57792de7"
+        },
+        {
+          "path": "data/public/population/origins-2026-10.json",
+          "origin": "run",
+          "sha256": "3d3e08d0c755ec34c88e5c9e36b0c599ba4519e13289c411cf55ead16a57f26a"
+        },
+        {
+          "path": "data/public/population/origins-all-nodes-2026-10.json",
+          "origin": "run",
+          "sha256": "b8fb5d71ee68388b93f4f3d77c7112f09e0f8e18b59ae521ceab84dfd9596d95"
+        },
+        {
+          "path": "data/public/population/daytime-mrt-2026-10.json",
+          "origin": "run",
+          "sha256": "42bb841675d64c5d37be7a8858b3c3cf7aebc81001ba65c8b1d6b7e7a35ef404"
+        },
+        {
+          "path": "data/public/osm-park-destinations.json",
+          "origin": "run",
+          "sha256": "f266fd85208441aba03faa30c02a6b5448c4cb569eda4fa7b16715c79b52f311"
+        },
+        {
+          "path": "docs/w3-access.json",
+          "origin": "run",
+          "sha256": "2840adafa7cfa9d60e2a677b6506af57192980c0cf4f2ec92b30503ad438e2b7"
+        },
+        {
+          "path": "docs/w3-supply.json",
+          "origin": "run",
+          "sha256": "2ac432d7a46a5632fc855c51c7b6ea7e4a49e615f4c7ce14155428554b604c63"
+        },
+        {
+          "path": "docs/w4-daan-experiment.json",
+          "origin": "run",
+          "sha256": "03905a828905f68b47f477cd37ba785b26e7072fd9fea097ffd8369efdeb6d63"
+        },
+        {
+          "path": "docs/w4-daan-experiment-no-SA106-0038.json",
+          "origin": "run",
+          "sha256": "d15822df335c7d6ec4f81e317ebb91609adc799a13d54bd285e2e86bf9bd7553"
+        },
+        {
+          "path": "data/public/addresses.json.gz",
+          "origin": "run",
+          "sha256": "b103076edb4e75de7aea3a2d408acf6cad49bd02c133d77a3848d052ea122cd1",
+          "sha256_content": "json_without_volatile_keys"
+        },
+        {
+          "path": "data/public/osm-stations.json",
+          "origin": "run",
+          "sha256": "4e56a78b0b95d51ed97242e923b804028593d49c5c1a8a19ca5a0c4da083e9c7"
+        }
+      ],
+      "raw_inputs": [],
+      "outputs": [
+        {
+          "path": "docs/key-numbers.json",
+          "sha256": "effdb1c6553e0973c7970c530e887a325851ec5c7df07b3015f6748af1cf6f6e",
+          "sha256_content": "file",
+          "comparison": "identical"
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "committed_snapshot_inputs": [
+    {
+      "path": "data/public/catalog.json",
+      "origin": "committed",
+      "sha256": "0e6ab976442e58232f4b0cd1b798b9e045315ab1516c192fd611dd2da8fc3fd2"
+    },
+    {
+      "path": "data/public/sources.json",
+      "origin": "committed",
+      "sha256": "65b858f575d221a20ef5b2953c2c031f2cba982ef1a72e74f1d091fb57792de7"
+    },
+    {
+      "path": "data/public/walking-graph.json.gz",
+      "origin": "committed",
+      "sha256": "e7ab16c9acc384eaea2b46b29ab4caec844857bf596aa636c00b32b8cbbb1af9"
+    },
+    {
+      "path": "data/public/osm-places.json.gz",
+      "origin": "committed",
+      "sha256": "844c93617eba7c3dcb8c81bacec96bf48d3588d7e6dc791dc867d95a4a95b102"
+    },
+    {
+      "path": "data/public/accessibility.json",
+      "origin": "committed",
+      "sha256": "8c36691eedf1604a2fa5666f180e21bf9e4d77c98750a9b0946b7e893eb803fa"
+    },
+    {
+      "path": "data/public/shelters.csv",
+      "origin": "committed",
+      "sha256": "eb680505fa69a18ade95d28e6fae592acab80f3cdd9db1bf9f0908ee24e18859"
+    },
+    {
+      "path": "data/public/unlocated.json",
+      "origin": "committed",
+      "sha256": "e6dcaea308e16f98ec5f97f7ee4d585a3044f86fa992cda5cf29981258f7a878"
+    },
+    {
+      "path": "data/public/population/villages-2026-10.csv",
+      "origin": "committed",
+      "sha256": "c4b0efd5155e751bcc6418aec281eb237490ccd39aaba0a0fe344ecfc4417211"
+    },
+    {
+      "path": "data/public/population/villages-2026-10.geojson",
+      "origin": "committed",
+      "sha256": "aeb875472c6df2339922c642a85c2ae9c17a5b9d6a13726fef7e5907bc7023d7"
+    },
+    {
+      "path": "data/public/population/qa-2026-10.json",
+      "origin": "committed",
+      "sha256": "9431d285b87ccf247ec2fc9c5296398bc1661247515a3b600bd371414bcc048d"
+    },
+    {
+      "path": "data/public/reviewed-coordinates.json",
+      "origin": "committed",
+      "sha256": "8617dc0ea328005ed67697ea3fab735ca6326204ce201040ca86a19a3e9e3f20"
+    },
+    {
+      "path": "data/public/osm-overpass.json.gz",
+      "origin": "committed",
+      "sha256": "6250edebe57948bfa02913e78c839b9b85111c39861a663a06fecfd8a7904f11"
+    }
+  ],
+  "historical_files": [
+    {
+      "path": "docs/w2-park-candidates.json",
+      "origin": "committed",
+      "sha256": "bbef362b4686fb21168d710cb99da588ea790b022c6acb3903da98bf5f29a96b",
+      "reason": "W2 審核紀錄，不重跑（現行名冊已納入 21 處審核座標）。"
+    }
+  ]
+}

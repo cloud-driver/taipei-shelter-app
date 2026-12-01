@@ -37,7 +37,14 @@ from app.daytime import (
     station_key,
 )
 from app.origins import PolygonGrid
-from app.population import POPULATION_DIR, STAT_MONTH, VillageIndex, read_boundaries, read_villages
+from app.population import (
+    POPULATION_DIR,
+    ROOT,
+    STAT_MONTH,
+    VillageIndex,
+    read_boundaries,
+    read_villages,
+)
 
 
 def osm_stations(path: Path) -> dict[str, tuple[float, float]]:
@@ -78,6 +85,7 @@ def main():
     parser.add_argument(
         '--origins', type=Path, default=POPULATION_DIR / f'origins-{STAT_MONTH}.json'
     )
+    parser.add_argument('--input-root', type=Path, default=ROOT)
     args = parser.parse_args()
 
     day_totals, net = aggregate_od(args.od)
@@ -88,7 +96,9 @@ def main():
     missing = sorted(s for s in station_net if station_key(s) not in located)
     if missing:
         raise SystemExit('OD stations without an OSM location: ' + '、'.join(missing))
-    features = read_boundaries()
+    features = read_boundaries(
+        args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+    )
     index = VillageIndex(features)
     grid = PolygonGrid([(f['properties']['boundary_code'], f['geometry']) for f in features])
     origin_data = json.loads(args.origins.read_text(encoding='utf-8'))
@@ -119,7 +129,7 @@ def main():
             entry['outflow_split_by_area'][str(radius)] = value < 0 and share[0] > 0 and share[3]
         stations.append(entry)
 
-    villages = read_villages()
+    villages = read_villages(args.input_root / f'data/public/population/villages-{STAT_MONTH}.csv')
     rows = [
         {
             'boundary_code': v['boundary_code'],

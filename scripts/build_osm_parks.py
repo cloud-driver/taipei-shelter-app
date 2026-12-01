@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.osm_parks import EXCLUDED_ACCESS, EXCLUDED_NAME_WORDS, MIN_AREA_M2, select
-from app.population import VillageIndex, read_boundaries
+from app.population import STAT_MONTH, VillageIndex, read_boundaries
 from app.scenarios import DUPLICATE_RADIUS_M, destinations
 
 
@@ -35,14 +35,15 @@ def main():
     parser.add_argument('--named', type=Path, required=True)
     parser.add_argument('--unnamed', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
 
     named, named_sha = _load(args.named)
     unnamed, unnamed_sha = _load(args.unnamed)
-    catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    catalog = json.loads((args.input_root / 'data/public/catalog.json').read_text(encoding='utf-8'))
     registry = destinations(catalog, 'refuge')['usable']
     reviewed = json.loads(
-        (root / 'data/public/reviewed-coordinates.json').read_text(encoding='utf-8')
+        (args.input_root / 'data/public/reviewed-coordinates.json').read_text(encoding='utf-8')
     )
     reviewed_osm = {s['osm']: s['id'] for s in reviewed['sites'] if s['decision'] == 'adopted'}
 
@@ -51,7 +52,11 @@ def main():
         unnamed['elements'],
         registry,
         reviewed_osm,
-        VillageIndex(read_boundaries()),
+        VillageIndex(
+            read_boundaries(
+                args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+            )
+        ),
     )
     report = {
         'description': (

@@ -6,7 +6,7 @@
     "shelter": 419,
     "park": 13
   },
-  "unlocated": 81,
+  "unlocated": 60,
   "accessibility": {
     "observations": 73,
     "matched_catalog_records": 13,
@@ -117,5 +117,5 @@
       "coordinates": 19
     }
   ],
-  "elapsed_seconds": 1.672
+  "elapsed_seconds": 1.926
 }

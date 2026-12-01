@@ -42,6 +42,7 @@ def main():
     parser.add_argument('--ignore-residential', action='store_true')
     parser.add_argument('--statarea-shp', type=Path)
     parser.add_argument('--statarea-xml', type=Path)
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
 
     raw = args.residential.read_bytes()
@@ -51,13 +52,19 @@ def main():
     rings = [ring for element in osm['elements'] for ring in outer_rings(element)]
     with gzip.open(args.graph, 'rt', encoding='utf-8') as f:
         graph = json.load(f)
-    villages = read_villages()
+    villages = read_villages(args.input_root / f'data/public/population/villages-{STAT_MONTH}.csv')
     statarea = None
     if args.statarea_shp:
         info_time, population = read_population_xml(args.statarea_xml)
         areas = read_areas(args.statarea_shp, population)
         entries, join = build_statarea_origins(
-            villages, read_boundaries(), graph['nodes'], graph['edges'], areas
+            villages,
+            read_boundaries(
+                args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+            ),
+            graph['nodes'],
+            graph['edges'],
+            areas,
         )
         statarea = {
             'source': '內政部統計處 一級發布區圖（data.gov.tw/dataset/20597）、統計區五歲年齡組人口統計（data.gov.tw/dataset/18255）',
@@ -71,7 +78,15 @@ def main():
         }
     else:
         used = [] if args.ignore_residential else rings
-        entries = build_origins(villages, read_boundaries(), graph['nodes'], graph['edges'], used)
+        entries = build_origins(
+            villages,
+            read_boundaries(
+                args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+            ),
+            graph['nodes'],
+            graph['edges'],
+            used,
+        )
 
     total = sum(e['registered_population'] for e in entries)
     allocated = sum(o['population'] for e in entries for o in e['origins'])
@@ -85,8 +100,11 @@ def main():
         'residential_source_sha256': hashlib.sha256(raw).hexdigest(),
         'residential_polygons': len(rings),
         'residential_used': not args.ignore_residential and statarea is None,
-        'statistical_areas': statarea,
-        'license': 'ODbL 1.0, © OpenStreetMap contributors（節點座標）；人口：臺北市民政局；一級發布區：內政部統計處',
+        **({'statistical_areas': statarea} if statarea is not None else {}),
+        'license': (
+            'ODbL 1.0, © OpenStreetMap contributors（節點座標）；人口：臺北市民政局'
+            + ('；一級發布區：內政部統計處' if statarea else '')
+        ),
         'assumption': (
             '各里 2026-10 戶籍人口依里內一級發布區 2024-12 人口比例分給各發布區的代表節點；'
             '沒有發布區的里平均分到里內節點。'

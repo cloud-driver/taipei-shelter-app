@@ -40,7 +40,7 @@ from app.daan_experiment import (
 )
 from app.models import Needs
 from app.osm_graph import WalkingGraph, edge_allowed
-from app.population import POPULATION_DIR, STAT_MONTH, bounding_box, read_boundaries
+from app.population import STAT_MONTH, bounding_box, read_boundaries
 from app.scenarios import destinations
 
 DISTRICT = '大安區'
@@ -68,7 +68,13 @@ def district_box(features):
 
 def build_network(root, exclude=()):
     graph = WalkingGraph.load(root / 'data/public/walking-graph.json.gz')
-    box = district_box([f for f in read_boundaries() if f['properties']['district'] == DISTRICT])
+    box = district_box(
+        [
+            f
+            for f in read_boundaries(root / f'data/public/population/villages-{STAT_MONTH}.geojson')
+            if f['properties']['district'] == DISTRICT
+        ]
+    )
     reverse, edges = build_reverse(graph, box, Needs())
     in_network = set(reverse) | {u for preds in reverse.values() for u, _, _ in preds}
     catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
@@ -85,7 +91,9 @@ def build_network(root, exclude=()):
             unsnapped.append(site['id'])
             continue
         shelters.append({**site, 'gap': near[0][0], 'node': near[0][1]})
-    data = json.loads((POPULATION_DIR / f'origins-{STAT_MONTH}.json').read_text('utf-8'))
+    data = json.loads(
+        (root / 'data/public/population' / f'origins-{STAT_MONTH}.json').read_text('utf-8')
+    )
     origins = [o for e in data['entries'] if e['district'] == DISTRICT for o in e['origins']]
     missing = [o['node'] for o in origins if o['node'] not in in_network]
     if missing:
@@ -143,10 +151,11 @@ def main():
     parser.add_argument(
         '--exclude', nargs='*', default=[], help='registry IDs to leave out (sensitivity runs)'
     )
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
 
     started = time.time()
-    network = build_network(root, set(args.exclude))
+    network = build_network(args.input_root, set(args.exclude))
     worst = verify(network)
     print(
         f'network: {network["nodes"]} nodes, {len(network["edges"])} edges, '

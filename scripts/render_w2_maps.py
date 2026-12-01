@@ -19,7 +19,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.population import POPULATION_DIR, STAT_MONTH, polygons, read_boundaries, twd97_tm2
+from app.population import STAT_MONTH, polygons, read_boundaries, twd97_tm2
 from app.scenarios import destinations
 from app.statarea import METHOD_STATAREA
 
@@ -366,9 +366,12 @@ def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--output-dir', type=Path, default=root / 'docs/figures')
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    features = read_boundaries()
+    features = read_boundaries(
+        args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+    )
     frame = Frame(features)
     outputs = {
         'w2-density.svg': choropleth(
@@ -378,12 +381,16 @@ def main():
             features, frame, 'share_65_plus', '臺北市各里 65 歲以上人口比例', '', share=True
         ),
     }
-    origins = json.loads((POPULATION_DIR / f'origins-{STAT_MONTH}.json').read_text('utf-8'))
-    catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    origins = json.loads(
+        (args.input_root / 'data/public/population' / f'origins-{STAT_MONTH}.json').read_text(
+            'utf-8'
+        )
+    )
+    catalog = json.loads((args.input_root / 'data/public/catalog.json').read_text(encoding='utf-8'))
     refuge = destinations(catalog, 'refuge')
     unlocated = sum(e['reason'] == 'unlocated' for e in refuge['excluded'])
     outputs['w2-origins.svg'] = origins_map(features, frame, origins, refuge['usable'], unlocated)
-    daytime_path = POPULATION_DIR / f'daytime-mrt-{STAT_MONTH}.json'
+    daytime_path = args.input_root / 'data/public/population' / f'daytime-mrt-{STAT_MONTH}.json'
     if daytime_path.exists():
         daytime = json.loads(daytime_path.read_text('utf-8'))
         outputs['w2-daytime-mrt.svg'] = daytime_map(features, frame, daytime)

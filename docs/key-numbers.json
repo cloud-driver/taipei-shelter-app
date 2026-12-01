@@ -1,0 +1,6554 @@
+[
+  {
+    "key": "access_refuge_all_nodes_slow_mean_minutes",
+    "value": 31.47,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/3/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_slow_median_minutes",
+    "value": 24.95,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/3/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_slow_p95_minutes",
+    "value": 74.93,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/3/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_slow_share_within_10",
+    "value": 0.0911,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/3/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_slow_share_within_15",
+    "value": 0.2137,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/3/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_slow_share_within_5",
+    "value": 0.0177,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/3/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_walking_mean_minutes",
+    "value": 18.36,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/2/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_walking_median_minutes",
+    "value": 14.55,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/2/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_walking_p95_minutes",
+    "value": 43.71,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/2/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_walking_share_within_10",
+    "value": 0.277,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/2/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_walking_share_within_15",
+    "value": 0.519,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/2/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_all_nodes_walking_share_within_5",
+    "value": 0.0657,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/2/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_mean_minutes",
+    "value": 29.52,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_median_minutes",
+    "value": 24.07,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_mrt_share_within_10",
+    "value": 0.0915,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/daytime_mrt_weighted/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_mrt_share_within_15",
+    "value": 0.2244,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/daytime_mrt_weighted/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_mrt_share_within_5",
+    "value": 0.0136,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/daytime_mrt_weighted/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_p95_minutes",
+    "value": 69.79,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_share_within_10",
+    "value": 0.0925,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_share_within_15",
+    "value": 0.2269,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_slow_share_within_5",
+    "value": 0.0136,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/1/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_mean_minutes",
+    "value": 17.22,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_median_minutes",
+    "value": 14.04,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_mrt_share_within_10",
+    "value": 0.2903,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/daytime_mrt_weighted/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_mrt_share_within_15",
+    "value": 0.5399,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/daytime_mrt_weighted/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_mrt_share_within_5",
+    "value": 0.0589,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/daytime_mrt_weighted/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_p95_minutes",
+    "value": 40.71,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_share_within_10",
+    "value": 0.2946,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_share_within_15",
+    "value": 0.5408,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_share_within_5",
+    "value": 0.0596,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_中山區_share_within_15",
+    "value": 0.8273,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/中山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_中正區_share_within_15",
+    "value": 0.3717,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/中正區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_信義區_share_within_15",
+    "value": 0.6553,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/信義區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_內湖區_share_within_15",
+    "value": 0.1859,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/內湖區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_北投區_share_within_15",
+    "value": 0.5941,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/北投區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_南港區_share_within_15",
+    "value": 0.3233,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/南港區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_士林區_share_within_15",
+    "value": 0.816,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/士林區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_大同區_share_within_15",
+    "value": 0.8264,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/大同區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_大安區_share_within_15",
+    "value": 0.4346,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/大安區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_文山區_share_within_15",
+    "value": 0.3696,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/文山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_松山區_share_within_15",
+    "value": 0.7128,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/松山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_statarea_walking_萬華區_share_within_15",
+    "value": 0.4481,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/0/districts/萬華區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_slow_mean_minutes",
+    "value": 9.39,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/15/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_slow_median_minutes",
+    "value": 6.87,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/15/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_slow_p95_minutes",
+    "value": 25.23,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/15/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_slow_share_within_10",
+    "value": 0.7373,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/15/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_slow_share_within_15",
+    "value": 0.8798,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/15/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_slow_share_within_5",
+    "value": 0.2869,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/15/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_walking_mean_minutes",
+    "value": 5.48,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/14/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_walking_median_minutes",
+    "value": 4.01,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/14/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_walking_p95_minutes",
+    "value": 14.72,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/14/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_walking_share_within_10",
+    "value": 0.907,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/14/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_walking_share_within_15",
+    "value": 0.9508,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/14/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_all_nodes_walking_share_within_5",
+    "value": 0.645,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/14/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_slow_mean_minutes",
+    "value": 9.85,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/11/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_slow_median_minutes",
+    "value": 7.4,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/11/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_slow_p95_minutes",
+    "value": 26.18,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/11/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_slow_share_within_10",
+    "value": 0.7029,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/11/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_slow_share_within_15",
+    "value": 0.8685,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/11/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_slow_share_within_5",
+    "value": 0.2511,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/11/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_walking_mean_minutes",
+    "value": 5.75,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/10/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_walking_median_minutes",
+    "value": 4.31,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/10/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_walking_p95_minutes",
+    "value": 15.27,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/10/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_walking_share_within_10",
+    "value": 0.9009,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/10/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_walking_share_within_15",
+    "value": 0.9491,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/10/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_nodes_walking_share_within_5",
+    "value": 0.605,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/10/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_sites",
+    "value": 764,
+    "unit": "處",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/destination_sets/refuge_with_osm_parks_all/sites",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_slow_mean_minutes",
+    "value": 7.5,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/13/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_slow_median_minutes",
+    "value": 6.61,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/13/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_slow_p95_minutes",
+    "value": 14.65,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/13/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_slow_share_within_10",
+    "value": 0.8067,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/13/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_slow_share_within_15",
+    "value": 0.956,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/13/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_slow_share_within_5",
+    "value": 0.3065,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/13/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_mean_minutes",
+    "value": 4.38,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_median_minutes",
+    "value": 3.85,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_p95_minutes",
+    "value": 8.55,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_share_within_10",
+    "value": 0.9712,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_share_within_15",
+    "value": 0.9891,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_share_within_5",
+    "value": 0.7023,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_中山區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/中山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_中正區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/中正區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_信義區_share_within_15",
+    "value": 0.9967,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/信義區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_內湖區_share_within_15",
+    "value": 0.9953,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/內湖區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_北投區_share_within_15",
+    "value": 0.9681,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/北投區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_南港區_share_within_15",
+    "value": 0.988,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/南港區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_士林區_share_within_15",
+    "value": 0.9556,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/士林區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_大同區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/大同區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_大安區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/大安區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_文山區_share_within_15",
+    "value": 0.9833,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/文山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_松山區_share_within_15",
+    "value": 0.9997,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/松山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_all_statarea_walking_萬華區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/12/districts/萬華區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_sites",
+    "value": 650,
+    "unit": "處",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/destination_sets/refuge_with_osm_parks/sites",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_slow_mean_minutes",
+    "value": 7.95,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/9/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_slow_median_minutes",
+    "value": 7.05,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/9/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_slow_p95_minutes",
+    "value": 15.35,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/9/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_slow_share_within_10",
+    "value": 0.7666,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/9/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_slow_share_within_15",
+    "value": 0.9455,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/9/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_slow_share_within_5",
+    "value": 0.2719,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/9/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_mean_minutes",
+    "value": 4.64,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_median_minutes",
+    "value": 4.11,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_p95_minutes",
+    "value": 8.96,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_share_within_10",
+    "value": 0.9653,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_share_within_15",
+    "value": 0.9886,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_share_within_5",
+    "value": 0.6523,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_中山區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/中山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_中正區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/中正區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_信義區_share_within_15",
+    "value": 0.9967,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/信義區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_內湖區_share_within_15",
+    "value": 0.9953,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/內湖區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_北投區_share_within_15",
+    "value": 0.9654,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/北投區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_南港區_share_within_15",
+    "value": 0.9869,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/南港區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_士林區_share_within_15",
+    "value": 0.954,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/士林區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_大同區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/大同區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_大安區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/大安區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_文山區_share_within_15",
+    "value": 0.9833,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/文山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_松山區_share_within_15",
+    "value": 0.9997,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/松山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_osm_parks_statarea_walking_萬華區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/8/districts/萬華區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_slow_mean_minutes",
+    "value": 13.09,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/7/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_slow_median_minutes",
+    "value": 10.27,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/7/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_slow_p95_minutes",
+    "value": 33.34,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/7/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_slow_share_within_10",
+    "value": 0.4781,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/7/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_slow_share_within_15",
+    "value": 0.7604,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/7/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_slow_share_within_5",
+    "value": 0.1314,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/7/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_walking_mean_minutes",
+    "value": 7.63,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/6/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_walking_median_minutes",
+    "value": 5.99,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/6/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_walking_p95_minutes",
+    "value": 19.45,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/6/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_walking_share_within_10",
+    "value": 0.8175,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/6/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_walking_share_within_15",
+    "value": 0.9165,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/6/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_all_nodes_walking_share_within_5",
+    "value": 0.377,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/6/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_slow_mean_minutes",
+    "value": 10.81,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/5/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_slow_median_minutes",
+    "value": 9.68,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/5/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_slow_p95_minutes",
+    "value": 21.29,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/5/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_slow_share_within_10",
+    "value": 0.5258,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/5/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_slow_share_within_15",
+    "value": 0.8422,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/5/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_slow_share_within_5",
+    "value": 0.1117,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/5/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_mean_minutes",
+    "value": 6.31,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/city/mean_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_median_minutes",
+    "value": 5.65,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/city/median_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_p95_minutes",
+    "value": 12.42,
+    "unit": "分鐘",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/city/p95_minutes",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_share_within_10",
+    "value": 0.9004,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/city/share_within_10",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_share_within_15",
+    "value": 0.9732,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/city/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_share_within_5",
+    "value": 0.3945,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/city/share_within_5",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_中山區_share_within_15",
+    "value": 0.9944,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/中山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_中正區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/中正區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_信義區_share_within_15",
+    "value": 0.9704,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/信義區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_內湖區_share_within_15",
+    "value": 0.9809,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/內湖區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_北投區_share_within_15",
+    "value": 0.9105,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/北投區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_南港區_share_within_15",
+    "value": 0.97,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/南港區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_士林區_share_within_15",
+    "value": 0.9351,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/士林區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_大同區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/大同區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_大安區_share_within_15",
+    "value": 0.9956,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/大安區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_文山區_share_within_15",
+    "value": 0.9582,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/文山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_松山區_share_within_15",
+    "value": 0.9997,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/松山區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "access_refuge_with_school_grounds_statarea_walking_萬華區_share_within_15",
+    "value": 1.0,
+    "unit": "比例",
+    "source_file": "docs/w3-access.json",
+    "source_path": "/results/4/districts/萬華區/share_within_15",
+    "note": ""
+  },
+  {
+    "key": "accessibility_matched_catalog_records",
+    "value": 13,
+    "unit": "筆",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/accessibility/matched_catalog_records",
+    "note": ""
+  },
+  {
+    "key": "accessibility_observations",
+    "value": 73,
+    "unit": "筆",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/accessibility/observations",
+    "note": ""
+  },
+  {
+    "key": "addresses_base_addresses",
+    "value": 251735,
+    "unit": "筆",
+    "source_file": "data/public/addresses.json.gz",
+    "source_path": "/meta/base_addresses",
+    "note": ""
+  },
+  {
+    "key": "addresses_check_districts",
+    "value": 12,
+    "unit": "區",
+    "source_file": "data/public/addresses.json.gz",
+    "source_path": "/meta/district_verification/agreement",
+    "note": "有抽查結果的行政區數。"
+  },
+  {
+    "key": "addresses_checked",
+    "value": 11939,
+    "unit": "筆",
+    "source_file": "data/public/addresses.json.gz",
+    "source_path": "/meta/district_verification/agreement",
+    "note": "加總各區 sampled。"
+  },
+  {
+    "key": "addresses_conflicts",
+    "value": 275,
+    "unit": "筆",
+    "source_file": "data/public/addresses.json.gz",
+    "source_path": "/meta/conflicts",
+    "note": ""
+  },
+  {
+    "key": "addresses_raw_rows",
+    "value": 1158179,
+    "unit": "筆",
+    "source_file": "data/public/addresses.json.gz",
+    "source_path": "/meta/raw_rows",
+    "note": ""
+  },
+  {
+    "key": "addresses_skipped_number_rows",
+    "value": 3633,
+    "unit": "筆",
+    "source_file": "data/public/addresses.json.gz",
+    "source_path": "/meta/skipped_number_rows",
+    "note": ""
+  },
+  {
+    "key": "all_node_origins",
+    "value": 4560,
+    "unit": "點",
+    "source_file": "data/public/population/origins-all-nodes-2026-10.json",
+    "source_path": "/origins",
+    "note": ""
+  },
+  {
+    "key": "card_light_rail_points",
+    "value": 23,
+    "unit": "筆",
+    "source_file": "data/public/osm-stations.json",
+    "source_path": "/stations",
+    "note": "站點類型為 light_rail。"
+  },
+  {
+    "key": "card_osm_elements",
+    "value": 168,
+    "unit": "個",
+    "source_file": "data/public/osm-stations.json",
+    "source_path": "/meta/element_count",
+    "note": ""
+  },
+  {
+    "key": "card_station_points",
+    "value": 167,
+    "unit": "筆",
+    "source_file": "data/public/osm-stations.json",
+    "source_path": "/stations",
+    "note": "保留的具名站點數。"
+  },
+  {
+    "key": "card_subway_points",
+    "value": 144,
+    "unit": "筆",
+    "source_file": "data/public/osm-stations.json",
+    "source_path": "/stations",
+    "note": "站點類型為 subway。"
+  },
+  {
+    "key": "catalog_airraid",
+    "value": 22443,
+    "unit": "筆",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/kinds/airraid",
+    "note": ""
+  },
+  {
+    "key": "catalog_count",
+    "value": 22875,
+    "unit": "筆",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/catalog_count",
+    "note": ""
+  },
+  {
+    "key": "catalog_districts",
+    "value": 12,
+    "unit": "區",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/district_routes",
+    "note": "逐區路線檢查的行政區數。"
+  },
+  {
+    "key": "catalog_park",
+    "value": 13,
+    "unit": "筆",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/kinds/park",
+    "note": ""
+  },
+  {
+    "key": "catalog_points_in_other_village",
+    "value": 19,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/catalog_join/point_in_other_village",
+    "note": "名冊點落在同區其他里。"
+  },
+  {
+    "key": "catalog_shelter",
+    "value": 419,
+    "unit": "筆",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/kinds/shelter",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_danger_exposure_share",
+    "value": 0.5475417346445355,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_mean_minutes",
+    "value": 7.087007063907505,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_over_capacity_people",
+    "value": 21162.6,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_p95_minutes",
+    "value": 13.265380028684723,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_within_capacity_people",
+    "value": 3973.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_within_capacity_people_max",
+    "value": 4003,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_A_within_capacity_people_min",
+    "value": 3952,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_danger_exposure_share",
+    "value": 0.5480897724451499,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_general_unassigned_rate",
+    "value": 0.07901308799140756,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_mean_minutes",
+    "value": 7.150028772370956,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_over_capacity_people",
+    "value": 18760.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_p95_minutes",
+    "value": 13.338450363428887,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_paired_extra_minutes",
+    "value": 0.04023662052348217,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_within_capacity_people",
+    "value": 4389.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_within_capacity_people_max",
+    "value": 4416,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_B_within_capacity_people_min",
+    "value": 4342,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_danger_exposure_share",
+    "value": 0.5391204379444561,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_general_unassigned_rate",
+    "value": 0.08198299628958994,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_mean_minutes",
+    "value": 7.1519903310148045,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_over_capacity_people",
+    "value": 18760.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_p95_minutes",
+    "value": 13.340576768014639,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_paired_extra_minutes",
+    "value": 0.05283726746738334,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_within_capacity_people",
+    "value": 4315.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_within_capacity_people_max",
+    "value": 4419,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_C_within_capacity_people_min",
+    "value": 4161,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_10_gain_b",
+    "value": 416.0,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/2/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_10_30_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_danger_exposure_share",
+    "value": 0.5475417346445355,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_mean_minutes",
+    "value": 7.087007063907505,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_over_capacity_people",
+    "value": 21162.6,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_p95_minutes",
+    "value": 13.265380028684723,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_within_capacity_people",
+    "value": 3973.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_within_capacity_people_max",
+    "value": 4003,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_A_within_capacity_people_min",
+    "value": 3952,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_danger_exposure_share",
+    "value": 0.5512298766024208,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_general_unassigned_rate",
+    "value": 0.2453692017261078,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_mean_minutes",
+    "value": 7.287822274388136,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_over_capacity_people",
+    "value": 14078.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_p95_minutes",
+    "value": 13.415500307115229,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_paired_extra_minutes",
+    "value": 0.12150567209398566,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_within_capacity_people",
+    "value": 4890.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_within_capacity_people_max",
+    "value": 4963,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_B_within_capacity_people_min",
+    "value": 4798,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_danger_exposure_share",
+    "value": 0.523078142429577,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_general_unassigned_rate",
+    "value": 0.2519084780494807,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_mean_minutes",
+    "value": 7.291506255623961,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_over_capacity_people",
+    "value": 14078.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_p95_minutes",
+    "value": 13.414884317650946,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_paired_extra_minutes",
+    "value": 0.1628231296699784,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_within_capacity_people",
+    "value": 4726.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_within_capacity_people_max",
+    "value": 4941,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_C_within_capacity_people_min",
+    "value": 4374,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_30_gain_b",
+    "value": 916.5999999999995,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/5/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_10_60_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_danger_exposure_share",
+    "value": 0.5475417346445355,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_mean_minutes",
+    "value": 7.087007063907505,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_over_capacity_people",
+    "value": 21162.6,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_p95_minutes",
+    "value": 13.265380028684723,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_within_capacity_people",
+    "value": 3973.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_within_capacity_people_max",
+    "value": 4003,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_A_within_capacity_people_min",
+    "value": 3952,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_danger_exposure_share",
+    "value": 0.5564272551956271,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_general_unassigned_rate",
+    "value": 0.4969727681936924,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_mean_minutes",
+    "value": 7.65377358193607,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_over_capacity_people",
+    "value": 7069.6,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_p95_minutes",
+    "value": 13.77696030162866,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_paired_extra_minutes",
+    "value": 0.3500306982030112,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_within_capacity_people",
+    "value": 5574.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_within_capacity_people_max",
+    "value": 5618,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_B_within_capacity_people_min",
+    "value": 5489,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_danger_exposure_share",
+    "value": 0.4799700675264346,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_general_unassigned_rate",
+    "value": 0.509507116760692,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_mean_minutes",
+    "value": 7.669912265785741,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_over_capacity_people",
+    "value": 7069.6,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_p95_minutes",
+    "value": 13.89234891870566,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_paired_extra_minutes",
+    "value": 0.47418241747642165,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_within_capacity_people",
+    "value": 5260.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_within_capacity_people_max",
+    "value": 5568,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_C_within_capacity_people_min",
+    "value": 4580,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_10_60_gain_b",
+    "value": 1601.0,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/8/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_30_60_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_danger_exposure_share",
+    "value": 0.5444798208224918,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_mean_minutes",
+    "value": 7.096481481771952,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_over_capacity_people",
+    "value": 70354.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_p95_minutes",
+    "value": 13.289961829049394,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_within_capacity_people",
+    "value": 5182.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_within_capacity_people_max",
+    "value": 5287,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_A_within_capacity_people_min",
+    "value": 5072,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_danger_exposure_share",
+    "value": 0.5572489187624201,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_general_unassigned_rate",
+    "value": 0.5294585593349149,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_mean_minutes",
+    "value": 7.5280211241183075,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_over_capacity_people",
+    "value": 26021.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_p95_minutes",
+    "value": 13.772270927176868,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_paired_extra_minutes",
+    "value": 0.22010133472551796,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_within_capacity_people",
+    "value": 9521.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_within_capacity_people_max",
+    "value": 9640,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_B_within_capacity_people_min",
+    "value": 9351,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_danger_exposure_share",
+    "value": 0.5003784664313184,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_general_unassigned_rate",
+    "value": 0.5406132189783764,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_mean_minutes",
+    "value": 7.535852539149338,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_over_capacity_people",
+    "value": 26021.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_p95_minutes",
+    "value": 13.943512185430787,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_paired_extra_minutes",
+    "value": 0.32154691558549625,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_within_capacity_people",
+    "value": 8678.6,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_within_capacity_people_max",
+    "value": 9509,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_C_within_capacity_people_min",
+    "value": 6336,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_30_60_gain_b",
+    "value": 4339.000000000001,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/17/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_50_60_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_danger_exposure_share",
+    "value": 0.5445491361492529,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_mean_minutes",
+    "value": 7.093939086631753,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_over_capacity_people",
+    "value": 119665.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_p95_minutes",
+    "value": 13.300902855414362,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_within_capacity_people",
+    "value": 6125.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_within_capacity_people_max",
+    "value": 6215,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_A_within_capacity_people_min",
+    "value": 6062,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_danger_exposure_share",
+    "value": 0.555538613154557,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_general_unassigned_rate",
+    "value": 0.5405063649268361,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_mean_minutes",
+    "value": 7.468637788379936,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_over_capacity_people",
+    "value": 45732.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_p95_minutes",
+    "value": 13.686302361994148,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_paired_extra_minutes",
+    "value": 0.18280117782727087,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_within_capacity_people",
+    "value": 12067,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_within_capacity_people_max",
+    "value": 12112,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_B_within_capacity_people_min",
+    "value": 12006,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_danger_exposure_share",
+    "value": 0.5057964853614102,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_general_unassigned_rate",
+    "value": 0.5482867175470277,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_mean_minutes",
+    "value": 7.488523654277699,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_over_capacity_people",
+    "value": 45732.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_p95_minutes",
+    "value": 13.79223110471525,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_paired_extra_minutes",
+    "value": 0.2684747283451108,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_within_capacity_people",
+    "value": 11089.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_within_capacity_people_max",
+    "value": 12076,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_C_within_capacity_people_min",
+    "value": 8137,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_50_60_gain_b",
+    "value": 5941.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases/26/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_capacity_total",
+    "value": 12264,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/shelters/capacity_total",
+    "note": ""
+  },
+  {
+    "key": "daan_cases",
+    "value": 27,
+    "unit": "組",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/cases",
+    "note": "情境數。"
+  },
+  {
+    "key": "daan_count",
+    "value": 25,
+    "unit": "處",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/shelters/count",
+    "note": ""
+  },
+  {
+    "key": "daan_demand_10",
+    "value": 27954,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/rows/0/demand",
+    "note": ""
+  },
+  {
+    "key": "daan_demand_30",
+    "value": 83860,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/rows/135/demand",
+    "note": ""
+  },
+  {
+    "key": "daan_demand_50",
+    "value": 139768,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/rows/270/demand",
+    "note": ""
+  },
+  {
+    "key": "daan_edges",
+    "value": 38031,
+    "unit": "路段",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/network/edges",
+    "note": ""
+  },
+  {
+    "key": "daan_entrance_verified",
+    "value": 0,
+    "unit": "處",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/shelters/entrance_verified",
+    "note": ""
+  },
+  {
+    "key": "daan_nodes",
+    "value": 26712,
+    "unit": "節點",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/network/nodes",
+    "note": ""
+  },
+  {
+    "key": "daan_registered_population",
+    "value": 279535,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/demand/registered_population",
+    "note": ""
+  },
+  {
+    "key": "daan_seeds",
+    "value": 5,
+    "unit": "組",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/grid/seeds",
+    "note": "亂數種子數。"
+  },
+  {
+    "key": "daan_start_points",
+    "value": 863,
+    "unit": "點",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/demand/start_points",
+    "note": ""
+  },
+  {
+    "key": "daan_villages",
+    "value": 53,
+    "unit": "里",
+    "source_file": "data/public/population/villages-2026-10.csv",
+    "source_path": "district=大安區",
+    "note": "符合條件的列數。"
+  },
+  {
+    "key": "daan_without_10_10_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_danger_exposure_share",
+    "value": 0.5508397373617107,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_mean_minutes",
+    "value": 7.115942858184747,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_over_capacity_people",
+    "value": 21584,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_p95_minutes",
+    "value": 13.265380028684723,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_within_capacity_people",
+    "value": 3552.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_within_capacity_people_max",
+    "value": 3581,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_A_within_capacity_people_min",
+    "value": 3505,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_danger_exposure_share",
+    "value": 0.5518246439482426,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_general_unassigned_rate",
+    "value": 0.08824215803016149,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_mean_minutes",
+    "value": 7.157813770459262,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_over_capacity_people",
+    "value": 19104,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_p95_minutes",
+    "value": 13.311625077636585,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_paired_extra_minutes",
+    "value": 0.027856528057820542,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_within_capacity_people",
+    "value": 3814.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_within_capacity_people_max",
+    "value": 3824,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_B_within_capacity_people_min",
+    "value": 3798,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_danger_exposure_share",
+    "value": 0.5454933578889041,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_general_unassigned_rate",
+    "value": 0.08926092185023402,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_mean_minutes",
+    "value": 7.163127975788132,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_over_capacity_people",
+    "value": 19104,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_p95_minutes",
+    "value": 13.334574854087572,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_paired_extra_minutes",
+    "value": 0.033472606200663405,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_within_capacity_people",
+    "value": 3788.6,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_within_capacity_people_max",
+    "value": 3804,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_C_within_capacity_people_min",
+    "value": 3762,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_10_gain_b",
+    "value": 261.7999999999997,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/2/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_without_10_30_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_danger_exposure_share",
+    "value": 0.5508397373617107,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_mean_minutes",
+    "value": 7.115942858184747,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_over_capacity_people",
+    "value": 21584,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_p95_minutes",
+    "value": 13.265380028684723,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_within_capacity_people",
+    "value": 3552.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_within_capacity_people_max",
+    "value": 3581,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_A_within_capacity_people_min",
+    "value": 3505,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_danger_exposure_share",
+    "value": 0.5538906877012967,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_general_unassigned_rate",
+    "value": 0.275229978856319,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_mean_minutes",
+    "value": 7.214010710408887,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_over_capacity_people",
+    "value": 14271.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_p95_minutes",
+    "value": 13.353512182936795,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_paired_extra_minutes",
+    "value": 0.06459577192567205,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_within_capacity_people",
+    "value": 3946.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_within_capacity_people_max",
+    "value": 3965,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_B_within_capacity_people_min",
+    "value": 3926,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_danger_exposure_share",
+    "value": 0.539158440712169,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_general_unassigned_rate",
+    "value": 0.27730413524370073,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_mean_minutes",
+    "value": 7.220920481743903,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_over_capacity_people",
+    "value": 14271.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_p95_minutes",
+    "value": 13.368043658230317,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_paired_extra_minutes",
+    "value": 0.0800717176398759,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_within_capacity_people",
+    "value": 3894.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_within_capacity_people_max",
+    "value": 3964,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_C_within_capacity_people_min",
+    "value": 3834,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_30_gain_b",
+    "value": 394.0,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/5/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_without_10_60_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_danger_exposure_share",
+    "value": 0.5508397373617107,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_mean_minutes",
+    "value": 7.115942858184747,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_over_capacity_people",
+    "value": 21584,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_p95_minutes",
+    "value": 13.265380028684723,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_within_capacity_people",
+    "value": 3552.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_within_capacity_people_max",
+    "value": 3581,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_A_within_capacity_people_min",
+    "value": 3505,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_danger_exposure_share",
+    "value": 0.5572141525330843,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_general_unassigned_rate",
+    "value": 0.5516818341297178,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_mean_minutes",
+    "value": 7.39451304661451,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_over_capacity_people",
+    "value": 7177.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_p95_minutes",
+    "value": 13.433780154782832,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_paired_extra_minutes",
+    "value": 0.1953196520011581,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_within_capacity_people",
+    "value": 4091.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_within_capacity_people_max",
+    "value": 4121,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_B_within_capacity_people_min",
+    "value": 4056,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_danger_exposure_share",
+    "value": 0.5166101843283226,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_general_unassigned_rate",
+    "value": 0.5573875779895054,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_mean_minutes",
+    "value": 7.4040608202939495,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_over_capacity_people",
+    "value": 7177.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_p95_minutes",
+    "value": 13.467037916449119,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_paired_extra_minutes",
+    "value": 0.2477749694193349,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_within_capacity_people",
+    "value": 3947.8,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_within_capacity_people_max",
+    "value": 4099,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_C_within_capacity_people_min",
+    "value": 3851,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_10_60_gain_b",
+    "value": 539.0,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/8/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_without_30_60_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_danger_exposure_share",
+    "value": 0.5481256652064751,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_mean_minutes",
+    "value": 7.125950889951201,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_over_capacity_people",
+    "value": 71722.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_p95_minutes",
+    "value": 13.289961829049394,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_within_capacity_people",
+    "value": 3814,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_within_capacity_people_max",
+    "value": 3822,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_A_within_capacity_people_min",
+    "value": 3797,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_danger_exposure_share",
+    "value": 0.5534178528419065,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_general_unassigned_rate",
+    "value": 0.5887412350562353,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_mean_minutes",
+    "value": 7.198079836961253,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_over_capacity_people",
+    "value": 26553,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_p95_minutes",
+    "value": 13.334139569503801,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_paired_extra_minutes",
+    "value": 0.036687853232926386,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_within_capacity_people",
+    "value": 4512,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_within_capacity_people_max",
+    "value": 4545,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_B_within_capacity_people_min",
+    "value": 4472,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_danger_exposure_share",
+    "value": 0.5433192213614232,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_general_unassigned_rate",
+    "value": 0.590679518767761,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_mean_minutes",
+    "value": 7.205242164263319,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_over_capacity_people",
+    "value": 26553,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_p95_minutes",
+    "value": 13.391120578087016,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_paired_extra_minutes",
+    "value": 0.052227310138518994,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_within_capacity_people",
+    "value": 4365.6,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_within_capacity_people_max",
+    "value": 4512,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_C_within_capacity_people_min",
+    "value": 4170,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_30_60_gain_b",
+    "value": 698,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/17/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_without_50_60_A_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_danger_exposure_share",
+    "value": 0.5480978379786818,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_general_unassigned_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_mean_minutes",
+    "value": 7.1230127322383385,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_over_capacity_people",
+    "value": 121914.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_p95_minutes",
+    "value": 13.300902855414362,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_paired_extra_minutes",
+    "value": 0.0,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_within_capacity_people",
+    "value": 3876.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_within_capacity_people_max",
+    "value": 3885,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_A_within_capacity_people_min",
+    "value": 3871,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/0/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_danger_exposure_share",
+    "value": 0.5505445571079469,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_general_unassigned_rate",
+    "value": 0.5923104439902352,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_mean_minutes",
+    "value": 7.169679263055361,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_over_capacity_people",
+    "value": 46634.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_p95_minutes",
+    "value": 13.34057760431525,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_paired_extra_minutes",
+    "value": 0.019279496229979036,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_within_capacity_people",
+    "value": 4649,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_within_capacity_people_max",
+    "value": 4694,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_B_within_capacity_people_min",
+    "value": 4588,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/1/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_accessible_success_rate",
+    "value": 0.0,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/accessible_success_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_danger_exposure_share",
+    "value": 0.5443822315162197,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/danger_exposure_share/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_general_unassigned_rate",
+    "value": 0.5928729179256165,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/general_unassigned_rate/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_mean_minutes",
+    "value": 7.183574823796249,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/mean_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_over_capacity_people",
+    "value": 46634.4,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/over_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_p95_minutes",
+    "value": 13.390336698089003,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/p95_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_paired_extra_minutes",
+    "value": 0.029823533034503556,
+    "unit": "分鐘",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/paired_extra_minutes/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_within_capacity_people",
+    "value": 4578.2,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/within_capacity_people/mean",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_within_capacity_people_max",
+    "value": 4694,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/within_capacity_people/max",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_C_within_capacity_people_min",
+    "value": 4439,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary/2/within_capacity_people/min",
+    "note": ""
+  },
+  {
+    "key": "daan_without_50_60_gain_b",
+    "value": 772.8000000000002,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases/26/summary",
+    "note": "B 與 A 容量內安置人數的種子平均之差。"
+  },
+  {
+    "key": "daan_without_capacity_total",
+    "value": 4846,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/shelters/capacity_total",
+    "note": ""
+  },
+  {
+    "key": "daan_without_cases",
+    "value": 27,
+    "unit": "組",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/cases",
+    "note": "情境數。"
+  },
+  {
+    "key": "daan_without_count",
+    "value": 24,
+    "unit": "處",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/shelters/count",
+    "note": ""
+  },
+  {
+    "key": "daan_without_demand_10",
+    "value": 27954,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/rows/0/demand",
+    "note": ""
+  },
+  {
+    "key": "daan_without_demand_30",
+    "value": 83860,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/rows/135/demand",
+    "note": ""
+  },
+  {
+    "key": "daan_without_demand_50",
+    "value": 139768,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/rows/270/demand",
+    "note": ""
+  },
+  {
+    "key": "daan_without_edges",
+    "value": 38031,
+    "unit": "路段",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/network/edges",
+    "note": ""
+  },
+  {
+    "key": "daan_without_entrance_verified",
+    "value": 0,
+    "unit": "處",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/shelters/entrance_verified",
+    "note": ""
+  },
+  {
+    "key": "daan_without_nodes",
+    "value": 26712,
+    "unit": "節點",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/network/nodes",
+    "note": ""
+  },
+  {
+    "key": "daan_without_registered_population",
+    "value": 279535,
+    "unit": "人",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/demand/registered_population",
+    "note": ""
+  },
+  {
+    "key": "daan_without_seeds",
+    "value": 5,
+    "unit": "組",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/grid/seeds",
+    "note": "亂數種子數。"
+  },
+  {
+    "key": "daan_without_start_points",
+    "value": 863,
+    "unit": "點",
+    "source_file": "docs/w4-daan-experiment-no-SA106-0038.json",
+    "source_path": "/demand/start_points",
+    "note": ""
+  },
+  {
+    "key": "drill_city_sites",
+    "value": 307,
+    "unit": "處",
+    "source_file": "data/public/catalog.json",
+    "source_path": "/",
+    "note": "依 /api/v1 演練場所篩選條件計數。"
+  },
+  {
+    "key": "drill_daan_sites",
+    "value": 27,
+    "unit": "處",
+    "source_file": "data/public/catalog.json",
+    "source_path": "/",
+    "note": "符合演練條件且在大安區的名冊列數。"
+  },
+  {
+    "key": "earthquake_records",
+    "value": 321,
+    "unit": "筆",
+    "source_file": "data/public/sources.json",
+    "source_path": "/earthquake_records",
+    "note": ""
+  },
+  {
+    "key": "graph_edges",
+    "value": 221520,
+    "unit": "路段",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/graph_edges",
+    "note": ""
+  },
+  {
+    "key": "graph_nodes",
+    "value": 161478,
+    "unit": "節點",
+    "source_file": "docs/public-snapshot-check.json",
+    "source_path": "/graph_nodes",
+    "note": ""
+  },
+  {
+    "key": "located_earthquake_records",
+    "value": 311,
+    "unit": "筆",
+    "source_file": "data/public/sources.json",
+    "source_path": "/located_earthquake_records",
+    "note": ""
+  },
+  {
+    "key": "mrt_allocated_500",
+    "value": 250063,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/variants/500/allocated_to_taipei",
+    "note": "以分配量加總後取整，與逐里取整後的總數可能不同。"
+  },
+  {
+    "key": "mrt_allocated_800",
+    "value": 248014,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/variants/800/allocated_to_taipei",
+    "note": "以分配量加總後取整，與逐里取整後的總數可能不同。"
+  },
+  {
+    "key": "mrt_fumin_500",
+    "value": 3877,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/villages/231/daytime_sensitivity_population_500",
+    "note": ""
+  },
+  {
+    "key": "mrt_fumin_800",
+    "value": 4345,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/villages/231/daytime_sensitivity_population_800",
+    "note": ""
+  },
+  {
+    "key": "mrt_net_500",
+    "value": 250078,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/variants/500/daytime_sensitivity_population",
+    "note": "逐里取整後的日間敏感度人口總數減全市戶籍人口。"
+  },
+  {
+    "key": "mrt_net_800",
+    "value": 248012,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/variants/800/daytime_sensitivity_population",
+    "note": "逐里取整後的日間敏感度人口總數減全市戶籍人口。"
+  },
+  {
+    "key": "mrt_net_北投",
+    "value": -4686.8,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/stations/100/mean_net_presence",
+    "note": ""
+  },
+  {
+    "key": "mrt_net_南京復興",
+    "value": 20177.6,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/stations/2/mean_net_presence",
+    "note": ""
+  },
+  {
+    "key": "mrt_net_市政府",
+    "value": 25744.6,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/stations/0/mean_net_presence",
+    "note": ""
+  },
+  {
+    "key": "mrt_net_松江南京",
+    "value": 22043.0,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/stations/1/mean_net_presence",
+    "note": ""
+  },
+  {
+    "key": "mrt_stations",
+    "value": 123,
+    "unit": "站",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/stations_total",
+    "note": ""
+  },
+  {
+    "key": "mrt_taipei_net",
+    "value": 251526,
+    "unit": "人",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/taipei_stations_net_presence",
+    "note": ""
+  },
+  {
+    "key": "mrt_taipei_share",
+    "value": 0.10401949326445184,
+    "unit": "比例",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/taipei_stations_net_presence",
+    "note": "除以同檔 /registered_population。"
+  },
+  {
+    "key": "mrt_taipei_stations",
+    "value": 74,
+    "unit": "站",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/stations_in_taipei",
+    "note": ""
+  },
+  {
+    "key": "mrt_villages_changed_500",
+    "value": 330,
+    "unit": "里",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/variants/500/villages_changed",
+    "note": ""
+  },
+  {
+    "key": "mrt_villages_changed_800",
+    "value": 384,
+    "unit": "里",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/variants/800/villages_changed",
+    "note": ""
+  },
+  {
+    "key": "mrt_weekday_median",
+    "value": 2347664.0,
+    "unit": "人次",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/rule/weekday_median_ridership",
+    "note": ""
+  },
+  {
+    "key": "mrt_weekdays",
+    "value": 19,
+    "unit": "天",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/weekdays_used",
+    "note": "符合篩選的平日數。"
+  },
+  {
+    "key": "mrt_weekdays_dropped",
+    "value": 3,
+    "unit": "天",
+    "source_file": "data/public/population/daytime-mrt-2026-10.json",
+    "source_path": "/weekdays_dropped",
+    "note": "剔除的平日數。"
+  },
+  {
+    "key": "origins",
+    "value": 7356,
+    "unit": "點",
+    "source_file": "data/public/population/origins-2026-10.json",
+    "source_path": "/origins",
+    "note": ""
+  },
+  {
+    "key": "osm_parks_named",
+    "value": 610,
+    "unit": "處",
+    "source_file": "data/public/osm-park-destinations.json",
+    "source_path": "/counts/named",
+    "note": ""
+  },
+  {
+    "key": "osm_parks_named_area_m2",
+    "value": 11500287,
+    "unit": "m²",
+    "source_file": "data/public/osm-park-destinations.json",
+    "source_path": "/counts/named_area_m2",
+    "note": ""
+  },
+  {
+    "key": "osm_parks_total",
+    "value": 724,
+    "unit": "處",
+    "source_file": "data/public/osm-park-destinations.json",
+    "source_path": "/counts",
+    "note": "加總具名和未命名的納入數。"
+  },
+  {
+    "key": "osm_parks_unnamed",
+    "value": 114,
+    "unit": "處",
+    "source_file": "data/public/osm-park-destinations.json",
+    "source_path": "/counts/unnamed",
+    "note": ""
+  },
+  {
+    "key": "osm_parks_unnamed_area_m2",
+    "value": 398852,
+    "unit": "m²",
+    "source_file": "data/public/osm-park-destinations.json",
+    "source_path": "/counts/unnamed_area_m2",
+    "note": ""
+  },
+  {
+    "key": "people_per_km2_max",
+    "value": 101247.6827,
+    "unit": "人／km²",
+    "source_file": "data/public/population/villages-2026-10.csv",
+    "source_path": "boundary_code=6300700035/people_per_km2",
+    "note": "萬華區凌霄里。"
+  },
+  {
+    "key": "people_per_km2_min",
+    "value": 50.0477,
+    "unit": "人／km²",
+    "source_file": "data/public/population/villages-2026-10.csv",
+    "source_path": "boundary_code=6301200042/people_per_km2",
+    "note": "北投區湖田里。"
+  },
+  {
+    "key": "population_65_plus",
+    "value": 603311,
+    "unit": "人",
+    "source_file": "docs/population-check.json",
+    "source_path": "/population_65_plus",
+    "note": ""
+  },
+  {
+    "key": "refuge_capacity",
+    "value": 153961,
+    "unit": "人",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge/capacity_total",
+    "note": ""
+  },
+  {
+    "key": "refuge_capacity_before_w2",
+    "value": 117798,
+    "unit": "人",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge/capacity_total",
+    "note": "扣除 W2 採用點位的容量。"
+  },
+  {
+    "key": "refuge_closed",
+    "value": 2,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge/excluded_by_reason/closed",
+    "note": ""
+  },
+  {
+    "key": "refuge_duplicate_of",
+    "value": 12,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge/excluded_by_reason/duplicate_of",
+    "note": ""
+  },
+  {
+    "key": "refuge_registry_records",
+    "value": 56,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge",
+    "note": "可用處數加上各排除原因的筆數。"
+  },
+  {
+    "key": "refuge_sites",
+    "value": 40,
+    "unit": "處",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge/usable_sites",
+    "note": ""
+  },
+  {
+    "key": "refuge_sites_before_w2",
+    "value": 19,
+    "unit": "處",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge/usable_sites",
+    "note": "扣除人工審核採用的 W2 座標數。"
+  },
+  {
+    "key": "refuge_unlocated",
+    "value": 2,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge/excluded_by_reason/unlocated",
+    "note": ""
+  },
+  {
+    "key": "refuge_with_school_grounds_capacity",
+    "value": 153961,
+    "unit": "人",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge_with_school_grounds/capacity_total",
+    "note": ""
+  },
+  {
+    "key": "refuge_with_school_grounds_closed",
+    "value": 5,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge_with_school_grounds/excluded_by_reason/closed",
+    "note": ""
+  },
+  {
+    "key": "refuge_with_school_grounds_duplicate_of",
+    "value": 12,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge_with_school_grounds/excluded_by_reason/duplicate_of",
+    "note": ""
+  },
+  {
+    "key": "refuge_with_school_grounds_registry_records",
+    "value": 301,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge_with_school_grounds",
+    "note": "可用處數加上各排除原因的筆數。"
+  },
+  {
+    "key": "refuge_with_school_grounds_sites",
+    "value": 278,
+    "unit": "處",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge_with_school_grounds/usable_sites",
+    "note": ""
+  },
+  {
+    "key": "refuge_with_school_grounds_sites_before_w2",
+    "value": 257,
+    "unit": "處",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge_with_school_grounds/usable_sites",
+    "note": "扣除人工審核採用的 W2 座標數。"
+  },
+  {
+    "key": "refuge_with_school_grounds_unlocated",
+    "value": 6,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/refuge_with_school_grounds/excluded_by_reason/unlocated",
+    "note": ""
+  },
+  {
+    "key": "registered_population",
+    "value": 2418066,
+    "unit": "人",
+    "source_file": "docs/population-check.json",
+    "source_path": "/registered_population",
+    "note": ""
+  },
+  {
+    "key": "reviewed_added_capacity",
+    "value": 36163,
+    "unit": "人",
+    "source_file": "data/public/catalog.json",
+    "source_path": "/",
+    "note": "加總 reviewed-coordinates.json 中 decision=adopted 的名冊 ID 容量。"
+  },
+  {
+    "key": "reviewed_adopted",
+    "value": 21,
+    "unit": "筆",
+    "source_file": "data/public/reviewed-coordinates.json",
+    "source_path": "/summary/adopted",
+    "note": ""
+  },
+  {
+    "key": "reviewed_not_adopted",
+    "value": 2,
+    "unit": "筆",
+    "source_file": "data/public/reviewed-coordinates.json",
+    "source_path": "/summary/not_adopted",
+    "note": ""
+  },
+  {
+    "key": "reviewed_total",
+    "value": 23,
+    "unit": "處",
+    "source_file": "data/public/reviewed-coordinates.json",
+    "source_path": "/sites",
+    "note": "全部人工審核紀錄。"
+  },
+  {
+    "key": "sa106_0038_capacity",
+    "value": 7418,
+    "unit": "人",
+    "source_file": "data/public/catalog.json",
+    "source_path": "/22605/capacity",
+    "note": "和平實驗國小名冊列。"
+  },
+  {
+    "key": "sa106_0038_daan_share",
+    "value": 0.6048597521200261,
+    "unit": "比例",
+    "source_file": "docs/w4-daan-experiment.json",
+    "source_path": "/shelters/capacity_total",
+    "note": "以兩版的容量差除以完整版本的總容量。"
+  },
+  {
+    "key": "senior_share",
+    "value": 0.24950146108501586,
+    "unit": "比例",
+    "source_file": "docs/population-check.json",
+    "source_path": "/population_65_plus",
+    "note": "除以同檔 /registered_population。"
+  },
+  {
+    "key": "share_65_plus_max",
+    "value": 0.36516854,
+    "unit": "比例",
+    "source_file": "data/public/population/villages-2026-10.csv",
+    "source_path": "boundary_code=6300300008/share_65_plus",
+    "note": "大安區昌隆里。"
+  },
+  {
+    "key": "share_65_plus_min",
+    "value": 0.15252357,
+    "unit": "比例",
+    "source_file": "data/public/population/villages-2026-10.csv",
+    "source_path": "boundary_code=6300500022/share_65_plus",
+    "note": "中正區建國里。"
+  },
+  {
+    "key": "shelter_capacity",
+    "value": 60672,
+    "unit": "人",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/shelter/capacity_total",
+    "note": ""
+  },
+  {
+    "key": "shelter_capacity_share",
+    "value": 0.025091126544933017,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/sites/shelter/capacity_total",
+    "note": "除以 population-check.json 的全市戶籍人口。"
+  },
+  {
+    "key": "shelter_closed",
+    "value": 5,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/shelter/excluded_by_reason/closed",
+    "note": ""
+  },
+  {
+    "key": "shelter_registry_records",
+    "value": 265,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/shelter",
+    "note": "可用處數加上各排除原因的筆數。"
+  },
+  {
+    "key": "shelter_sites",
+    "value": 255,
+    "unit": "處",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/shelter/usable_sites",
+    "note": ""
+  },
+  {
+    "key": "shelter_unlocated",
+    "value": 5,
+    "unit": "筆",
+    "source_file": "docs/population-check.json",
+    "source_path": "/scenarios/shelter/excluded_by_reason/unlocated",
+    "note": ""
+  },
+  {
+    "key": "statistical_area_populated",
+    "value": 7522,
+    "unit": "區",
+    "source_file": "data/public/population/origins-2026-10.json",
+    "source_path": "/statistical_areas/join/areas",
+    "note": "減去同層 areas_without_people。"
+  },
+  {
+    "key": "statistical_area_population",
+    "value": 2490646,
+    "unit": "人",
+    "source_file": "data/public/population/origins-2026-10.json",
+    "source_path": "/statistical_areas/population_total",
+    "note": ""
+  },
+  {
+    "key": "statistical_areas_areas",
+    "value": 7672,
+    "unit": "區",
+    "source_file": "data/public/population/origins-2026-10.json",
+    "source_path": "/statistical_areas/join/areas",
+    "note": ""
+  },
+  {
+    "key": "statistical_areas_areas_without_people",
+    "value": 150,
+    "unit": "區",
+    "source_file": "data/public/population/origins-2026-10.json",
+    "source_path": "/statistical_areas/join/areas_without_people",
+    "note": ""
+  },
+  {
+    "key": "statistical_areas_node_nearby",
+    "value": 574,
+    "unit": "區",
+    "source_file": "data/public/population/origins-2026-10.json",
+    "source_path": "/statistical_areas/join/node_nearby",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_slow_15_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/38/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_slow_15_sites_full",
+    "value": 19,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/38/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_slow_15_unplaced",
+    "value": 205497,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/38/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_slow_15_unplaced_share",
+    "value": 0.8498,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/38/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_slow_30_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/39/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_slow_30_sites_full",
+    "value": 26,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/39/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_slow_30_unplaced",
+    "value": 163304,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/39/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_slow_30_unplaced_share",
+    "value": 0.6753,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/39/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_walking_15_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/36/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_walking_15_sites_full",
+    "value": 26,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/36/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_walking_15_unplaced",
+    "value": 175774,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/36/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_walking_15_unplaced_share",
+    "value": 0.7269,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/36/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_walking_30_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/37/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_walking_30_sites_full",
+    "value": 36,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/37/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_walking_30_unplaced",
+    "value": 112763,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/37/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_10_100_walking_30_unplaced_share",
+    "value": 0.4663,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/37/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_slow_15_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/42/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_slow_15_sites_full",
+    "value": 26,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/42/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_slow_15_unplaced",
+    "value": 663515,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/42/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_slow_15_unplaced_share",
+    "value": 0.9147,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/42/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_slow_30_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/43/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_slow_30_sites_full",
+    "value": 37,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/43/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_slow_30_unplaced",
+    "value": 583502,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/43/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_slow_30_unplaced_share",
+    "value": 0.8044,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/43/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_walking_15_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/40/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_walking_15_sites_full",
+    "value": 34,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/40/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_walking_15_unplaced",
+    "value": 603211,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/40/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_walking_15_unplaced_share",
+    "value": 0.8315,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/40/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_walking_30_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/41/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_walking_30_sites_full",
+    "value": 39,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/41/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_walking_30_unplaced",
+    "value": 571459,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/41/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_30_100_walking_30_unplaced_share",
+    "value": 0.7878,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/41/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_slow_15_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/46/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_slow_15_sites_full",
+    "value": 30,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/46/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_slow_15_unplaced",
+    "value": 1130686,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/46/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_slow_15_unplaced_share",
+    "value": 0.9352,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/46/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_slow_30_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/47/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_slow_30_sites_full",
+    "value": 39,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/47/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_slow_30_unplaced",
+    "value": 1055072,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/47/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_slow_30_unplaced_share",
+    "value": 0.8727,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/47/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_walking_15_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/44/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_walking_15_sites_full",
+    "value": 37,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/44/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_walking_15_unplaced",
+    "value": 1059178,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/44/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_walking_15_unplaced_share",
+    "value": 0.8761,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/44/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_walking_30_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/45/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_walking_30_sites_full",
+    "value": 39,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/45/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_walking_30_unplaced",
+    "value": 1055072,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/45/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_refuge_50_100_walking_30_unplaced_share",
+    "value": 0.8727,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/45/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_seeds",
+    "value": 20,
+    "unit": "組",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/seeds_for_partial_opening",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_slow_15_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/2/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_slow_15_sites_full",
+    "value": 235,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/2/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_slow_15_unplaced",
+    "value": 200428,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/2/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_slow_15_unplaced_share",
+    "value": 0.8289,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/2/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_slow_30_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/3/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_slow_30_sites_full",
+    "value": 249,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/3/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_slow_30_unplaced",
+    "value": 185185,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/3/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_slow_30_unplaced_share",
+    "value": 0.7658,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/3/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_walking_15_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/0/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_walking_15_sites_full",
+    "value": 246,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/0/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_walking_15_unplaced",
+    "value": 190502,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/0/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_walking_15_unplaced_share",
+    "value": 0.7878,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/0/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_walking_30_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/1/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_walking_30_sites_full",
+    "value": 255,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/1/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_walking_30_unplaced",
+    "value": 181135,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/1/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_100_walking_30_unplaced_share",
+    "value": 0.7491,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/1/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_15_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/10/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_15_sites_full",
+    "value": 119.1,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/10/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_15_unplaced",
+    "value": 220763,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/10/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_15_unplaced_share",
+    "value": 0.913,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/10/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_15_unplaced_share_max",
+    "value": 0.9221,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/10/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_15_unplaced_share_min",
+    "value": 0.9021,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/10/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_30_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/11/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_30_sites_full",
+    "value": 126.2,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/11/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_30_unplaced",
+    "value": 213107,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/11/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_30_unplaced_share",
+    "value": 0.8813,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/11/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_30_unplaced_share_max",
+    "value": 0.918,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/11/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_slow_30_unplaced_share_min",
+    "value": 0.8455,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/11/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_15_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/8/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_15_sites_full",
+    "value": 123.7,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/8/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_15_unplaced",
+    "value": 215547,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/8/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_15_unplaced_share",
+    "value": 0.8914,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/8/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_15_unplaced_share_max",
+    "value": 0.9186,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/8/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_15_unplaced_share_min",
+    "value": 0.865,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/8/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_30_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/9/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_30_sites_full",
+    "value": 128,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/9/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_30_unplaced",
+    "value": 212000,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/9/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_30_unplaced_share",
+    "value": 0.8767,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/9/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_30_unplaced_share_max",
+    "value": 0.9169,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/9/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_50_walking_30_unplaced_share_min",
+    "value": 0.8332,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/9/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_15_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/6/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_15_sites_full",
+    "value": 165.2,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/6/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_15_unplaced",
+    "value": 212717,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/6/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_15_unplaced_share",
+    "value": 0.8797,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/6/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_15_unplaced_share_max",
+    "value": 0.8849,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/6/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_15_unplaced_share_min",
+    "value": 0.8687,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/6/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_30_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/7/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_30_sites_full",
+    "value": 174.8,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/7/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_30_unplaced",
+    "value": 202756,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/7/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_30_unplaced_share",
+    "value": 0.8385,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/7/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_30_unplaced_share_max",
+    "value": 0.8761,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/7/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_slow_30_unplaced_share_min",
+    "value": 0.8097,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/7/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_15_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/4/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_15_sites_full",
+    "value": 172.2,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/4/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_15_unplaced",
+    "value": 205998,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/4/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_15_unplaced_share",
+    "value": 0.8519,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/4/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_15_unplaced_share_max",
+    "value": 0.8761,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/4/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_15_unplaced_share_min",
+    "value": 0.8304,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/4/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_30_demand",
+    "value": 241807,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/5/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_30_sites_full",
+    "value": 178,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/5/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_30_unplaced",
+    "value": 200942,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/5/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_30_unplaced_share",
+    "value": 0.831,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/5/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_30_unplaced_share_max",
+    "value": 0.876,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/5/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_10_70_walking_30_unplaced_share_min",
+    "value": 0.8006,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/5/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_slow_15_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/14/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_slow_15_sites_full",
+    "value": 243,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/14/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_slow_15_unplaced",
+    "value": 677626,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/14/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_slow_15_unplaced_share",
+    "value": 0.9341,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/14/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_slow_30_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/15/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_slow_30_sites_full",
+    "value": 253,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/15/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_slow_30_unplaced",
+    "value": 664875,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/15/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_slow_30_unplaced_share",
+    "value": 0.9165,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/15/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_walking_15_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/12/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_walking_15_sites_full",
+    "value": 250,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/12/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_walking_15_unplaced",
+    "value": 666002,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/12/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_walking_15_unplaced_share",
+    "value": 0.9181,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/12/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_walking_30_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/13/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_walking_30_sites_full",
+    "value": 255,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/13/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_walking_30_unplaced",
+    "value": 664748,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/13/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_100_walking_30_unplaced_share",
+    "value": 0.9164,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/13/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_15_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/22/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_15_sites_full",
+    "value": 122.4,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/22/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_15_unplaced",
+    "value": 701317,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/22/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_15_unplaced_share",
+    "value": 0.9668,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/22/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_15_unplaced_share_max",
+    "value": 0.9739,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/22/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_15_unplaced_share_min",
+    "value": 0.9593,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/22/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_30_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/23/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_30_sites_full",
+    "value": 127.2,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/23/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_30_unplaced",
+    "value": 695665,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/23/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_30_unplaced_share",
+    "value": 0.959,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/23/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_30_unplaced_share_max",
+    "value": 0.9724,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/23/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_slow_30_unplaced_share_min",
+    "value": 0.9444,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/23/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_15_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/20/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_15_sites_full",
+    "value": 126.2,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/20/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_15_unplaced",
+    "value": 696021,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/20/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_15_unplaced_share",
+    "value": 0.9595,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/20/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_15_unplaced_share_max",
+    "value": 0.9728,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/20/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_15_unplaced_share_min",
+    "value": 0.9455,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/20/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_30_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/21/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_30_sites_full",
+    "value": 128,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/21/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_30_unplaced",
+    "value": 695613,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/21/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_30_unplaced_share",
+    "value": 0.9589,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/21/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_30_unplaced_share_max",
+    "value": 0.9723,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/21/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_50_walking_30_unplaced_share_min",
+    "value": 0.9444,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/21/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_15_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/18/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_15_sites_full",
+    "value": 170.4,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/18/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_15_unplaced",
+    "value": 692238,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/18/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_15_unplaced_share",
+    "value": 0.9543,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/18/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_15_unplaced_share_max",
+    "value": 0.9594,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/18/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_15_unplaced_share_min",
+    "value": 0.9476,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/18/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_30_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/19/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_30_sites_full",
+    "value": 176.7,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/19/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_30_unplaced",
+    "value": 684639,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/19/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_30_unplaced_share",
+    "value": 0.9438,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/19/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_30_unplaced_share_max",
+    "value": 0.9587,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/19/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_slow_30_unplaced_share_min",
+    "value": 0.9336,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/19/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_15_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/16/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_15_sites_full",
+    "value": 175.5,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/16/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_15_unplaced",
+    "value": 685187,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/16/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_15_unplaced_share",
+    "value": 0.9445,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/16/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_15_unplaced_share_max",
+    "value": 0.9587,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/16/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_15_unplaced_share_min",
+    "value": 0.9339,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/16/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_30_demand",
+    "value": 725420,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/17/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_30_sites_full",
+    "value": 178,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/17/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_30_unplaced",
+    "value": 684555,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/17/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_30_unplaced_share",
+    "value": 0.9437,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/17/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_30_unplaced_share_max",
+    "value": 0.9587,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/17/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_30_70_walking_30_unplaced_share_min",
+    "value": 0.9335,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/17/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_slow_15_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/26/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_slow_15_sites_full",
+    "value": 244,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/26/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_slow_15_unplaced",
+    "value": 1156214,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/26/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_slow_15_unplaced_share",
+    "value": 0.9563,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/26/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_slow_30_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/27/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_slow_30_sites_full",
+    "value": 254,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/27/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_slow_30_unplaced",
+    "value": 1148387,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/27/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_slow_30_unplaced_share",
+    "value": 0.9498,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/27/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_walking_15_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/24/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_walking_15_sites_full",
+    "value": 252,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/24/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_walking_15_unplaced",
+    "value": 1148767,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/24/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_walking_15_unplaced_share",
+    "value": 0.9502,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/24/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_walking_30_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/25/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_walking_30_sites_full",
+    "value": 255,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/25/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_walking_30_unplaced",
+    "value": 1148361,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/25/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_100_walking_30_unplaced_share",
+    "value": 0.9498,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/25/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_15_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/34/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_15_sites_full",
+    "value": 122.5,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/34/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_15_unplaced",
+    "value": 1182346,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/34/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_15_unplaced_share",
+    "value": 0.9779,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/34/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_15_unplaced_share_max",
+    "value": 0.9842,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/34/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_15_unplaced_share_min",
+    "value": 0.9715,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/34/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_30_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/35/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_30_sites_full",
+    "value": 127.5,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/35/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_30_unplaced",
+    "value": 1179238,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/35/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_30_unplaced_share",
+    "value": 0.9754,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/35/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_30_unplaced_share_max",
+    "value": 0.9834,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/35/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_slow_30_unplaced_share_min",
+    "value": 0.9667,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/35/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_15_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/32/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_15_sites_full",
+    "value": 126.5,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/32/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_15_unplaced",
+    "value": 1179397,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/32/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_15_unplaced_share",
+    "value": 0.9755,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/32/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_15_unplaced_share_max",
+    "value": 0.9837,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/32/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_15_unplaced_share_min",
+    "value": 0.9667,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/32/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_30_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/33/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_30_sites_full",
+    "value": 128,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/33/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_30_unplaced",
+    "value": 1179226,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/33/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_30_unplaced_share",
+    "value": 0.9754,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/33/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_30_unplaced_share_max",
+    "value": 0.9834,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/33/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_50_walking_30_unplaced_share_min",
+    "value": 0.9666,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/33/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_15_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/30/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_15_sites_full",
+    "value": 170.6,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/30/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_15_unplaced",
+    "value": 1172553,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/30/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_15_unplaced_share",
+    "value": 0.9698,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/30/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_15_unplaced_share_max",
+    "value": 0.9756,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/30/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_15_unplaced_share_min",
+    "value": 0.9645,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/30/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_30_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/31/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_30_sites_full",
+    "value": 177.3,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/31/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_30_unplaced",
+    "value": 1168186,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/31/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_30_unplaced_share",
+    "value": 0.9662,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/31/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_30_unplaced_share_max",
+    "value": 0.9752,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/31/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_slow_30_unplaced_share_min",
+    "value": 0.9601,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/31/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_15_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/28/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_15_sites_full",
+    "value": 176,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/28/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_15_unplaced",
+    "value": 1168433,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/28/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_15_unplaced_share",
+    "value": 0.9664,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/28/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_15_unplaced_share_max",
+    "value": 0.9752,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/28/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_15_unplaced_share_min",
+    "value": 0.9601,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/28/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_30_demand",
+    "value": 1209033,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/29/demand",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_30_sites_full",
+    "value": 178,
+    "unit": "處",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/29/sites_full",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_30_unplaced",
+    "value": 1168168,
+    "unit": "人",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/29/unplaced",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_30_unplaced_share",
+    "value": 0.9662,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/29/unplaced_share",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_30_unplaced_share_max",
+    "value": 0.9752,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/29/unplaced_share_max",
+    "note": ""
+  },
+  {
+    "key": "supply_shelter_50_70_walking_30_unplaced_share_min",
+    "value": 0.9601,
+    "unit": "比例",
+    "source_file": "docs/w3-supply.json",
+    "source_path": "/results/29/unplaced_share_min",
+    "note": ""
+  },
+  {
+    "key": "unlocated_earthquake_records",
+    "value": 10,
+    "unit": "筆",
+    "source_file": "data/public/sources.json",
+    "source_path": "/earthquake_records",
+    "note": "減去 /located_earthquake_records。"
+  },
+  {
+    "key": "villages",
+    "value": 456,
+    "unit": "里",
+    "source_file": "docs/population-check.json",
+    "source_path": "/villages",
+    "note": ""
+  }
+]

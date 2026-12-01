@@ -29,7 +29,7 @@ from app.access import (
     summarise,
 )
 from app.osm_graph import WalkingGraph
-from app.population import POPULATION_DIR, STAT_MONTH
+from app.population import STAT_MONTH
 from app.scenarios import SLOW_WALKING_SPEED_MPS, WALKING_SPEED_MPS, destinations
 
 DESTINATION_SETS = {
@@ -82,18 +82,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--villages-csv', type=Path, required=True)
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
 
-    graph = WalkingGraph.load(root / 'data/public/walking-graph.json.gz')
+    graph = WalkingGraph.load(args.input_root / 'data/public/walking-graph.json.gz')
     reverse = reverse_adjacency(graph)
-    catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
-    osm_parks = json.loads((root / OSM_PARKS_FILE).read_text(encoding='utf-8'))
+    catalog = json.loads((args.input_root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    osm_parks = json.loads((args.input_root / OSM_PARKS_FILE).read_text(encoding='utf-8'))
     origins = {
-        k: json.loads((POPULATION_DIR / f).read_text(encoding='utf-8'))
+        k: json.loads((args.input_root / 'data/public/population' / f).read_text(encoding='utf-8'))
         for k, f in ORIGIN_FILES.items()
     }
     daytime = json.loads(
-        (POPULATION_DIR / f'daytime-mrt-{STAT_MONTH}.json').read_text(encoding='utf-8')
+        (args.input_root / 'data/public/population' / f'daytime-mrt-{STAT_MONTH}.json').read_text(
+            encoding='utf-8'
+        )
     )
     day_pop = {
         r['boundary_code']: r['daytime_sensitivity_population_500'] for r in daytime['villages']

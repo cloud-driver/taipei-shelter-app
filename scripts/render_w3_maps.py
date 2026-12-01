@@ -31,7 +31,7 @@ from render_w2_maps import (
     scale_and_north,
 )
 
-from app.population import polygons, read_boundaries
+from app.population import STAT_MONTH, polygons, read_boundaries
 from app.scenarios import destinations
 
 BREAKS = (5, 10, 15, 20, 30, 45)
@@ -247,15 +247,20 @@ def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--output-dir', type=Path, default=root / 'docs/figures')
+    parser.add_argument('--input-root', type=Path, default=root)
     args = parser.parse_args()
-    features = read_boundaries()
+    features = read_boundaries(
+        args.input_root / f'data/public/population/villages-{STAT_MONTH}.geojson'
+    )
     frame = Frame(features)
-    with (root / 'docs/w3-access-villages.csv').open(encoding='utf-8-sig', newline='') as f:
+    with (args.input_root / 'docs/w3-access-villages.csv').open(
+        encoding='utf-8-sig', newline=''
+    ) as f:
         table = {r['boundary_code']: r for r in csv.DictReader(f)}
-    report = json.loads((root / 'docs/w3-access.json').read_text(encoding='utf-8'))
-    catalog = json.loads((root / 'data/public/catalog.json').read_text(encoding='utf-8'))
+    report = json.loads((args.input_root / 'docs/w3-access.json').read_text(encoding='utf-8'))
+    catalog = json.loads((args.input_root / 'data/public/catalog.json').read_text(encoding='utf-8'))
     osm_parks = json.loads(
-        (root / 'data/public/osm-park-destinations.json').read_text(encoding='utf-8')
+        (args.input_root / 'data/public/osm-park-destinations.json').read_text(encoding='utf-8')
     )
     for name, (prefix, set_key, schools, title) in CASES.items():
         result = next(
@@ -269,9 +274,11 @@ def main():
         (args.output_dir / name).write_text(svg, encoding='utf-8')
         print(args.output_dir / name)
 
-    with (root / 'docs/w3-supply-villages.csv').open(encoding='utf-8-sig', newline='') as f:
+    with (args.input_root / 'docs/w3-supply-villages.csv').open(
+        encoding='utf-8-sig', newline=''
+    ) as f:
         supply_table = {r['boundary_code']: r for r in csv.DictReader(f)}
-    supply = json.loads((root / 'docs/w3-supply.json').read_text(encoding='utf-8'))
+    supply = json.loads((args.input_root / 'docs/w3-supply.json').read_text(encoding='utf-8'))
     for name, (scenario, title) in SUPPLY_CASES.items():
         result = next(
             r
