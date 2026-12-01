@@ -27,6 +27,8 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# 專案不是套件（tool.uv package = false）；讓 `pytest` 與 `python -m pytest` 都能匯入 app/。
+pythonpath = ["."]
 addopts = "-q"
 
 [tool.ruff]
