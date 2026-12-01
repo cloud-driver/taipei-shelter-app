@@ -145,6 +145,8 @@ def test_worker_retry_deadline_and_safe_logging(app_db, google, clock, caplog):
 
     sample = Path(__file__).parent / 'fixtures' / 'cwa' / 'E-A0016-001.json'
     record = json.loads(sample.read_text())['records']['Earthquake'][0]
+    # Whole seconds like CWA OriginTime; isoformat rounds microseconds and could land after now.
+    clock.now = float(int(clock.now))
     record['EarthquakeInfo']['OriginTime'] = datetime.fromtimestamp(clock(), UTC).isoformat()
     record['Web'] = None
     inject_record(db, record, clock)
