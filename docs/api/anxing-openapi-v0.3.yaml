@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: 安行 ANXING App API
-  version: 0.3.0
+  version: 0.3.1
   description: 臺北市 App 整合契約，涵蓋地震報告同步、演練與真實事件導航、離線資料包與避難卡。業務規則與驗收見 ANXING-API-v0.3.md。
 servers:
 - url: /api/v1
@@ -38,7 +38,7 @@ paths:
                 $ref: '#/components/schemas/Health'
               example:
                 status: ready
-                api_version: 0.3.0
+                api_version: 0.3.1
           headers:
             Cache-Control:
               schema:
@@ -1369,6 +1369,79 @@ paths:
         - GRAPH_VERSION_MISMATCH
         '422':
         - OUTSIDE_TAIPEI
+  /road-segments/{edge_id}:
+    get:
+      tags:
+      - 路況
+      operationId: getRoadSegment
+      summary: 依路段 ID 取得名稱與幾何
+      description: OSM 路段 ID 以 osm-w 開頭，不會是 nearby。FastAPI 須先宣告 /road-segments/nearby，再宣告 /road-segments/{edge_id}。
+      responses:
+        '200':
+          description: 步行路段資料
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoadSegmentDetail'
+              example:
+                graph_version: osm-demo-20270111
+                edge_id: sample-edge-01
+                name: 演練步道
+                length_m: 75.0
+                geometry:
+                  type: LineString
+                  coordinates:
+                  - - 121.5354
+                    - 25.0422
+                  - - 121.5348
+                    - 25.0426
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403AccountDisabled'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '409':
+          $ref: '#/components/responses/HTTP409'
+        '422':
+          $ref: '#/components/responses/HTTP422'
+      parameters:
+      - name: edge_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9._:-]+$
+          minLength: 1
+          maxLength: 120
+        description: OSM 路段 ID。
+      - name: event_id
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: 目前演練事件 ID。
+      - name: graph_version
+        in: query
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9._:-]+$
+          minLength: 1
+          maxLength: 120
+        description: 事件固定的路網版本。
+      x-error-codes:
+        '401':
+        - AUTH_REQUIRED
+        - SESSION_EXPIRED
+        '403':
+        - ACCOUNT_DISABLED
+        '404':
+        - NOT_FOUND
+        '409':
+        - EVENT_NOT_ACTIVE
+        - GRAPH_VERSION_MISMATCH
   /road-reports:
     post:
       tags:
@@ -3739,6 +3812,36 @@ components:
           items:
             $ref: '#/components/schemas/RoadSegment'
           maxItems: 10
+    RoadSegmentDetail:
+      type: object
+      additionalProperties: false
+      required:
+      - graph_version
+      - edge_id
+      - name
+      - length_m
+      - geometry
+      properties:
+        graph_version:
+          type: string
+          pattern: ^[A-Za-z0-9._:-]+$
+          minLength: 1
+          maxLength: 120
+        edge_id:
+          type: string
+          pattern: ^[A-Za-z0-9._:-]+$
+          minLength: 1
+          maxLength: 120
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        length_m:
+          type: number
+          minimum: 0
+          description: 路段長度（公尺），四捨五入至小數點後一位。
+        geometry:
+          $ref: '#/components/schemas/LineString'
     RoadReportInput:
       type: object
       additionalProperties: false

@@ -89,6 +89,12 @@ def _edge_geometry(graph, edge):
     return graph.geometry([edge['id']], [edge['a']])
 
 
+def _edge_name(graph, edge):
+    if edge['name'] and edge['name'] != edge.get('highway'):
+        return graph.route_steps([edge['id']], [edge['a']])[0]['name'][:200]
+    return '未命名道路'
+
+
 def _project(lat, lon, geometry):
     lon_scale = METRES_PER_DEGREE * math.cos(math.radians(lat))
     best = (math.inf, None)
@@ -141,13 +147,10 @@ class EdgeIndex:
         items = []
         for distance, edge_id, location, geometry in sorted(hits)[:limit]:
             edge = self.graph.edges[edge_id]
-            name = '未命名道路'
-            if edge['name'] and edge['name'] != edge.get('highway'):
-                name = self.graph.route_steps([edge_id], [edge['a']])[0]['name']
             items.append(
                 {
                     'edge_id': edge_id,
-                    'name': name[:200],
+                    'name': _edge_name(self.graph, edge),
                     'distance_m': round(distance, 1),
                     'matched_location': location,
                     'geometry': {'type': 'LineString', 'coordinates': geometry},
@@ -426,6 +429,23 @@ def make_router(db, repository, current, clock, in_taipei):
             if index is None:
                 index = EdgeIndex(graph)
         return {'graph_version': graph_version, 'items': index.nearby(lat, lon, limit)}
+
+    @router.get('/road-segments/{edge_id}', dependencies=[Depends(current)])
+    def road_segment(
+        edge_id: RoadID, event_id: uuid.UUID, graph_version: Annotated[RoadID, Query()]
+    ):
+        with closing(db.connect()) as conn:
+            _, graph = _active_graph(conn, repository, str(event_id), graph_version, clock())
+        edge = graph.edges.get(edge_id)
+        if edge is None or not edge_allowed(edge, WALKING):
+            raise ApiError(404, '找不到路段。')
+        return {
+            'graph_version': graph_version,
+            'edge_id': edge_id,
+            'name': _edge_name(graph, edge),
+            'length_m': round(edge['length'], 1),
+            'geometry': {'type': 'LineString', 'coordinates': _edge_geometry(graph, edge)},
+        }
 
     @router.post('/road-reports', status_code=201)
     async def create_report(body: RoadReportInput, request: Request, session=Depends(current)):

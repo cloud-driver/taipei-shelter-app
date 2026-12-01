@@ -9,8 +9,10 @@ import pytest
 import test_v1_navigation as navigation
 from test_v1_navigation import END, START, assert_error, make_drill, post_route, sign_in
 
+from app import v1_road
 from app.api_v1 import utc_iso
 from app.cli import prune
+from app.models import Needs
 from app.v1_auth import grant_admin
 from app.v1_navigation import POLICY, create_tables
 
@@ -181,6 +183,52 @@ def test_road_query_errors(road, clock):
     )
     clock[0] -= 1
     assert_error(api.get(NEARBY, params=params, headers=headers), 409, 'EVENT_NOT_ACTIVE')
+
+
+@pytest.mark.parametrize(('edge_id', 'length'), [('a', 45), ('c', 110)])
+def test_road_segment_detail_contract_matches_nearby(road, edge_id, length):
+    api, query, headers, _, _ = road
+    response = api.get(f'{PREFIX}/road-segments/{edge_id}', params=query, headers=headers)
+    assert response.status_code == 200, response.text
+    segment = response.json()
+    assert_schema_fields(segment, 'RoadSegmentDetail')
+    assert_schema_fields(segment['geometry'], 'LineString')
+    assert segment['graph_version'] == query['graph_version']
+    assert segment['edge_id'] == edge_id
+    assert isinstance(segment['length_m'], (float, int)) and segment['length_m'] == length
+    assert 1 <= len(segment['name']) <= 200
+    geometry = segment['geometry']
+    assert geometry['type'] == 'LineString'
+    assert len(geometry['coordinates']) >= 2
+    for lon, lat in geometry['coordinates']:
+        assert -180 <= lon <= 180 and -90 <= lat <= 90
+
+    # nearby 必須先匹配固定路徑，才能回傳候選。
+    nearby = api.get(NEARBY, params={**query, **ORIGIN}, headers=headers)
+    assert nearby.status_code == 200, nearby.text
+    candidate = next(item for item in nearby.json()['items'] if item['edge_id'] == edge_id)
+    assert segment['name'] == candidate['name']
+    assert segment['geometry'] == candidate['geometry']
+
+
+def test_road_segment_detail_rejects_unknown_or_non_walkable_edges(road, monkeypatch):
+    api, query, headers, _, _ = road
+    prefix = f'{PREFIX}/road-segments'
+    assert_error(api.get(f'{prefix}/unknown', params=query, headers=headers), 404, 'NOT_FOUND')
+    # OSM 匯入前已排除不可步行的道路。用禁止樓梯的條件測試路段資格檢查。
+    monkeypatch.setattr(v1_road, 'WALKING', Needs(can_stairs=False))
+    assert_error(api.get(f'{prefix}/b', params=query, headers=headers), 404, 'NOT_FOUND')
+
+
+def test_road_segment_detail_requires_login_active_event_and_matching_graph(road, clock):
+    api, query, headers, _, _ = road
+    path = f'{PREFIX}/road-segments/a'
+    assert_error(api.get(path, params=query), 401, 'AUTH_REQUIRED')
+    assert_error(api.get(path, headers=headers), 422, 'VALIDATION_ERROR')
+    mismatch = {**query, 'graph_version': 'stale-version'}
+    assert_error(api.get(path, params=mismatch, headers=headers), 409, 'GRAPH_VERSION_MISMATCH')
+    clock[0] -= 1
+    assert_error(api.get(path, params=query, headers=headers), 409, 'EVENT_NOT_ACTIVE')
 
 
 def test_create_report_replay_dedupe_and_owner(road, nav):

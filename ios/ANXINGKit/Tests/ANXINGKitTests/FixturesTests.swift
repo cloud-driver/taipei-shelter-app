@@ -22,7 +22,7 @@ func changedFixture(_ name: String, _ change: (inout [String: Any]) -> Void) thr
 @Test func decodesAuthenticationAndHealthFixtures() throws {
     let health = try model(Health.self, "health")
     #expect(health.status == .known(.ready))
-    #expect(health.apiVersion == "0.3.0")
+    #expect(health.apiVersion == "0.3.1")
 
     let first = try model(Session.self, "session")
     let refreshed = try model(Session.self, "refreshed-session")

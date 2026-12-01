@@ -171,6 +171,14 @@ public actor APIClient {
         return try await decode(RoadSegments.self, authorized(request))
     }
 
+    public func roadSegment(
+        edgeID: String, eventID: UUID, graphVersion: String
+    ) async throws -> RoadSegmentDetail {
+        let query = roadQuery(eventID: eventID, graphVersion: graphVersion)
+        let request = try request(["road-segments", edgeID], query: query)
+        return try await decode(RoadSegmentDetail.self, authorized(request))
+    }
+
     public func createRoadReport(_ input: RoadReportInput) async throws -> RoadReport {
         try await createRoadReport(RoadReportOperation(input))
     }

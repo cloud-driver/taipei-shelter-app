@@ -6155,6 +6155,75 @@
           }
         }
       }
+    },
+    "路段名稱": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Road segment name"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên đoạn đường"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama segmen jalan"
+          }
+        }
+      }
+    },
+    "路段位置無法顯示": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot display the road segment location"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể hiển thị vị trí đoạn đường"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi segmen jalan tidak dapat ditampilkan"
+          }
+        }
+      }
+    },
+    "正在載入路段": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading road segment"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tải đoạn đường"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memuat segmen jalan"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

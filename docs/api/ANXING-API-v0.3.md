@@ -1,9 +1,16 @@
 # 安行 ANXING｜App 與後端 API 串接文件
 
-**v0.3.0 · 開發契約 · 2026-11-30**  
+**v0.3.1 · 開發契約 · 2026-12-01**
+
 涵蓋中央氣象署地震報告、臺北市手機端避難演練與真實地震後的分流、離線資料包與避難卡，供 App、後端與測試人員開發和驗收。現有 GitHub 版本提供 OSM 算路與合成路網演練原型。本文為新版介面契約，範例中的地震、ID、路段及場所狀態均為演練資料。
 
 [OpenAPI 3.1 規格](anxing-openapi-v0.3.yaml)可匯入 Swagger Editor 或支援 OpenAPI 3.1 的工具，讓 App 使用範例回應先做畫面與流程。App 與後端以 v0.3 一起聯調，`/api/v1` 為 HTTP 路徑版本。
+
+## v0.3.1 變更摘要（2026-12-01）
+
+| 問題 | v0.3.1 的改動 |
+|---|---|
+| 管理員審核路況時只拿到 `edge_id`，無法在地圖上看到位置。 | 新增 `GET /road-segments/{edge_id}`，既有 schema 與欄位不變。 |
 
 ## v0.3 變更摘要（2026-11-30）
 
@@ -34,7 +41,7 @@
 | 已到達 | `POST /check-ins` → `GET /check-ins/{check_in_id}` → `PUT /check-ins/{check_in_id}/crowd-rating` | GPS 判斷或手動報到。推播和 App 內入口都可開啟同一評分頁。 |
 | 離開或查人數 | `GET /me/presence`、`PUT /check-ins/{check_in_id}/departure`、`GET /shelters/{shelter_id}/occupancy` | 恢復本人在場畫面，記錄離場並查詢在場 App 帳號數與評分。 |
 | 發現路況 | `GET /road-segments/nearby` → `POST /road-reports` | 點選路段，選「封閉」或「擁擠」。送出後顯示待審核。 |
-| 管理端確認災情 | `GET /admin/road-reports` → `PATCH /admin/road-reports/{report_id}` | 確認、駁回或解除。確認後由後端更新路況與受影響的路線，並排入通知。 |
+| 管理端確認災情 | `GET /admin/road-reports` → `GET /road-segments/{edge_id}` → `PATCH /admin/road-reports/{report_id}` | 確認、駁回或解除。確認後由後端更新路況與受影響的路線，並排入通知。 |
 
 ## 共通約定
 
@@ -126,6 +133,8 @@ GPS 報到請求範例
 ## 第四人｜道路災情與即時改道
 
 App 可把 GPS 樣本的 `lat`、`lon` 帶入附近路段查詢，讓使用者從候選的 OSM 路段選定回報對象。回傳含路段投影點 `matched_location`、距離與幾何。App 也可從地圖點選或使用本人路線的 `steps[].edge_ids`。送出時後端以 `graph_version` 和 `edge_id` 驗證路段，若有 `gps_fix` 則檢查觀測時間、準確度、臺北市範圍，並檢查定位點距所選路段不超過 **60 公尺**。路網版本不符時，App 重新取事件並清除舊選擇。
+
+App 與管理端可用 `GET /road-segments/{edge_id}` 依 ID 取得路段名稱與幾何，用來在地圖上標示回報位置。
 
 可回報封閉 `closure` 或擁擠 `congestion`。擁擠需帶 `congestion_level`（1–5），封閉省略該欄位。回報觀測時間可比伺服器快最多 60 秒，最早為送出前 24 小時。相同帳號對同一事件、路段與類型在 5 分鐘內重送未駁回、未解除、未逾期的回報時，回傳既有紀錄。
 
@@ -990,6 +999,47 @@ GPS 半徑、擁擠門檻、評分期限、輪詢週期、道路權重和氣象�
 
 **422** `OUTSIDE_TAIPEI`
 
+#### `GET /road-segments/{edge_id}` · 依路段 ID 取得名稱與幾何
+
+權限 **已登入**
+
+請求範例 `GET /road-segments/sample-edge-01?event_id=5666f19d-0527-40c6-a120-7f717ed34666&graph_version=osm-demo-20270111`
+
+| 查詢參數 | 必填 | 說明 |
+|---|---|---|
+| `event_id` | 是 | 目前演練事件 ID。 |
+| `graph_version` | 是 | 事件固定的路網版本。 |
+
+**200** `RoadSegmentDetail`。以下欄位皆必填，不接受額外欄位。`length_m` 為大於或等於零的公尺數，四捨五入至小數點後一位。`geometry` 為 GeoJSON `LineString`。
+
+```json
+{
+  "graph_version": "osm-demo-20270111",
+  "edge_id": "sample-edge-01",
+  "name": "演練步道",
+  "length_m": 75.0,
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        121.5354,
+        25.0422
+      ],
+      [
+        121.5348,
+        25.0426
+      ]
+    ]
+  }
+}
+```
+
+**404** `NOT_FOUND`（路網中沒有該路段，或該路段不可步行）
+
+**409** `EVENT_NOT_ACTIVE`、`GRAPH_VERSION_MISMATCH`
+
+OSM 路段 ID 以 `osm-w` 開頭，因此不會是 `nearby`。FastAPI 須先宣告 `/road-segments/nearby`，再宣告 `/road-segments/{edge_id}`。
+
 #### `POST /road-reports` · 回報道路封閉或擁擠
 
 封閉與擁擠均須審核。擁擠須送 1–5 級，可附 GPS fix 由後端核對選定路段。短時間重複送出回傳既有回報。
@@ -1653,6 +1703,6 @@ GPS 半徑、擁擠門檻、評分期限、輪詢週期、道路權重和氣象�
 ```json
 {
   "status": "ready",
-  "api_version": "0.3.0"
+  "api_version": "0.3.1"
 }
 ```

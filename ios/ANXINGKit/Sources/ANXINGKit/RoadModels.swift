@@ -34,6 +34,22 @@ public struct RoadSegments: Codable, Sendable {
     }
 }
 
+public struct RoadSegmentDetail: Codable, Sendable {
+    public let graphVersion: String
+    public let edgeID: String
+    public let name: String
+    public let lengthM: Double
+    public let geometry: LineString
+
+    enum CodingKeys: String, CodingKey {
+        case graphVersion = "graph_version"
+        case edgeID = "edge_id"
+        case name
+        case lengthM = "length_m"
+        case geometry
+    }
+}
+
 public struct GPSFix: Codable, Sendable {
     public let location: Coordinates
     public let accuracyM: Double

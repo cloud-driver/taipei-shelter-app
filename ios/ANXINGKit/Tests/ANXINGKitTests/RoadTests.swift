@@ -47,6 +47,41 @@ import Testing
     #expect(traffic.routingRevision == 13)
 }
 
+@Test func decodesAndRequestsRoadSegmentDetail() async throws {
+    let expected = try model(RoadSegmentDetail.self, "road-segment-detail")
+    let nearby = try model(RoadSegments.self, "road-segments")
+    let candidate = try #require(nearby.items.first)
+    #expect(expected.graphVersion == nearby.graphVersion)
+    #expect(expected.edgeID == candidate.edgeID)
+    #expect(expected.name == candidate.name)
+    #expect(expected.lengthM == 75)
+    #expect(expected.geometry.type == .known(.lineString))
+    #expect(expected.geometry.coordinates == candidate.geometry.coordinates)
+
+    let report = try model(RoadReport.self, "road-report")
+    let session = try model(Session.self, "session")
+    let script = ReplySequence([StubReply(200, try fixture("road-segment-detail"))])
+    let stub = try StubClient(store: InMemoryTokenStore(session)) { await script.respond(to: $0) }
+    defer { stub.close() }
+
+    let detail = try await stub.client.roadSegment(
+        edgeID: expected.edgeID, eventID: report.eventID, graphVersion: expected.graphVersion
+    )
+    #expect(detail.edgeID == expected.edgeID)
+    #expect(detail.name == expected.name)
+    #expect(detail.geometry.coordinates == expected.geometry.coordinates)
+    let requests = await script.requests
+    #expect(requests.count == 1)
+    let request = try #require(requests.first)
+    #expect(request.method == "GET")
+    #expect(request.path == "/api/v1/road-segments/\(expected.edgeID)")
+    #expect(request.authorization == "Bearer \(session.accessToken)")
+    #expect(request.query == [
+        URLQueryItem(name: "event_id", value: report.eventID.uuidString.lowercased()),
+        URLQueryItem(name: "graph_version", value: expected.graphVersion),
+    ])
+}
+
 @Test func sendsRoadQueriesBearerAndOptimisticReviewInput() async throws {
     let script = ReplySequence([
         StubReply(200, try fixture("road-segments")),

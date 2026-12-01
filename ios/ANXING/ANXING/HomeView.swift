@@ -6,6 +6,7 @@ struct HomeView: View {
     @State private var user: User?
     @State private var event: HomeEvent?
     @State private var isLoading = false
+    @State private var roadSegments = RoadSegmentCache()
 
     var body: some View {
         List {
@@ -26,7 +27,9 @@ struct HomeView: View {
                         }
                         if user?.role == .known(.admin) {
                             NavigationLink("審核路況") {
-                                AdminRoadReportsView(client: client, eventID: active.eventID)
+                                AdminRoadReportsView(
+                                    client: client, eventID: active.eventID, segments: roadSegments
+                                )
                             }
                         }
                     }
@@ -34,7 +37,10 @@ struct HomeView: View {
                 if model.offline.isReady {
                     Section {
                         NavigationLink("我的回報") {
-                            MyRoadReportsView(client: client, offline: model.offline)
+                            MyRoadReportsView(
+                                client: client, offline: model.offline, segments: roadSegments,
+                                activeEvent: event?.activeEvent
+                            )
                         }
                     }
                 }
@@ -91,6 +97,11 @@ struct HomeView: View {
 private enum HomeEvent {
     case inactive
     case active(Event, shelters: [Shelter]?)
+
+    var activeEvent: Event? {
+        if case let .active(event, _) = self { return event }
+        return nil
+    }
 }
 
 private struct HomeSections<MapLink: View>: View {

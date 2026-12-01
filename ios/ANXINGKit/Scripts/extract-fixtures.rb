@@ -36,6 +36,7 @@ fixtures = {
   'evacuation-card-input' => request.call('/evacuation-cards'),
   'evacuation-card' => response.call('/evacuation-cards', 'post', '200'),
   'road-segments' => response.call('/road-segments/nearby', 'get', '200'),
+  'road-segment-detail' => response.call('/road-segments/{edge_id}', 'get', '200'),
   'road-report-input' => request.call('/road-reports'),
   'road-report' => response.call('/road-reports', 'post', '201'),
   'road-traffic' => response.call('/road-segments/{edge_id}/traffic', 'get', '200'),
