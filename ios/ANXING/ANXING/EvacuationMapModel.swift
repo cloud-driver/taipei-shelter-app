@@ -92,6 +92,11 @@ final class EvacuationMapModel {
         }
     }
 
+    func refreshRoadEvent() async {
+        guard let session = activeSession, !isLoading else { return }
+        await loadNavigation(in: session, reloadEvent: true)
+    }
+
     func observe() async {
         guard let client, !Task.isCancelled else { return }
         let session = UUID()

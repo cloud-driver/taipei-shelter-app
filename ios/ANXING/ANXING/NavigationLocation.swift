@@ -58,6 +58,28 @@ final class NavigationLocation: NSObject, CLLocationManagerDelegate {
     }
 
     func origin(maxAccuracyM: Int, maxAgeSeconds: Int) async throws -> Coordinates {
+        let fix = try await sample()
+        guard fix.horizontalAccuracy >= 0, fix.horizontalAccuracy <= Double(maxAccuracyM)
+        else { throw Issue.inaccurate }
+        guard Date().timeIntervalSince(fix.timestamp) <= Double(maxAgeSeconds)
+        else { throw Issue.tooOld }
+        return fix.coordinates
+    }
+
+    func roadFix(policy: Policy) async throws -> GPSFix {
+        if authorization == .notDetermined {
+            requestPermission()
+            throw Issue.waitingForPermission
+        }
+        let fix = try await sample()
+        let gps = GPSFix(location: fix.coordinates, accuracyM: fix.horizontalAccuracy, observedAt: fix.timestamp)
+        guard gps.accuracyM > 0, gps.accuracyM <= Double(policy.gpsMaxAccuracyM)
+        else { throw Issue.inaccurate }
+        guard gps.isUsable(policy: policy) else { throw Issue.tooOld }
+        return gps
+    }
+
+    private func sample() async throws -> Fix {
         guard isAuthorized, pending == nil else { throw Issue.unavailable }
         let manager = CLLocationManager()
         let id = ObjectIdentifier(manager)
@@ -73,13 +95,9 @@ final class NavigationLocation: NSObject, CLLocationManagerDelegate {
             Task { @MainActor [weak self] in self?.finish(id, with: .failure(CancellationError())) }
         }
         try Task.checkCancellation()
-        guard fix.horizontalAccuracy >= 0, fix.horizontalAccuracy <= Double(maxAccuracyM)
-        else { throw Issue.inaccurate }
-        guard Date().timeIntervalSince(fix.timestamp) <= Double(maxAgeSeconds)
-        else { throw Issue.tooOld }
         guard (-90...90).contains(fix.coordinates.lat), (-180...180).contains(fix.coordinates.lon)
         else { throw Issue.unavailable }
-        return fix.coordinates
+        return fix
     }
 
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
@@ -120,5 +138,13 @@ final class NavigationLocation: NSObject, CLLocationManagerDelegate {
         pending.manager.delegate = nil
         pending.manager.stopUpdatingLocation()
         pending.continuation.resume(with: result)
+    }
+}
+
+extension GPSFix {
+    func isUsable(policy: Policy, now: Date = .now) -> Bool {
+        let age = now.timeIntervalSince(observedAt)
+        return accuracyM > 0 && accuracyM <= Double(policy.gpsMaxAccuracyM)
+            && age >= -60 && age <= Double(policy.gpsMaxAgeSeconds)
     }
 }

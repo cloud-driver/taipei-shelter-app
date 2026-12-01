@@ -1,0 +1,18 @@
+{
+  "event_id": "5666f19d-0527-40c6-a120-7f717ed34666",
+  "graph_version": "osm-demo-20270111",
+  "edge_id": "sample-edge-01",
+  "status": "congested",
+  "confirmed_closure_count": 0,
+  "congestion_counts": {
+    "level_1": 0,
+    "level_2": 0,
+    "level_3": 0,
+    "level_4": 1,
+    "level_5": 1
+  },
+  "effective_congestion_level": 5,
+  "weight_multiplier": 2.5,
+  "routing_revision": 13,
+  "as_of": "2027-01-11T02:04:00Z"
+}

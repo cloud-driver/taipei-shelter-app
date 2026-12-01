@@ -16,13 +16,25 @@ struct HomeView: View {
                     Section {
                         NavigationLink("開啟地圖") {
                             if model.canUseOnlineFeatures {
-                                EvacuationMapView(client: client, event: active) {
+                                EvacuationMapView(client: client, event: active, offline: model.offline) {
                                     event = .inactive
                                     model.report(nil, from: client)
                                 }
                             } else {
                                 Text("需要網路與登入").padding()
                             }
+                        }
+                        if user?.role == .known(.admin) {
+                            NavigationLink("審核路況") {
+                                AdminRoadReportsView(client: client, eventID: active.eventID)
+                            }
+                        }
+                    }
+                }
+                if model.offline.isReady {
+                    Section {
+                        NavigationLink("我的回報") {
+                            MyRoadReportsView(client: client, offline: model.offline)
                         }
                     }
                 }

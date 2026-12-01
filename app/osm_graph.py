@@ -345,14 +345,19 @@ class WalkingGraph:
         max_distance=30000,
         *,
         stop_at_first_target=False,
+        multipliers=None,
+        prune_by_actual_distance=False,
     ):
-        """With early stopping, settle all destinations tied at the first target distance."""
+        """回傳最短通行成本與前驅，並保留同距離的目的地供呼叫端排序。"""
         blocked = blocked or set()
         dist = {origin: 0}
+        actual = {origin: 0} if multipliers else None
+        max_multiplier = max(1, max(multipliers.values())) if multipliers else 1
         prev = {}
         queue = [(0, origin)]
         pending = set(targets) if targets is not None else None
-        nearest_distance = None
+        target_cutoff = None
+        best_actual = math.inf
         while queue:
             d, u = heapq.heappop(queue)
             if d != dist[u]:
@@ -361,22 +366,36 @@ class WalkingGraph:
                 break
             if pending is not None:
                 if stop_at_first_target and u in pending:
-                    nearest_distance = max_distance = d
+                    target_cutoff = max_distance = d
+                if prune_by_actual_distance and actual is not None and u in pending:
+                    best_actual = min(best_actual, actual[u])
+                    # 成本最多是實際距離的 max_multiplier 倍。保留邊界附近的浮點誤差。
+                    target_cutoff = min(max_distance, max_multiplier * best_actual * (1 + 1e-12))
+                    max_distance = target_cutoff
                 pending.discard(u)
                 if not pending:
                     break
             for v, e in self.adjacency[u]:
                 if e['id'] in blocked or not edge_allowed(e, needs):
                     continue
-                nd = d + e['length']
-                if nd < dist.get(v, float('inf')) and nd <= max_distance:
+                length = e['length']
+                nd = d + (length * multipliers.get(e['id'], 1) if multipliers else length)
+                known = dist.get(v, math.inf)
+                if nd > max_distance or nd > known:
+                    continue
+                if actual is not None:
+                    actual_distance = actual[u] + length
+                    if nd == known and actual_distance >= actual[v]:
+                        continue
+                    actual[v] = actual_distance
+                if nd < known:
                     dist[v] = nd
-                    prev[v] = (u, e['id'])
                     heapq.heappush(queue, (nd, v))
-        if nearest_distance is not None:
-            dist = {
-                node: distance for node, distance in dist.items() if distance <= nearest_distance
-            }
+                elif actual is None:
+                    continue
+                prev[v] = (u, e['id'])
+        if target_cutoff is not None:
+            dist = {node: distance for node, distance in dist.items() if distance <= target_cutoff}
             prev = {node: edge for node, edge in prev.items() if node in dist}
         return dist, prev
 

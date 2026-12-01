@@ -5,6 +5,7 @@ enum AppIssue: Error {
     case googlePresentationUnavailable
     case invalidServerURL
     case sessionBusy
+    case roadAccountUnavailable
 }
 
 struct DisplayError {
@@ -29,6 +30,8 @@ struct DisplayError {
             case "NO_ROUTE": String(localized: "找不到可步行到達的場所")
             case "DESTINATION_UNAVAILABLE": String(localized: "此場所目前無法導航")
             case "EVENT_NOT_ACTIVE": String(localized: "原事件已結束，請確認目前的事件。")
+            case "GPS_EDGE_MISMATCH": String(localized: "定位點離選定的路段太遠，請重新選擇路段。")
+            case "GPS_FIX_INVALID": String(localized: "定位樣本已過期或精確度不足，請重新定位。")
             case "ROUTING_STATE_CHANGED", "GRAPH_VERSION_MISMATCH":
                 String(localized: "導航資料已更新，請再試一次")
             default: apiError.message
@@ -41,6 +44,8 @@ struct DisplayError {
                 message = String(localized: "請輸入 HTTPS 網址，或使用 HTTP 的 127.0.0.1／localhost。")
             case AppIssue.sessionBusy:
                 message = String(localized: "請等目前的登入操作結束再試。")
+            case AppIssue.roadAccountUnavailable:
+                message = String(localized: "無法讀取本機回報帳號，請重新登入。")
             case is GoogleSignInError:
                 message = String(localized: "Google 登入未完成，請再試一次。")
             case let network as URLError:

@@ -306,16 +306,21 @@ def make_current_session(db, clock=time.time):
     return current
 
 
+def make_admin_dependency(current):
+    def admin(session=Depends(current)):
+        if session['role'] != 'admin':
+            raise ApiError(403, '需要管理員權限', code='FORBIDDEN')
+        return session
+
+    return admin
+
+
 def make_router(db, verifier: GoogleVerifier | None, cursors, clock=time.time):
     """``verifier`` is None when no Google client ID is configured: sign-in answers 503."""
     create_tables(db)
     router = APIRouter(prefix=PREFIX, tags=['帳號'])
     current = make_current_session(db, clock)
-
-    def admin(session=Depends(current)):
-        if session['role'] != 'admin':
-            raise ApiError(403, '需要管理員權限', code='FORBIDDEN')
-        return session
+    admin = make_admin_dependency(current)
 
     @router.post('/auth/google')
     def google_login(body: GoogleLogin, request: Request):

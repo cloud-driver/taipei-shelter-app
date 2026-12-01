@@ -2029,6 +2029,33 @@
 | `session_id` | TEXT | — | 原工作階段 ID。 |
 | `retired_at` | REAL | Unix 秒 | 輪換或遷移時間。 |
 
+### `sqlite:v1_road_reports`
+
+- 產生程式：`app/v1_road.py`。
+- 保存演練路況及審核紀錄。以事件與路段統計確認後仍有效的回報。GPS 樣本只供當次驗證。
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `report_id` | TEXT | UUID | 回報主鍵。 |
+| `event_id` | TEXT | UUID | 所屬演練事件。 |
+| `user_id` | TEXT | UUID | 回報帳號。 |
+| `graph_version` | TEXT | — | 回報使用的演練路網版本。 |
+| `edge_id` | TEXT | — | 該版本的 OSM 路段 ID。 |
+| `kind` | TEXT | — | `closure` 封閉或 `congestion` 擁擠。 |
+| `congestion_level` | INTEGER／NULL | 級 | 擁擠等級，封閉回報為空值。 |
+| `status` | TEXT | — | 待審核、已確認、已駁回、已解除或已逾期。 |
+| `observed_at` | REAL | epoch 秒 | 使用者觀測時間。 |
+| `created_at` | REAL | epoch 秒 | 伺服器收件時間。 |
+| `confirmed_at` | REAL／NULL | epoch 秒 | 管理員確認時間。 |
+| `expires_at` | REAL／NULL | epoch 秒 | 已確認擁擠的到期時間。 |
+| `version` | INTEGER | — | 審核與逾期更新的版本號。 |
+| `note` | TEXT／NULL | — | 使用者附註，演練結束滿 24 小時後由 prune 清除。 |
+| `review_reason` | TEXT／NULL | — | 最近一次人工審核的理由。 |
+| `reviewed_by` | TEXT／NULL | UUID | 最近一次人工審核的管理員帳號。 |
+| `reviewed_at` | REAL／NULL | epoch 秒 | 最近一次人工審核的時間。 |
+
 ### `sqlite:v1_routes`
 
 - 用途：本人的步行路線與保存期限。
@@ -2049,6 +2076,7 @@
 | `created_at` | REAL | Unix 秒 | 建立時間。 |
 | `valid_until` | REAL | Unix 秒 | 路線有效期限。 |
 | `payload` | TEXT | — | 吸附到步行路網的幾何、步驟及 API 路線資料的 JSON 文字，清除後為空。 |
+| `reroute_reason` | TEXT／NULL | — | 路線首次被標為需要改道的原因。 |
 
 ### `sqlite:v1_sessions`
 

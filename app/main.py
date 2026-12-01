@@ -82,6 +82,7 @@ from .v1_auth import GoogleVerifier, make_current_session
 from .v1_auth import make_router as make_auth_router
 from .v1_navigation import make_router as make_navigation_router
 from .v1_offline import make_router as make_offline_router
+from .v1_road import make_router as make_road_router
 
 ROOT = Path(__file__).resolve().parent.parent
 logger = logging.getLogger('anxing')
@@ -1018,6 +1019,7 @@ def create_app(
     app.include_router(make_auth_router(db, google_verifier, app.state.cursors, clock))
     current = make_current_session(db, clock)
     app.include_router(make_navigation_router(db, public_repository, current, clock, in_taipei))
+    app.include_router(make_road_router(db, public_repository, current, clock, in_taipei))
     app.include_router(make_offline_router(public_repository, current, in_taipei, rate_attempt))
     app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
     return app

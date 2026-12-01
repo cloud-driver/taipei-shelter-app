@@ -1,0 +1,27 @@
+{
+  "graph_version": "osm-demo-20270111",
+  "items": [
+    {
+      "edge_id": "sample-edge-01",
+      "name": "演練步道",
+      "distance_m": 0,
+      "matched_location": {
+        "lat": 25.0422,
+        "lon": 121.5354
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.5354,
+            25.0422
+          ],
+          [
+            121.5348,
+            25.0426
+          ]
+        ]
+      }
+    }
+  ]
+}

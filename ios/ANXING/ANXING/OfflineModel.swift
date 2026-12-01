@@ -169,6 +169,24 @@ final class OfflineModel {
         try await reloadCards(account: account, identity: expected)
     }
 
+    func roadReportIDs() async throws -> [UUID] {
+        guard let account, isReady else { throw AppIssue.roadAccountUnavailable }
+        let expected = identity
+        let ids = try await store.roadReportIDs(account: account)
+        guard identity == expected else { throw APIClientError.authenticationChanged }
+        return ids
+    }
+
+    func submitRoadReport(_ operation: RoadReportOperation, using client: APIClient) async throws -> RoadReport {
+        guard let account, isReady else { throw AppIssue.roadAccountUnavailable }
+        let expected = identity
+        let report = try await client.createRoadReport(operation)
+        guard identity == expected else { throw APIClientError.authenticationChanged }
+        try await store.saveRoadReportID(report.id, account: account)
+        guard identity == expected else { throw APIClientError.authenticationChanged }
+        return report
+    }
+
     private func reloadCards(account: OfflineStore.Account, identity expected: UUID) async throws {
         let result = try await store.listCards(account: account)
         guard identity == expected else { return }

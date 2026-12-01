@@ -394,7 +394,10 @@ def test_create_route_schema_and_only_snapped_origin_is_stored(nav, clock, capsy
                 'has_stairs': True,
             },
         ],
-        'warnings': ['場所座標不是入口，導航終點為附近路網節點。', '路線不含震後道路受損資訊。'],
+        'warnings': [
+            '場所座標不是入口，導航終點為附近路網節點。',
+            '路線已避開管理員確認的封閉路段；路況來自使用者回報，未經官方查證。',
+        ],
         'attribution': '© OpenStreetMap contributors · ODbL 1.0',
         'created_at': '2027-01-11T04:30:00Z',
         'valid_until': END,

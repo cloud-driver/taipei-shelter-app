@@ -47,6 +47,17 @@ public struct RouteOperation: Sendable {
     }
 }
 
+/// 代表一次路況回報。重送時沿用相同的內容及 key。
+public struct RoadReportOperation: Sendable {
+    public let idempotencyKey: UUID
+    fileprivate let body: Data
+
+    public init(_ input: RoadReportInput) throws {
+        idempotencyKey = UUID()
+        body = try ANXINGJSON.encoder().encode(input)
+    }
+}
+
 public actor APIClient {
     private let baseURL: URL
     private let urlSession: URLSession
@@ -147,6 +158,66 @@ public actor APIClient {
         try await decode(
             Route.self, authorized(request(["routes", routeID.uuidString.lowercased()]))
         )
+    }
+
+    public func nearbyRoadSegments(
+        eventID: UUID, graphVersion: String, location: Coordinates, limit: Int? = nil
+    ) async throws -> RoadSegments {
+        var query = roadQuery(eventID: eventID, graphVersion: graphVersion)
+        query.append(URLQueryItem(name: "lat", value: String(location.lat)))
+        query.append(URLQueryItem(name: "lon", value: String(location.lon)))
+        if let limit { query.append(URLQueryItem(name: "limit", value: String(limit))) }
+        let request = try request(["road-segments", "nearby"], query: query)
+        return try await decode(RoadSegments.self, authorized(request))
+    }
+
+    public func createRoadReport(_ input: RoadReportInput) async throws -> RoadReport {
+        try await createRoadReport(RoadReportOperation(input))
+    }
+
+    public func createRoadReport(_ operation: RoadReportOperation) async throws -> RoadReport {
+        var request = try request(["road-reports"], method: "POST", body: operation.body)
+        request.setValue(operation.idempotencyKey.uuidString.lowercased(), forHTTPHeaderField: "Idempotency-Key")
+        return try await decode(RoadReport.self, authorized(request))
+    }
+
+    public func roadReport(_ reportID: UUID) async throws -> RoadReport {
+        let request = try request(["road-reports", reportID.uuidString.lowercased()])
+        return try await decode(RoadReport.self, authorized(request))
+    }
+
+    public func roadTraffic(
+        eventID: UUID, graphVersion: String, edgeID: String
+    ) async throws -> RoadTraffic {
+        let query = roadQuery(eventID: eventID, graphVersion: graphVersion)
+        let request = try request(["road-segments", edgeID, "traffic"], query: query)
+        return try await decode(RoadTraffic.self, authorized(request))
+    }
+
+    public func adminRoadReports(
+        eventID: UUID, status: RoadReportStatus? = nil, limit: Int? = nil, cursor: String? = nil
+    ) async throws -> AdminRoadReportPage {
+        var query = [URLQueryItem(name: "event_id", value: eventID.uuidString.lowercased())]
+        if let status { query.append(URLQueryItem(name: "status", value: status.rawValue)) }
+        if let limit { query.append(URLQueryItem(name: "limit", value: String(limit))) }
+        if let cursor { query.append(URLQueryItem(name: "cursor", value: cursor)) }
+        let request = try request(["admin", "road-reports"], query: query)
+        return try await decode(AdminRoadReportPage.self, authorized(request))
+    }
+
+    public func reviewRoadReport(_ reportID: UUID, _ input: RoadReviewInput) async throws -> AdminRoadReport {
+        let body = try ANXINGJSON.encoder().encode(input)
+        let request = try request(
+            ["admin", "road-reports", reportID.uuidString.lowercased()], method: "PATCH", body: body
+        )
+        return try await decode(AdminRoadReport.self, authorized(request))
+    }
+
+    private func roadQuery(eventID: UUID, graphVersion: String) -> [URLQueryItem] {
+        [
+            URLQueryItem(name: "event_id", value: eventID.uuidString.lowercased()),
+            URLQueryItem(name: "graph_version", value: graphVersion),
+        ]
     }
 
     public func offlineBundle(etag: String? = nil) async throws -> OfflineBundleResult {

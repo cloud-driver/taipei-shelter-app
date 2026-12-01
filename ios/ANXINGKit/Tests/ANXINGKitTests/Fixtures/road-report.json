@@ -1,0 +1,13 @@
+{
+  "report_id": "550b0195-d3e1-4726-adda-dbb38c5fa7a1",
+  "event_id": "5666f19d-0527-40c6-a120-7f717ed34666",
+  "graph_version": "osm-demo-20270111",
+  "edge_id": "sample-edge-01",
+  "kind": "closure",
+  "congestion_level": null,
+  "status": "pending",
+  "observed_at": "2027-01-11T02:04:00Z",
+  "created_at": "2027-01-11T02:04:00Z",
+  "version": 1,
+  "expires_at": null
+}

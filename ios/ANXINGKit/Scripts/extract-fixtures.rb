@@ -9,8 +9,8 @@ response = lambda do |path, method, status|
   paths.fetch(path).fetch(method).fetch('responses').fetch(status)
        .fetch('content').fetch('application/json').fetch('example')
 end
-request = lambda do |path|
-  paths.fetch(path).fetch('post').fetch('requestBody')
+request = lambda do |path, method = 'post'|
+  paths.fetch(path).fetch(method).fetch('requestBody')
        .fetch('content').fetch('application/json').fetch('example')
 end
 error = lambda do |status|
@@ -35,6 +35,13 @@ fixtures = {
   'offline-bundle' => response.call('/offline-bundle', 'get', '200'),
   'evacuation-card-input' => request.call('/evacuation-cards'),
   'evacuation-card' => response.call('/evacuation-cards', 'post', '200'),
+  'road-segments' => response.call('/road-segments/nearby', 'get', '200'),
+  'road-report-input' => request.call('/road-reports'),
+  'road-report' => response.call('/road-reports', 'post', '201'),
+  'road-traffic' => response.call('/road-segments/{edge_id}/traffic', 'get', '200'),
+  'admin-road-report-page' => response.call('/admin/road-reports', 'get', '200'),
+  'admin-road-report' => response.call('/admin/road-reports/{report_id}', 'patch', '200'),
+  'road-review-input' => request.call('/admin/road-reports/{report_id}', 'patch'),
   'unauthorized' => error.call('401'),
   'not-found' => error.call('404'),
 }

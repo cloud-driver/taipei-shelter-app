@@ -17,17 +17,21 @@ struct EvacuationMapView: View {
     @State private var mapSelection: String?
     @State private var sheetSelection: Selection?
     @State private var controlsHeight: CGFloat?
+    @State private var road = RoadReportDraft()
 
     private let onEventInactive: () -> Void
+    private let roadContext: (client: APIClient, offline: OfflineModel)?
 
-    init(client: APIClient, event: Event, onEventInactive: @escaping () -> Void) {
+    init(client: APIClient, event: Event, offline: OfflineModel, onEventInactive: @escaping () -> Void) {
         _model = State(initialValue: EvacuationMapModel(client: client, event: event))
+        roadContext = (client, offline)
         self.onEventInactive = onEventInactive
     }
 
     #if DEBUG
     fileprivate init(preview model: EvacuationMapModel) {
         _model = State(initialValue: model)
+        roadContext = nil
         onEventInactive = {}
     }
     #endif
@@ -80,12 +84,19 @@ struct EvacuationMapView: View {
             if model.state.route == nil { fit(locations) }
         }
         .onChange(of: model.state.route?.routeID, initial: true) { _, _ in
+            guard road.point == nil else { return }
             if !routePoints.isEmpty {
                 fit(routePoints + [model.state.origin].compactMap { $0 })
             } else if model.state.route == nil {
                 fit(shelterLocations)
             }
         }
+        .onChange(of: model.event.eventID) { _, _ in road.eventChanged() }
+        .onChange(of: model.event.graphVersion) { _, _ in road.eventChanged() }
+        .onChange(of: road.point) { _, point in
+            if let point { fit([point]) }
+        }
+        .onDisappear { road.close() }
     }
 
     private var map: some View {
@@ -111,7 +122,7 @@ struct EvacuationMapView: View {
             if let route = model.state.route, let destination = routePoints.last, routePoints.count >= 2 {
                 MapPolyline(coordinates: routePoints.map(\.mapCoordinate))
                     .stroke(
-                        route.status == .known(.rerouteRequired) ? Color.gray : .blue,
+                        route.status == .known(.rerouteRequired) ? Color.gray.opacity(0.7) : .blue,
                         style: StrokeStyle(
                             lineWidth: 5, lineCap: .round, lineJoin: .round,
                             dash: route.status == .known(.rerouteRequired) ? [7, 6] : []
@@ -128,6 +139,20 @@ struct EvacuationMapView: View {
                         systemImage: "figure.walk", coordinate: origin.mapCoordinate
                     )
                     .tint(.indigo)
+                }
+            }
+            if let point = road.point {
+                Marker(
+                    String(localized: "回報位置"), systemImage: "exclamationmark.bubble",
+                    coordinate: point.mapCoordinate
+                )
+                .tint(.orange)
+            }
+            ForEach(road.segments, id: \.edgeID) { segment in
+                if let points = try? segment.geometry.points, points.count >= 2 {
+                    let isSelected = road.selectedEdgeID == segment.edgeID
+                    MapPolyline(coordinates: points.map(\.mapCoordinate))
+                        .stroke(isSelected ? Color.orange : .purple.opacity(0.75), lineWidth: isSelected ? 7 : 4)
                 }
             }
         }
@@ -159,7 +184,8 @@ struct EvacuationMapView: View {
                     model.navigate(replan: true)
                 }
             }
-            if let error = model.state.error {
+            if let error = model.state.error,
+               !RoutePanel.showsRoadNoRoute(route: model.state.route, error: error) {
                 ErrorMessageView(failure: DisplayError(error))
             }
             if let error = model.catalogError {
@@ -171,6 +197,29 @@ struct EvacuationMapView: View {
             } else if model.isBusy, model.state.activity != .rerouting {
                 ProgressView("正在規劃路線")
             }
+            if road.isOpen {
+                RoadReportControls(draft: road) {
+                    findRoads {
+                        let fix = try await model.location.roadFix(policy: model.event.policy)
+                        return (fix.location, fix)
+                    }
+                } submit: {
+                    guard let (client, offline) = roadContext else { return }
+                    road.submit(event: model.event) { operation in
+                        try await offline.submitRoadReport(operation, using: client)
+                    } refreshEvent: {
+                        await model.refreshRoadEvent()
+                    }
+                }
+            } else if let (_, offline) = roadContext, offline.isReady,
+                      !model.shouldDismiss, model.event.endsAt.map({ $0 > .now }) ?? true {
+                Button {
+                    road.open()
+                } label: {
+                    Label("回報路況", systemImage: "exclamationmark.bubble")
+                }
+                .buttonStyle(.bordered)
+            }
             if let locationMessage = model.locationMessage {
                 Text(locationMessage).font(.subheadline)
             }
@@ -179,7 +228,7 @@ struct EvacuationMapView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
             }
-            if model.isDrill {
+            if model.isDrill && !road.isOpen {
                 if model.manualOrigin == nil || (model.state.error as? APIError)?.code == "OUTSIDE_TAIPEI" {
                     Text("長按地圖可選擇演練起點").font(.subheadline).foregroundStyle(.secondary)
                 }
@@ -195,7 +244,7 @@ struct EvacuationMapView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .disabled(!model.canNavigate)
+            .disabled(!model.canNavigate || road.isOpen)
 
             Toggle("顯示不可導航場所", isOn: $showUnavailable)
             if showUnavailable, !unmappedShelters.isEmpty {
@@ -272,13 +321,25 @@ struct EvacuationMapView: View {
         LongPressGesture()
             .sequenced(before: DragGesture(minimumDistance: 0))
             .onEnded { value in
-                guard model.isDrill,
+                guard (model.isDrill || road.isOpen),
                       case .second(true, let touch?) = value,
                       let coordinate = reader.convert(touch.startLocation, from: .local),
                       CLLocationCoordinate2DIsValid(coordinate)
                 else { return }
-                model.setManualOrigin(Coordinates(lat: coordinate.latitude, lon: coordinate.longitude))
+                let point = Coordinates(lat: coordinate.latitude, lon: coordinate.longitude)
+                if road.isOpen {
+                    findRoads { (point, nil) }
+                } else {
+                    model.setManualOrigin(point)
+                }
             }
+    }
+
+    private func findRoads(_ source: @escaping () async throws -> (Coordinates, GPSFix?)) {
+        guard let (client, _) = roadContext else { return }
+        road.find(event: model.event, client: client, pointSource: source) {
+            await model.refreshRoadEvent()
+        }
     }
 
     private func fit(_ coordinates: [Coordinates]) {

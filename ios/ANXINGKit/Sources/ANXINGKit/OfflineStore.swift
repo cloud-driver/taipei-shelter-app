@@ -142,6 +142,19 @@ public actor OfflineStore {
         try write(cards, to: fileURL("cards.json", account))
     }
 
+    public func roadReportIDs(account: Account) throws -> [UUID] {
+        guard activeAccount == account else { return [] }
+        return try read([UUID].self, at: fileURL("road-reports.json", account)) ?? []
+    }
+
+    public func saveRoadReportID(_ id: UUID, account: Account) throws {
+        try requireActive(account)
+        var ids = try roadReportIDs(account: account)
+        guard !ids.contains(id) else { return }
+        ids.insert(id, at: 0)
+        try write(ids, to: fileURL("road-reports.json", account))
+    }
+
     private func requireActive(_ account: Account) throws {
         guard activeAccount == account else { throw OfflineStoreError.inactiveAccount }
     }

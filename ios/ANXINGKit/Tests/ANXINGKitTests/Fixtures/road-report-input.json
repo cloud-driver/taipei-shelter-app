@@ -1,0 +1,8 @@
+{
+  "event_id": "5666f19d-0527-40c6-a120-7f717ed34666",
+  "graph_version": "osm-demo-20270111",
+  "edge_id": "sample-edge-01",
+  "kind": "closure",
+  "observed_at": "2027-01-11T02:04:00Z",
+  "note": "演練設定的路障"
+}

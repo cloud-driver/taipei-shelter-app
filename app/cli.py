@@ -113,16 +113,22 @@ def _prune_v1_route_data(conn, now):
         row['name']
         for row in conn.execute(
             "SELECT name FROM sqlite_master WHERE type='table' "
-            "AND name IN ('idempotency_keys', 'v1_routes')"
+            "AND name IN ('idempotency_keys', 'v1_routes', 'v1_road_reports')"
         )
     }
     if 'idempotency_keys' in tables:
         conn.execute('DELETE FROM idempotency_keys WHERE expires_at<=?', (now,))
+    cutoff = now - ROUTE_RETENTION_SECONDS
+    events_due = 'SELECT event_id FROM v1_drill_events WHERE ends_at<=?'
+    if 'v1_road_reports' in tables:
+        conn.execute(
+            'UPDATE v1_road_reports SET note=NULL '
+            f'WHERE note IS NOT NULL AND event_id IN ({events_due})',
+            (cutoff,),
+        )
     if 'v1_routes' not in tables:
         return
 
-    cutoff = now - ROUTE_RETENTION_SECONDS
-    events_due = 'SELECT event_id FROM v1_drill_events WHERE ends_at<=?'
     if 'idempotency_keys' in tables:
         conn.execute(
             "DELETE FROM idempotency_keys WHERE path='/api/v1/routes' "

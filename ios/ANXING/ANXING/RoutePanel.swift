@@ -20,7 +20,20 @@ struct RoutePanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(route.shelterName).font(.headline).accessibilityAddTraits(.isHeader)
-            if let name = state.newShelterName {
+            if let roadBanner {
+                VStack(alignment: .leading, spacing: 4) {
+                    Label(roadBanner, systemImage: "arrow.triangle.turn.up.right.diamond")
+                        .font(.subheadline.bold())
+                    Text("依使用者回報，未經官方查證")
+                        .font(.footnote)
+                    TranslationDraftNotice()
+                }
+                .foregroundStyle(.primary)
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.orange.opacity(0.16), in: RoundedRectangle(cornerRadius: 8))
+                .accessibilityElement(children: .combine)
+            } else if let name = state.newShelterName {
                 Label("已改到新場所：\(name)", systemImage: "arrow.triangle.turn.up.right.diamond")
             }
             Label(statusText, systemImage: statusIcon)
@@ -31,9 +44,9 @@ struct RoutePanel: View {
                 )
                 .font(.subheadline)
             }
-            if state.activity == .rerouting {
+            if state.activity == .rerouting && roadBanner == nil {
                 ProgressView("正在重新規劃")
-            } else if route.status != .known(.active) {
+            } else if state.activity == .idle && route.status != .known(.active) {
                 Button("重新規劃", action: replan).disabled(!canNavigate)
             }
 
@@ -74,6 +87,39 @@ struct RoutePanel: View {
         }
         .font(.subheadline)
         .onChange(of: route.routeID) { _, _ in stepsExpanded = false }
+    }
+
+    static func showsRoadNoRoute(route: Route?, error: any Error) -> Bool {
+        guard let route, route.status == .known(.rerouteRequired),
+              isRoadReason(route.rerouteReason) else { return false }
+        return (error as? APIError)?.code == "NO_ROUTE"
+    }
+
+    private static func isRoadReason(_ reason: OpenAPIValue<Route.RerouteReason>?) -> Bool {
+        reason == .known(.roadClosed) || reason == .known(.roadCongested)
+    }
+
+    private var roadBanner: String? {
+        if route.status == .known(.rerouteRequired), Self.isRoadReason(route.rerouteReason) {
+            if let error = state.error, Self.showsRoadNoRoute(route: route, error: error) {
+                return String(localized: "找不到替代路線，請依現場狀況移動")
+            }
+            if state.activity != .idle {
+                return route.rerouteReason == .known(.roadClosed)
+                    ? String(localized: "前方道路已確認封閉，正在重新規劃路線")
+                    : String(localized: "前方道路擁擠，正在重新規劃路線")
+            }
+            return route.rerouteReason == .known(.roadClosed)
+                ? String(localized: "前方道路已確認封閉")
+                : String(localized: "前方道路擁擠")
+        }
+        if route.status == .known(.active), Self.isRoadReason(state.completedRerouteReason) {
+            if let name = state.newShelterName {
+                return String(localized: "已改道，前往 \(name)")
+            }
+            return String(localized: "已改道")
+        }
+        return nil
     }
 
     private var statusText: String {

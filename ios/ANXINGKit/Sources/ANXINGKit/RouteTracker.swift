@@ -21,6 +21,7 @@ public actor RouteTracker {
         public fileprivate(set) var activity: Activity = .idle
         public fileprivate(set) var error: (any Error)?
         public fileprivate(set) var newShelterName: String?
+        public fileprivate(set) var completedRerouteReason: OpenAPIValue<Route.RerouteReason>?
         fileprivate var hasTransportFailure = false
 
         public var connection: Connection {
@@ -122,6 +123,7 @@ public actor RouteTracker {
         state.activity = .planning
         state.error = nil
         state.newShelterName = nil
+        state.completedRerouteReason = nil
         publish()
         work = Task { [weak self] in
             await self?.plan(
@@ -216,6 +218,9 @@ public actor RouteTracker {
             let route = try await makeRoute()
             guard isCurrent(id) else { return }
             state = State(route: route, origin: origin, lastUpdated: now())
+            if previous?.status == .known(.rerouteRequired) {
+                state.completedRerouteReason = previous?.rerouteReason
+            }
             if let previous, previous.shelterID != route.shelterID {
                 state.newShelterName = route.shelterName
             }

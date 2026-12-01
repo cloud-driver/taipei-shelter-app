@@ -268,6 +268,27 @@ func rerouteChoosesDestinationByReason(reason: String) async throws {
     await test.tracker.stop()
 }
 
+@Test(.timeLimit(.minutes(1)), arguments: ["road_closed", "road_congested"])
+func successfulRoadRerouteRecordsReasonEvenWhenTheDestinationStaysTheSame(reason: String) async throws {
+    let gate = PollGate()
+    let replacement = StubReply(201, try changedFixture("created-route") {
+        $0["route_id"] = UUID().uuidString.lowercased()
+    })
+    let test = try TrackingScenario([
+        try routeReply(), try routeReply(status: "reroute_required", reason: reason), replacement,
+    ], autoOrigin: true, sleep: gate.sleep)
+    defer { test.stub.close() }
+    var states = await test.start()
+    let original = try await state(&states) { $0.route != nil }
+    gate.advance()
+    let completed = try await state(&states) { $0.completedRerouteReason != nil }
+    #expect(completed.completedRerouteReason?.rawValue == reason)
+    #expect(completed.route?.routeID != original.route?.routeID)
+    #expect(completed.route?.shelterID == original.route?.shelterID)
+    #expect(completed.newShelterName == nil)
+    await test.tracker.stop()
+}
+
 @Test(.timeLimit(.minutes(1))) func routeNotActiveRereadsOldRouteWithoutReplanningAgain() async throws {
     let gate = PollGate()
     let reroute = try routeReply(status: "reroute_required", reason: "road_closed")

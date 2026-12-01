@@ -81,6 +81,9 @@ def create_tables(db):
             'FOREIGN KEY(event_id, shelter_id) REFERENCES v1_drill_shelters(event_id, shelter_id))'
         )
         conn.execute('CREATE INDEX IF NOT EXISTS v1_route_event ON v1_routes(event_id)')
+        columns = {column['name'] for column in conn.execute('PRAGMA table_info(v1_routes)')}
+        if 'reroute_reason' not in columns:
+            conn.execute('ALTER TABLE v1_routes ADD COLUMN reroute_reason TEXT')
 
 
 def snapshot_versions(repository):
@@ -333,7 +336,7 @@ def _destination_pool(repository, selected, destination_id):
     return [site]
 
 
-def _compute_route(repository, origin, destinations):
+def _compute_route(repository, origin, destinations, blocked=None, multipliers=None):
     graph = repository.graph
     starts = graph.nearest(origin.lat, origin.lon, WALKING, max_distance=150, limit=1)
     if not starts:
@@ -345,13 +348,25 @@ def _compute_route(repository, origin, destinations):
     distances, previous = graph.dijkstra(
         start,
         WALKING,
+        blocked=blocked,
         targets={node for node, _ in targets},
         max_distance=math.inf,
-        stop_at_first_target=True,
+        stop_at_first_target=not multipliers,
+        multipliers=multipliers,
+        prune_by_actual_distance=bool(multipliers),
     )
-    reachable = [
-        (distances[node], site['id'], node, site) for node, site in targets if node in distances
-    ]
+    actual = {}
+    reachable = []
+    for node, site in targets:
+        if node not in distances:
+            continue
+        if node not in actual:
+            if multipliers:
+                _, edges = graph.path(start, node, previous)
+                actual[node] = sum(graph.edges[edge_id]['length'] for edge_id in edges)
+            else:
+                actual[node] = distances[node]
+        reachable.append((actual[node], site['id'], node, site))
     if not reachable:
         raise ApiError(409, '找不到可抵達演練場所的步行路線。', code='NO_ROUTE')
     distance, _, target, site = min(reachable)
@@ -359,10 +374,13 @@ def _compute_route(repository, origin, destinations):
     return site, {
         'shelter_name': site['name'],
         'distance_m': round(distance, 1),
-        'duration_seconds': math.ceil(distance / WALKING.speed),
+        'duration_seconds': math.ceil(distances[target] / WALKING.speed),
         'geometry': {'type': 'LineString', 'coordinates': graph.geometry(edge_ids, node_ids)},
         'steps': _route_steps(graph, edge_ids, node_ids),
-        'warnings': ['場所座標不是入口，導航終點為附近路網節點。', '路線不含震後道路受損資訊。'],
+        'warnings': [
+            '場所座標不是入口，導航終點為附近路網節點。',
+            '路線已避開管理員確認的封閉路段；路況來自使用者回報，未經官方查證。',
+        ],
         'attribution': '© OpenStreetMap contributors · ODbL 1.0',
     }
 
@@ -395,16 +413,15 @@ def _route_body(route, payload, status):
         'event_id': route['event_id'],
         'shelter_id': route['shelter_id'],
         'status': status,
-        'reroute_reason': None,
+        'reroute_reason': route['reroute_reason'],
         'check_in_id': None,
         'created_at': utc_iso(datetime.fromtimestamp(route['created_at'], UTC)),
         'valid_until': utc_iso(datetime.fromtimestamp(route['valid_until'], UTC)),
     }
 
 
-def _prepare_route(conn, repository, user_id, body, clock, in_taipei):
+def _prepare_route(conn, repository, user_id, body, now, in_taipei):
     event_id = str(body.event_id)
-    now = clock()
     event = _event_for_navigation(conn, event_id, now)
     _check_snapshots(repository, event)
     if not in_taipei(body.origin.lat, body.origin.lon):
@@ -414,13 +431,11 @@ def _prepare_route(conn, repository, user_id, body, clock, in_taipei):
         _check_previous_route(previous, event_id, now)
     selected = _selected_shelters(conn, repository, event_id)
     destinations = _destination_pool(repository, selected, body.destination_shelter_id)
-    site, payload = _compute_route(repository, body.origin, destinations)
-    return event, site['id'], payload
+    return event, destinations
 
 
-def _save_route(conn, repository, user_id, previous_route_id, clock, event, shelter_id, payload):
+def _save_route(conn, repository, user_id, previous_route_id, now, event, shelter_id, payload):
     event_id = event['event_id']
-    now = clock()
     latest = _event_for_navigation(conn, event_id, now)
     _check_snapshots(repository, latest)
     if any(
@@ -435,6 +450,7 @@ def _save_route(conn, repository, user_id, previous_route_id, clock, event, shel
         'route_id': str(uuid.uuid4()),
         'event_id': event_id,
         'shelter_id': shelter_id,
+        'reroute_reason': None,
         'created_at': now,
         'valid_until': min(now + POLICY['route_lifetime_seconds'], latest['ends_at']),
     }
@@ -462,6 +478,8 @@ def _save_route(conn, repository, user_id, previous_route_id, clock, event, shel
 
 
 def make_router(db, repository, current, clock, in_taipei):
+    from .v1_road import refresh_road_state, routing_weights
+
     create_tables(db)
     router = APIRouter(prefix=PREFIX)
 
@@ -520,9 +538,20 @@ def make_router(db, repository, current, clock, in_taipei):
         user_id = session['user_id']
 
         def save_idempotently():
+            event_id = str(body.event_id)
             try:
+                now = clock()
+                with db.transaction() as conn:
+                    refresh_road_state(conn, event_id, now)
                 with closing(db.connect()) as conn:
-                    prepared = _prepare_route(conn, repository, user_id, body, clock, in_taipei)
+                    # 路況與事件版本來自同一份讀取快照；算路在交易結束後進行。
+                    conn.execute('BEGIN')
+                    event, destinations = _prepare_route(
+                        conn, repository, user_id, body, now, in_taipei
+                    )
+                    weights = routing_weights(conn, event_id)
+                site, payload = _compute_route(repository, body.origin, destinations, *weights)
+                prepared = event, site['id'], payload
             except ApiError as error:
                 # A replay must still win if the event or previous route has since expired.
                 prepared = error
@@ -530,8 +559,10 @@ def make_router(db, repository, current, clock, in_taipei):
             def operation(conn):
                 if isinstance(prepared, ApiError):
                     raise prepared
+                now = clock()
+                refresh_road_state(conn, event_id, now)
                 return _save_route(
-                    conn, repository, user_id, body.previous_route_id, clock, *prepared
+                    conn, repository, user_id, body.previous_route_id, now, *prepared
                 )
 
             return request.app.state.idempotency.run(
@@ -543,14 +574,23 @@ def make_router(db, repository, current, clock, in_taipei):
 
     @router.get('/routes/{route_id}', tags=['導航'])
     def get_route(route_id: uuid.UUID, session=Depends(current)):
-        with closing(db.connect()) as conn:
+        with db.transaction() as conn:
+            now = clock()
             route = _owned_route(conn, session['user_id'], route_id)
-        if route['payload'] is None:
-            raise ApiError(
-                404,
-                '這條路線的詳細內容已依保存期限刪除',
-                details={'reason': 'retention_expired'},
-            )
-        return _route_body(route, json.loads(route['payload']), _route_status(route, clock()))
+            if route['payload'] is None:
+                raise ApiError(
+                    404,
+                    '這條路線的詳細內容已依保存期限刪除',
+                    details={'reason': 'retention_expired'},
+                )
+            event_id = route['event_id']
+            if refresh_road_state(conn, event_id, now):
+                route = _owned_route(conn, session['user_id'], route_id)
+            revision = conn.execute(
+                'SELECT routing_revision FROM v1_drill_events WHERE event_id=?', (event_id,)
+            ).fetchone()['routing_revision']
+            payload = json.loads(route['payload'])
+            payload['routing_revision'] = revision
+        return _route_body(route, payload, _route_status(route, now))
 
     return router
