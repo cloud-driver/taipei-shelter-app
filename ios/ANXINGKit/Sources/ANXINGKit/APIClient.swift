@@ -149,6 +149,25 @@ public actor APIClient {
         )
     }
 
+    public func offlineBundle(etag: String? = nil) async throws -> OfflineBundleResult {
+        var request = try request(["offline-bundle"])
+        // 資料包快取由 OfflineStore 管理，保留伺服器回傳的 304。
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.setValue(etag, forHTTPHeaderField: "If-None-Match")
+        let (data, response) = try await authorizedResponse(request, acceptsNotModified: true)
+        if response.statusCode == 304 { return .notModified }
+        return .updated(
+            try decode(OfflineBundle.self, data), response.value(forHTTPHeaderField: "ETag")
+        )
+    }
+
+    public func createEvacuationCard(lat: Double, lon: Double) async throws -> EvacuationCard {
+        let input = EvacuationCardInput(location: Coordinates(lat: lat, lon: lon))
+        let body = try ANXINGJSON.encoder().encode(input)
+        let request = try request(["evacuation-cards"], method: "POST", body: body)
+        return try await decode(EvacuationCard.self, authorized(request))
+    }
+
     private func replaceSession(_ session: Session?) {
         let previousState = authenticationState
         generation &+= 1
@@ -194,6 +213,12 @@ public actor APIClient {
     }
 
     private func execute(_ original: URLRequest, bearer accessToken: String? = nil) async throws -> Data {
+        try await executeResponse(original, bearer: accessToken).0
+    }
+
+    private func executeResponse(
+        _ original: URLRequest, bearer accessToken: String?, acceptsNotModified: Bool = false
+    ) async throws -> (Data, HTTPURLResponse) {
         try Task.checkCancellation()
         var request = original
         if let accessToken {
@@ -201,7 +226,7 @@ public actor APIClient {
         }
         let (data, response) = try await urlSession.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw APIClientError.nonHTTPResponse }
-        guard (200..<300).contains(http.statusCode) else {
+        guard (200..<300).contains(http.statusCode) || (acceptsNotModified && http.statusCode == 304) else {
             let retryAfter = http.value(forHTTPHeaderField: "Retry-After")
             if let error = try? ANXINGJSON.decoder().decode(ErrorResponse.self, from: data) {
                 throw APIError(response: error, statusCode: http.statusCode, retryAfter: retryAfter)
@@ -211,14 +236,15 @@ public actor APIClient {
             }
             throw APIClientError.unexpectedHTTPStatus(http.statusCode)
         }
-        return data
+        return (data, http)
     }
 
     private func executeAuthorized(
-        _ request: URLRequest, bearer accessToken: String, generation expected: UInt64
-    ) async throws -> Data {
+        _ request: URLRequest, bearer accessToken: String, generation expected: UInt64,
+        acceptsNotModified: Bool
+    ) async throws -> (Data, HTTPURLResponse) {
         do {
-            return try await execute(request, bearer: accessToken)
+            return try await executeResponse(request, bearer: accessToken, acceptsNotModified: acceptsNotModified)
         } catch let error as APIError {
             let revoked = error.statusCode == 401 && error.code == "AUTH_REQUIRED"
                 && session?.accessToken == accessToken
@@ -236,12 +262,20 @@ public actor APIClient {
     }
 
     private func authorized(_ original: URLRequest) async throws -> Data {
+        try await authorizedResponse(original).0
+    }
+
+    private func authorizedResponse(
+        _ original: URLRequest, acceptsNotModified: Bool = false
+    ) async throws -> (Data, HTTPURLResponse) {
         guard let session else { throw APIClientError.signedOut }
         let initialGeneration = generation
         let accessToken = session.accessToken
-        let data: Data
+        let response: (Data, HTTPURLResponse)
         do {
-            data = try await executeAuthorized(original, bearer: accessToken, generation: initialGeneration)
+            response = try await executeAuthorized(
+                original, bearer: accessToken, generation: initialGeneration, acceptsNotModified: acceptsNotModified
+            )
         } catch let error as APIError where error.statusCode == 401
             && (error.code == "SESSION_EXPIRED" || error.code == "AUTH_REQUIRED") {
             if error.code == "AUTH_REQUIRED" {
@@ -250,12 +284,13 @@ public actor APIClient {
             }
             let refreshed = try await refreshedSession(after: accessToken, generation: initialGeneration)
             guard generation == initialGeneration else { throw APIClientError.authenticationChanged }
-            data = try await executeAuthorized(
-                original, bearer: refreshed.accessToken, generation: initialGeneration
+            response = try await executeAuthorized(
+                original, bearer: refreshed.accessToken, generation: initialGeneration,
+                acceptsNotModified: acceptsNotModified
             )
         }
         guard generation == initialGeneration else { throw APIClientError.authenticationChanged }
-        return data
+        return response
     }
 
     private func refreshedSession(after accessToken: String, generation expected: UInt64) async throws -> Session {

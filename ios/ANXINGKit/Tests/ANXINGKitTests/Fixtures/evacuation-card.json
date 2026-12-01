@@ -1,0 +1,42 @@
+{
+  "generated_at": "2027-02-01T08:00:00Z",
+  "catalog_version": "shelters-20270201",
+  "graph_version": "osm-20270215",
+  "origin_snap_m": 16,
+  "speed_mps": 1.2,
+  "slow_speed_mps": 0.7,
+  "refuge": [
+    {
+      "shelter_id": "park-10",
+      "name": "大安森林公園",
+      "district": "大安區",
+      "address": null,
+      "location": {
+        "lat": 25.0333004,
+        "lon": 121.5358429
+      },
+      "capacity": 37949,
+      "distance_m": 1468,
+      "minutes": 21,
+      "minutes_slow": 35,
+      "entrance_verified": false
+    }
+  ],
+  "shelter": [
+    {
+      "shelter_id": "SA106-0033",
+      "name": "國立臺北教育大學",
+      "district": "大安區",
+      "address": "臺北市大安區和平東路2段134號",
+      "location": {
+        "lat": 25.023176,
+        "lon": 121.545055
+      },
+      "capacity": 402,
+      "distance_m": 673,
+      "minutes": 10,
+      "minutes_slow": 17,
+      "entrance_verified": false
+    }
+  ]
+}

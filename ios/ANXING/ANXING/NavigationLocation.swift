@@ -54,6 +54,10 @@ final class NavigationLocation: NSObject, CLLocationManagerDelegate {
     }
 
     func origin(policy: Policy) async throws -> Coordinates {
+        try await origin(maxAccuracyM: policy.gpsMaxAccuracyM, maxAgeSeconds: policy.gpsMaxAgeSeconds)
+    }
+
+    func origin(maxAccuracyM: Int, maxAgeSeconds: Int) async throws -> Coordinates {
         guard isAuthorized, pending == nil else { throw Issue.unavailable }
         let manager = CLLocationManager()
         let id = ObjectIdentifier(manager)
@@ -69,9 +73,9 @@ final class NavigationLocation: NSObject, CLLocationManagerDelegate {
             Task { @MainActor [weak self] in self?.finish(id, with: .failure(CancellationError())) }
         }
         try Task.checkCancellation()
-        guard fix.horizontalAccuracy >= 0, fix.horizontalAccuracy <= Double(policy.gpsMaxAccuracyM)
+        guard fix.horizontalAccuracy >= 0, fix.horizontalAccuracy <= Double(maxAccuracyM)
         else { throw Issue.inaccurate }
-        guard Date().timeIntervalSince(fix.timestamp) <= Double(policy.gpsMaxAgeSeconds)
+        guard Date().timeIntervalSince(fix.timestamp) <= Double(maxAgeSeconds)
         else { throw Issue.tooOld }
         guard (-90...90).contains(fix.coordinates.lat), (-180...180).contains(fix.coordinates.lon)
         else { throw Issue.unavailable }

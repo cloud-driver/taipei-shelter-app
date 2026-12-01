@@ -23,6 +23,8 @@
 		<true/>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>計算到避難場所的步行路線，只在使用 App 時讀取。</string>
+	<string>計算到避難場所的步行路線與製作避難卡，只在使用 App 時讀取位置。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>將您選擇匯出的避難卡圖片存到相簿。</string>
 </dict>
 </plist>

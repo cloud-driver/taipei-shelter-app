@@ -2,8 +2,7 @@ import ANXINGKit
 import SwiftUI
 
 struct HomeView: View {
-    let client: APIClient
-    let reportFailure: @MainActor ((any Error)?) -> Void
+    let model: AppModel
     @State private var user: User?
     @State private var event: HomeEvent?
     @State private var isLoading = false
@@ -11,26 +10,41 @@ struct HomeView: View {
     var body: some View {
         List {
             TranslationDraftNotice()
-            HomeSections(user: user, event: event) { active in
-                Section {
-                    NavigationLink("開啟地圖") {
-                        EvacuationMapView(client: client, event: active) {
-                            event = .inactive
-                            reportFailure(nil)
+            OfflineHomeSections(model: model)
+            if model.canUseOnlineFeatures, let client = model.client {
+                HomeSections(user: user, event: event) { active in
+                    Section {
+                        NavigationLink("開啟地圖") {
+                            if model.canUseOnlineFeatures {
+                                EvacuationMapView(client: client, event: active) {
+                                    event = .inactive
+                                    model.report(nil, from: client)
+                                }
+                            } else {
+                                Text("需要網路與登入").padding()
+                            }
                         }
                     }
                 }
-            }
-            if isLoading && event == nil {
-                ProgressView("正在查詢演練")
+                if isLoading && event == nil {
+                    ProgressView("正在查詢演練")
+                }
+            } else {
+                Section("事件") {
+                    LabeledContent("演練與路線", value: String(localized: "需要網路與登入"))
+                }
             }
         }
-        .task { await load() }
-        .refreshable { await load() }
+        .task(id: model.canUseOnlineFeatures) { await load() }
+        .refreshable {
+            if model.isSignedIn, let client = model.client { await model.offline.refresh(using: client) }
+            await load()
+        }
     }
 
     private func load() async {
-        guard !isLoading else { return }
+        guard model.canUseOnlineFeatures, let client = model.client, !isLoading else { return }
+        let account = model.offline.identity
         isLoading = true
         defer { isLoading = false }
         do {
@@ -40,16 +54,24 @@ struct HomeView: View {
             do {
                 let page = try await client.shelters(eventID: active.eventID)
                 event = .active(active, shelters: page.items)
-                reportFailure(nil)
+                if model.offline.identity == account, !Task.isCancelled, model.canUseOnlineFeatures {
+                    model.report(nil, from: client)
+                }
             } catch {
-                reportFailure(error)
+                if model.offline.identity == account, !Task.isCancelled, model.canUseOnlineFeatures {
+                    model.report(error, from: client)
+                }
             }
         } catch let error as APIError where error.code == "NO_ACTIVE_EVENT" {
             event = .inactive
-            reportFailure(nil)
+            if model.offline.identity == account, !Task.isCancelled, model.canUseOnlineFeatures {
+                model.report(nil, from: client)
+            }
         } catch {
             event = nil
-            reportFailure(error)
+            if model.offline.identity == account, !Task.isCancelled, model.canUseOnlineFeatures {
+                model.report(error, from: client)
+            }
         }
     }
 }

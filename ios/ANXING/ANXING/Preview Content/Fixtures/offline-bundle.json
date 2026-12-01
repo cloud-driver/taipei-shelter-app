@@ -1,0 +1,53 @@
+{
+  "bundle_version": "bundle-20270201-1",
+  "generated_at": "2027-02-01T00:00:00Z",
+  "catalog_version": "shelters-20270201",
+  "destinations": [
+    {
+      "shelter_id": "park-10",
+      "name": "大安森林公園",
+      "district": "大安區",
+      "kind": "refuge",
+      "location": {
+        "lat": 25.0333004,
+        "lon": 121.5358429
+      },
+      "address": null,
+      "capacity": 37949,
+      "entrance": null
+    },
+    {
+      "shelter_id": "SA106-0033",
+      "name": "國立臺北教育大學",
+      "district": "大安區",
+      "kind": "shelter",
+      "location": {
+        "lat": 25.023176,
+        "lon": 121.545055
+      },
+      "address": "臺北市大安區和平東路2段134號",
+      "capacity": 402,
+      "entrance": null
+    }
+  ],
+  "guidance": {
+    "during_shaking": "趴下、掩護、穩住，就地保護頭頸，不要往外跑。",
+    "after_shaking": "搖晃停止後，依官方指示（防災臺北、廣播、119）判斷是否離開建物。",
+    "refuge": "需要離開建物時，先到室外空曠處，遠離建物、招牌、玻璃與電線。",
+    "shelter": "收容處所由區公所決定是否開設，請依官方公告前往；名冊不代表已開設或有空位。"
+  },
+  "contacts": [
+    {
+      "label": "消防、救護",
+      "number": "119"
+    },
+    {
+      "label": "警察",
+      "number": "110"
+    }
+  ],
+  "notices": [
+    "名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。"
+  ],
+  "attribution": "場所：臺北市教育局避難收容處所一覽表、公園處防災公園；路網：© OpenStreetMap contributors，ODbL 1.0"
+}

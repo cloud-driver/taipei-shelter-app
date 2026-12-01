@@ -1,8 +1,13 @@
 import SwiftUI
 
 struct TranslationDraftNotice: View {
+    static var isNeeded: Bool {
+        guard let language = Bundle.main.preferredLocalizations.first else { return false }
+        return language != "zh-Hant"
+    }
+
     var body: some View {
-        if let language = Bundle.main.preferredLocalizations.first, language != "zh-Hant" {
+        if Self.isNeeded {
             VStack(alignment: .leading, spacing: 2) {
                 Text("翻譯草稿，尚未經母語者校對")
                 Text(verbatim: "翻譯草稿，尚未經母語者校對")

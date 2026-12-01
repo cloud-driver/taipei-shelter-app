@@ -12,6 +12,7 @@ final class AppModel {
     private(set) var isManagingSession = false
     private(set) var failure: DisplayError?
     let loginConfigurationMessage: String?
+    let offline = OfflineModel()
 
     private let googleConfiguration: GoogleOAuthConfiguration?
     private let tokenStore = KeychainTokenStore(service: "io.github.clouddriver.anxing.session")
@@ -74,16 +75,31 @@ final class AppModel {
         return false
     }
 
+    var showsOfflineHome: Bool {
+        guard !offline.accountDisabled else { return false }
+        if !isSignedIn { return offline.hasLocalData || offline.needsSignIn }
+        return !offline.networkAvailable || offline.networkFailure || offline.needsSignIn
+    }
+
+    var canUseOnlineFeatures: Bool { isSignedIn && !showsOfflineHome && !offline.accountDisabled }
+
     func observeAuthentication() async {
-        guard let client else { return }
+        guard let client, let serverURL else { return }
         for await state in await client.authenticationStates() {
+            guard !Task.isCancelled, self.client === client else { return }
+            switch state {
+            case let .signedIn(user):
+                if isManagingSession { continue }
+                await offline.activate(user: user, server: serverURL)
+            case .signedOut: await offline.restore(server: serverURL)
+            }
             guard !Task.isCancelled, self.client === client else { return }
             authenticationState = state
         }
     }
 
     func signIn() async {
-        guard !isManagingSession, let client, let googleConfiguration else { return }
+        guard !isManagingSession, let client, let serverURL, let googleConfiguration else { return }
         isManagingSession = true
         failure = nil
         defer { isManagingSession = false }
@@ -99,7 +115,10 @@ final class AppModel {
             )
             let code = try authorization.authorizationCode(from: callback)
             let idToken = try await GoogleTokenExchanger().exchange(code: code, for: authorization)
-            try await client.signIn(GoogleLogin(idToken: idToken, deviceID: device.deviceID()))
+            let session = try await client.signIn(GoogleLogin(idToken: idToken, deviceID: device.deviceID()))
+            await offline.activate(user: session.user, server: serverURL)
+            offline.signedIn()
+            authenticationState = .signedIn(session.user)
         } catch GoogleSignInError.cancelled {
             return
         } catch {
@@ -113,7 +132,14 @@ final class AppModel {
         failure = nil
         defer { isManagingSession = false }
         do {
-            try await client.signOut()
+            let canReachServer = offline.networkAvailable && !offline.networkFailure
+            try await offline.wipe()
+            authenticationState = .signedOut
+            if canReachServer {
+                try await client.signOut()
+            } else {
+                try await client.clearSession()
+            }
         } catch {
             report(error, from: client)
         }
@@ -127,6 +153,7 @@ final class AppModel {
         }
         if error is CancellationError || (error as? URLError)?.code == .cancelled
             || (error as? APIClientError) == .authenticationChanged { return }
+        if !isGoogleLogin { offline.noteAuthenticationError(error) }
         failure = DisplayError(error, isGoogleLogin: isGoogleLogin)
     }
 
@@ -144,6 +171,7 @@ final class AppModel {
             try tokenStore.clear()
         }
         let newClient = try APIClient(baseURL: newURL, tokenStore: tokenStore)
+        offline.clearView()
         authenticationState = .signedOut
         client = newClient
         serverURL = newURL

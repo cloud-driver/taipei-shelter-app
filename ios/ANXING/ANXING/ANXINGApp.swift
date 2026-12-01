@@ -3,19 +3,32 @@ import SwiftUI
 
 @main
 struct ANXINGApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var model = AppModel()
+    @State private var confirmSignOut = false
+
+    private struct BundleRefresh: Equatable {
+        let eligible: Bool
+        let account: UUID
+        let client: ObjectIdentifier?
+    }
+
+    private var bundleRefresh: BundleRefresh {
+        BundleRefresh(
+            eligible: scenePhase == .active && model.isSignedIn && !model.isManagingSession
+                && model.offline.isReady && model.offline.networkAvailable,
+            account: model.offline.identity,
+            client: model.client.map { ObjectIdentifier($0) }
+        )
+    }
 
     var body: some Scene {
         WindowGroup {
             NavigationStack {
                 Group {
-                    switch model.authenticationState {
-                    case .signedIn:
-                        if let client = model.client {
-                            HomeView(client: client, reportFailure: { model.report($0, from: client) })
-                                .id(ObjectIdentifier(client))
-                        }
-                    case .signedOut:
+                    if model.canUseOnlineFeatures || model.showsOfflineHome {
+                        HomeView(model: model)
+                    } else if model.authenticationState != nil {
                         LoginView(
                             canSignIn: model.canSignIn,
                             configurationMessage: model.loginConfigurationMessage
@@ -24,7 +37,7 @@ struct ANXINGApp: App {
                         ) {
                             Task { await model.signIn() }
                         }
-                    case nil:
+                    } else {
                         ProgressView("正在讀取登入狀態")
                     }
                 }
@@ -38,9 +51,9 @@ struct ANXINGApp: App {
                         .disabled(model.isManagingSession)
                     }
                     #endif
-                    if model.isSignedIn {
+                    if model.isSignedIn || model.offline.hasLocalData {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button("登出") { Task { await model.signOut() } }
+                            Button("登出") { confirmSignOut = true }
                                 .disabled(model.isManagingSession)
                         }
                     }
@@ -53,8 +66,21 @@ struct ANXINGApp: App {
                             .background(.regularMaterial)
                     }
                 }
-                .task(id: model.client.map { ObjectIdentifier($0) }) {
-                    await model.observeAuthentication()
+                .confirmationDialog("登出", isPresented: $confirmSignOut, titleVisibility: .visible) {
+                    Button("登出", role: .destructive) { Task { await model.signOut() } }
+                    Button("取消", role: .cancel) { }
+                } message: {
+                    Text("避難卡和離線資料會從這支手機刪除")
+                }
+            }
+            .id(model.offline.identity)
+            .task(id: model.client.map { ObjectIdentifier($0) }) {
+                await model.observeAuthentication()
+            }
+            .task { await model.offline.observeNetwork() }
+            .task(id: bundleRefresh) {
+                if bundleRefresh.eligible, let client = model.client {
+                    await model.offline.refresh(using: client)
                 }
             }
         }

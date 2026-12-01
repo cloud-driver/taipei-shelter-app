@@ -221,6 +221,122 @@
         }
       }
     },
+    "after_shaking": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搖晃停止後，依官方指示（防災臺北、廣播、119）判斷是否離開建物。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When the shaking stops, follow official guidance from 防災臺北, radio broadcasts, or 119 to decide whether to leave the building."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi hết rung lắc, hãy dựa vào hướng dẫn chính thức từ 防災臺北, đài phát thanh hoặc 119 để quyết định có rời khỏi tòa nhà hay không."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setelah guncangan berhenti, ikuti petunjuk resmi dari 防災臺北, siaran radio, atau 119 untuk menentukan apakah perlu keluar dari bangunan."
+          }
+        }
+      }
+    },
+    "during_shaking": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "趴下、掩護、穩住，就地保護頭頸，不要往外跑。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop, Cover, and Hold On. Protect your head and neck where you are. Do not run outside."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hạ người xuống, che chắn và bám chắc. Bảo vệ đầu và cổ ngay tại chỗ. Đừng chạy ra ngoài."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merunduk, berlindung, dan berpegangan. Lindungi kepala dan leher di tempat Anda berada. Jangan berlari keluar."
+          }
+        }
+      }
+    },
+    "refuge": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要離開建物時，先到室外空曠處，遠離建物、招牌、玻璃與電線。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you need to leave the building, first go to an outdoor open space. Stay away from buildings, signs, glass, and power lines."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu cần rời tòa nhà, trước tiên hãy đến khu đất trống ngoài trời. Tránh xa các tòa nhà, biển hiệu, kính và đường dây điện."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika perlu keluar dari bangunan, pergilah ke ruang terbuka terlebih dahulu. Jauhi bangunan, papan tanda, kaca, dan kabel listrik."
+          }
+        }
+      }
+    },
+    "shelter": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收容處所由區公所決定是否開設，請依官方公告前往；名冊不代表已開設或有空位。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The district office decides whether to open a shelter. Follow official announcements. A shelter’s listing does not mean it is open or has space available."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Văn phòng quận quyết định có mở nơi tạm trú hay không. Hãy đến theo thông báo chính thức. Việc có tên trong danh sách không có nghĩa là nơi đó đã mở hoặc còn chỗ."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kantor distrik memutuskan apakah tempat penampungan dibuka. Ikuti pengumuman resmi. Tercantum dalam daftar tidak berarti tempat itu sudah dibuka atau masih memiliki ruang."
+          }
+        }
+      }
+    },
     "一般使用者": {
       "localizations": {
         "en": {
@@ -353,6 +469,50 @@
         }
       }
     },
+    "位置只用於這次計算，伺服器不會保存。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your location is used only for this calculation. The server does not store it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vị trí chỉ được dùng cho lần tính này. Máy chủ không lưu vị trí."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi Anda hanya digunakan untuk perhitungan ini. Server tidak menyimpannya."
+          }
+        }
+      }
+    },
+    "住家": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhà"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rumah"
+          }
+        }
+      }
+    },
     "使用 Google 登入": {
       "localizations": {
         "en": {
@@ -375,6 +535,28 @@
         }
       }
     },
+    "使用目前位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use current location"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng vị trí hiện tại"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan lokasi saat ini"
+          }
+        }
+      }
+    },
     "使用目前定位": {
       "localizations": {
         "en": {
@@ -393,6 +575,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gunakan lokasi saat ini"
+          }
+        }
+      }
+    },
+    "儲存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan"
           }
         }
       }
@@ -437,6 +641,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simpan URL"
+          }
+        }
+      }
+    },
+    "入口": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lối vào"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintu masuk"
+          }
+        }
+      }
+    },
+    "入口已查核": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrance verified"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã kiểm tra lối vào"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintu masuk telah diperiksa"
+          }
+        }
+      }
+    },
+    "入口未查核": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrance unverified"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa kiểm tra lối vào"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintu masuk belum diperiksa"
           }
         }
       }
@@ -507,6 +777,50 @@
         }
       }
     },
+    "全部": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua"
+          }
+        }
+      }
+    },
+    "公司": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workplace"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nơi làm việc"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempat kerja"
+          }
+        }
+      }
+    },
     "出發": {
       "localizations": {
         "en": {
@@ -529,6 +843,94 @@
         }
       }
     },
+    "分享": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagikan"
+          }
+        }
+      }
+    },
+    "列印": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Print"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cetak"
+          }
+        }
+      }
+    },
+    "刪除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus"
+          }
+        }
+      }
+    },
+    "刪除避難卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete evacuation card"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus kartu evakuasi"
+          }
+        }
+      }
+    },
     "前往最近場所": {
       "localizations": {
         "en": {
@@ -547,6 +949,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pergi ke lokasi terdekat"
+          }
+        }
+      }
+    },
+    "匯出": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor"
+          }
+        }
+      }
+    },
+    "匯出避難卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export evacuation card"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor kartu evakuasi"
           }
         }
       }
@@ -595,6 +1041,28 @@
         }
       }
     },
+    "取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal"
+          }
+        }
+      }
+    },
     "可導航": {
       "localizations": {
         "en": {
@@ -639,6 +1107,72 @@
         }
       }
     },
+    "名冊容量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listed capacity"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sức chứa theo danh sách"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapasitas dalam daftar"
+          }
+        }
+      }
+    },
+    "名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。"
+          }
+        }
+      }
+    },
+    "名冊版本 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registry version %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản danh sách %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi daftar %@"
+          }
+        }
+      }
+    },
     "因擁擠暫停": {
       "localizations": {
         "en": {
@@ -661,6 +1195,94 @@
         }
       }
     },
+    "在地圖上選擇位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a location on the map"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn vị trí trên bản đồ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih lokasi di peta"
+          }
+        }
+      }
+    },
+    "地址": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Địa chỉ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alamat"
+          }
+        }
+      }
+    },
+    "地震避難卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earthquake evacuation card"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ sơ tán khi động đất"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu evakuasi gempa"
+          }
+        }
+      }
+    },
+    "地震避難指引": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earthquake evacuation guidance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hướng dẫn sơ tán khi động đất"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panduan evakuasi gempa"
+          }
+        }
+      }
+    },
     "場所": {
       "localizations": {
         "en": {
@@ -679,6 +1301,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lokasi"
+          }
+        }
+      }
+    },
+    "場所名冊": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site registry"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách địa điểm sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar lokasi evakuasi"
+          }
+        }
+      }
+    },
+    "場所座標多為場所中心，不是入口；請平時實際走一次確認入口。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所座標多為場所中心，不是入口；請平時實際走一次確認入口。"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所座標多為場所中心，不是入口；請平時實際走一次確認入口。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所座標多為場所中心，不是入口；請平時實際走一次確認入口。"
           }
         }
       }
@@ -789,6 +1455,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lokasi ditutup"
+          }
+        }
+      }
+    },
+    "場所類型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site type"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loại địa điểm"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jenis lokasi"
+          }
+        }
+      }
+    },
+    "場所：臺北市教育局避難收容處所一覽表、公園處防災公園；路網：© OpenStreetMap contributors，ODbL 1.0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所：臺北市教育局避難收容處所一覽表、公園處防災公園；路網：© OpenStreetMap contributors，ODbL 1.0"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所：臺北市教育局避難收容處所一覽表、公園處防災公園；路網：© OpenStreetMap contributors，ODbL 1.0"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所：臺北市教育局避難收容處所一覽表、公園處防災公園；路網：© OpenStreetMap contributors，ODbL 1.0"
+          }
+        }
+      }
+    },
+    "存到相簿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Photos"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu vào Ảnh"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan ke Foto"
+          }
+        }
+      }
+    },
+    "學校": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "School"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trường học"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekolah"
           }
         }
       }
@@ -925,6 +1679,50 @@
         }
       }
     },
+    "家人集合點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family meeting point"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điểm hẹn của gia đình"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titik kumpul keluarga"
+          }
+        }
+      }
+    },
+    "家人集合點（選填）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family meeting point (optional)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điểm hẹn của gia đình (không bắt buộc)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titik kumpul keluarga (opsional)"
+          }
+        }
+      }
+    },
     "導航到此": {
       "localizations": {
         "en": {
@@ -965,6 +1763,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Data navigasi telah diperbarui. Coba lagi."
+          }
+        }
+      }
+    },
+    "尚未儲存避難卡。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No evacuation cards saved yet."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa lưu thẻ sơ tán nào."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada kartu evakuasi yang disimpan."
           }
         }
       }
@@ -1057,6 +1877,28 @@
         }
       }
     },
+    "已儲存 %lld／%lld 張避難卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld evacuation cards saved"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu %lld/%lld thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dari %lld kartu evakuasi tersimpan"
+          }
+        }
+      }
+    },
     "已完成": {
       "localizations": {
         "en": {
@@ -1097,6 +1939,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dialihkan ke lokasi baru: %@"
+          }
+        }
+      }
+    },
+    "已選擇位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location selected"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chọn vị trí"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi dipilih"
           }
         }
       }
@@ -1211,6 +2075,72 @@
         }
       }
     },
+    "指引與緊急電話": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guidance and emergency numbers"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hướng dẫn và số điện thoại khẩn cấp"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panduan dan nomor darurat"
+          }
+        }
+      }
+    },
+    "搜尋場所名稱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by site name"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tìm theo tên địa điểm"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cari berdasarkan nama lokasi"
+          }
+        }
+      }
+    },
+    "撥打緊急電話": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call emergency services"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gọi số khẩn cấp"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungi layanan darurat"
+          }
+        }
+      }
+    },
     "操作未完成，請稍後再試。": {
       "localizations": {
         "en": {
@@ -1229,6 +2159,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tindakan belum selesai. Coba lagi nanti."
+          }
+        }
+      }
+    },
+    "收容處所": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shelters"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nơi tạm trú"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempat penampungan"
+          }
+        }
+      }
+    },
+    "新增避難卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add evacuation card"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambah kartu evakuasi"
+          }
+        }
+      }
+    },
+    "新增避難卡需要網路與登入。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding an evacuation card requires internet access and sign-in."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để thêm thẻ sơ tán, cần kết nối mạng và đăng nhập."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untuk menambah kartu evakuasi, Anda perlu internet dan masuk akun."
           }
         }
       }
@@ -1277,6 +2273,28 @@
         }
       }
     },
+    "未提供": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có thông tin"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak tersedia"
+          }
+        }
+      }
+    },
     "未知模式": {
       "localizations": {
         "en": {
@@ -1321,6 +2339,28 @@
         }
       }
     },
+    "標題": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiêu đề"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Judul"
+          }
+        }
+      }
+    },
     "模式": {
       "localizations": {
         "en": {
@@ -1339,6 +2379,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mode"
+          }
+        }
+      }
+    },
+    "正在儲存避難卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving evacuation card"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang lưu thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan kartu evakuasi"
+          }
+        }
+      }
+    },
+    "正在取得位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting your location"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang xác định vị trí"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang mendapatkan lokasi"
           }
         }
       }
@@ -1497,6 +2581,28 @@
         }
       }
     },
+    "此手機尚無離線資料包。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No offline bundle on this phone yet."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điện thoại này chưa có gói dữ liệu ngoại tuyến."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada paket data offline di ponsel ini."
+          }
+        }
+      }
+    },
     "此路線已由新路線取代": {
       "localizations": {
         "en": {
@@ -1519,6 +2625,50 @@
         }
       }
     },
+    "步行時間依 OpenStreetMap 步行路網估算，不含震後道路受損、擁擠與排隊。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步行時間依 OpenStreetMap 步行路網估算，不含震後道路受損、擁擠與排隊。"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步行時間依 OpenStreetMap 步行路網估算，不含震後道路受損、擁擠與排隊。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步行時間依 OpenStreetMap 步行路網估算，不含震後道路受損、擁擠與排隊。"
+          }
+        }
+      }
+    },
+    "步行約 %@ 分鐘，慢速約 %@ 分鐘": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %@ min on foot, %@ min at a slower pace"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đi bộ khoảng %@ phút, đi chậm khoảng %@ phút"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekitar %@ menit berjalan kaki, atau %@ menit dengan langkah lebih pelan"
+          }
+        }
+      }
+    },
     "步行距離": {
       "localizations": {
         "en": {
@@ -1537,6 +2687,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jarak berjalan kaki"
+          }
+        }
+      }
+    },
+    "沒有可步行抵達的名冊場所。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no listed sites within walking range."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có địa điểm nào trong danh sách nằm trong phạm vi đi bộ."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada lokasi dalam daftar yang dapat dicapai dengan berjalan kaki."
+          }
+        }
+      }
+    },
+    "沒有符合條件的場所。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sites match."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có địa điểm phù hợp."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada lokasi yang cocok."
+          }
+        }
+      }
+    },
+    "注意事項": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notices"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu ý"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan"
+          }
+        }
+      }
+    },
+    "消防、救護": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fire and ambulance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cứu hỏa và cấp cứu"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemadam kebakaran dan ambulans"
           }
         }
       }
@@ -1585,6 +2823,28 @@
         }
       }
     },
+    "演練與路線": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drills and routes"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diễn tập và tuyến đường"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulasi dan rute"
+          }
+        }
+      }
+    },
     "無法存取本機登入憑證。": {
       "localizations": {
         "en": {
@@ -1603,6 +2863,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kredensial masuk pada perangkat ini tidak dapat diakses."
+          }
+        }
+      }
+    },
+    "無法將避難卡存到相簿。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the evacuation card to Photos."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể lưu thẻ sơ tán vào Ảnh."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu evakuasi gagal disimpan ke Foto."
+          }
+        }
+      }
+    },
+    "避難卡預覽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation card preview"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem trước thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pratinjau kartu evakuasi"
+          }
+        }
+      }
+    },
+    "無法製作避難卡圖片。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not make the evacuation card image."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể tạo ảnh thẻ sơ tán."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar kartu evakuasi gagal dibuat."
           }
         }
       }
@@ -1647,6 +2973,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daftar lokasi lengkap tidak dapat dimuat. Muat ulang dan coba lagi."
+          }
+        }
+      }
+    },
+    "無法讀取這張避難卡。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not open this evacuation card."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể mở thẻ sơ tán này."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu evakuasi ini tidak dapat dibuka."
           }
         }
       }
@@ -1779,6 +3127,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saat ini tidak ada latihan yang berlangsung."
+          }
+        }
+      }
+    },
+    "目前無法列印避難卡。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The evacuation card cannot be printed right now."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện không thể in thẻ sơ tán."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu evakuasi belum dapat dicetak."
           }
         }
       }
@@ -1959,6 +3329,50 @@
         }
       }
     },
+    "緊急電話": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency numbers"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số điện thoại khẩn cấp"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nomor darurat"
+          }
+        }
+      }
+    },
+    "編輯避難卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit evacuation card"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sửa thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit kartu evakuasi"
+          }
+        }
+      }
+    },
     "繼續前進": {
       "localizations": {
         "en": {
@@ -2047,6 +3461,72 @@
         }
       }
     },
+    "自訂": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tùy chỉnh"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kustom"
+          }
+        }
+      }
+    },
+    "行政區": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "District"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quận"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distrik"
+          }
+        }
+      }
+    },
+    "製作時間（臺北時間）%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created at %@ (Taipei time)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo lúc %@ (giờ Đài Bắc)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuat pada %@ (waktu Taipei)"
+          }
+        }
+      }
+    },
     "角色": {
       "localizations": {
         "en": {
@@ -2087,6 +3567,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Izinkan akses lokasi, lalu coba lagi."
+          }
+        }
+      }
+    },
+    "請允許將避難卡加入相簿。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow the app to add the evacuation card to Photos."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy cho phép ứng dụng thêm thẻ sơ tán vào Ảnh."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan aplikasi menambahkan kartu evakuasi ke Foto."
           }
         }
       }
@@ -2179,6 +3681,28 @@
         }
       }
     },
+    "警察": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Police"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cảnh sát"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polisi"
+          }
+        }
+      }
+    },
     "起點": {
       "localizations": {
         "en": {
@@ -2219,6 +3743,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Titik awal berada di luar Kota Taipei."
+          }
+        }
+      }
+    },
+    "距離約 %@ 公尺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %@ m"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khoảng %@ m"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekitar %@ m"
+          }
+        }
+      }
+    },
+    "路網版本 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking network version %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản mạng đường đi bộ %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi jaringan jalan kaki %@"
           }
         }
       }
@@ -2531,6 +4099,226 @@
         }
       }
     },
+    "選擇地圖中心": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select the map center"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn vị trí ở giữa bản đồ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih titik tengah peta"
+          }
+        }
+      }
+    },
+    "選擇避難卡位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an evacuation card location"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn vị trí cho thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih lokasi untuk kartu evakuasi"
+          }
+        }
+      }
+    },
+    "避難卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation cards"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu evakuasi"
+          }
+        }
+      }
+    },
+    "避難卡位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation card location"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vị trí dùng cho thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokasi untuk kartu evakuasi"
+          }
+        }
+      }
+    },
+    "避難卡位置地圖": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation card location map"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản đồ chọn vị trí cho thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peta lokasi untuk kartu evakuasi"
+          }
+        }
+      }
+    },
+    "避難卡和離線資料會從這支手機刪除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation cards and offline data will be deleted from this phone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ sơ tán và dữ liệu ngoại tuyến sẽ bị xóa khỏi điện thoại này."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu evakuasi dan data offline akan dihapus dari ponsel ini."
+          }
+        }
+      }
+    },
+    "避難卡已存到相簿。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation card saved to Photos."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu thẻ sơ tán vào Ảnh."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu evakuasi tersimpan di Foto."
+          }
+        }
+      }
+    },
+    "避難卡已達上限。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The evacuation card limit has been reached."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đạt giới hạn số thẻ sơ tán."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumlah kartu evakuasi sudah mencapai batas."
+          }
+        }
+      }
+    },
+    "避難卡操作": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation card actions"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác với thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tindakan untuk kartu evakuasi"
+          }
+        }
+      }
+    },
+    "避難卡標題": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evacuation card title"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiêu đề thẻ sơ tán"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Judul kartu evakuasi"
+          }
+        }
+      }
+    },
     "避難地圖": {
       "localizations": {
         "en": {
@@ -2575,6 +4363,28 @@
         }
       }
     },
+    "重新登入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in again"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập lại"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masuk lagi"
+          }
+        }
+      }
+    },
     "重新規劃": {
       "localizations": {
         "en": {
@@ -2593,6 +4403,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rencanakan ulang rute"
+          }
+        }
+      }
+    },
+    "長按地圖以選擇位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold the map to choose a location"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhấn giữ bản đồ để chọn vị trí"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekan dan tahan peta untuk memilih lokasi"
           }
         }
       }
@@ -2773,6 +4605,160 @@
         }
       }
     },
+    "離線模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline mode"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ ngoại tuyến"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode offline"
+          }
+        }
+      }
+    },
+    "名冊資料日期：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registry data date: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngày dữ liệu danh mục: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanggal data daftar lokasi: %@"
+          }
+        }
+      }
+    },
+    "這支手機最後下載：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last download on this phone: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lần tải gần nhất trên điện thoại này: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduhan terakhir di ponsel ini: %@"
+          }
+        }
+      }
+    },
+    "無法更新離線資料，暫用這支手機上的版本。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not update offline data. Using the version on this phone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể cập nhật dữ liệu ngoại tuyến. Tạm dùng phiên bản trên điện thoại này."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data offline tidak dapat diperbarui. Untuk sementara, versi di ponsel ini digunakan."
+          }
+        }
+      }
+    },
+    "無法更新離線資料。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not update offline data."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể cập nhật dữ liệu ngoại tuyến."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data offline tidak dapat diperbarui."
+          }
+        }
+      }
+    },
+    "離線資料包詳細資料": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline bundle details"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi tiết gói dữ liệu ngoại tuyến"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail paket data offline"
+          }
+        }
+      }
+    },
+    "資料包版本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundle version"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản gói dữ liệu"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi paket data"
+          }
+        }
+      }
+    },
     "離線：顯示 %@ 取得的路線": {
       "localizations": {
         "en": {
@@ -2791,6 +4777,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Offline. Menampilkan rute yang diperoleh pukul %@."
+          }
+        }
+      }
+    },
+    "需要網路與登入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet access and sign-in required"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần kết nối mạng và đăng nhập"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perlu internet dan masuk akun"
           }
         }
       }

@@ -39,6 +39,7 @@ NOTICES = {
     'site_coordinates': '場所座標多為場所中心，不是入口；請平時實際走一次確認入口。',
     'planned_capacity': '名冊容量是規劃值，不是即時空位；收容處所開設由區公所決定。',
 }
+ATTRIBUTION = '場所：臺北市教育局避難收容處所一覽表、公園處防災公園；路網：© OpenStreetMap contributors，ODbL 1.0'
 
 
 def _minutes(metres: float, speed: float) -> int:
@@ -110,5 +111,5 @@ def build_card(repository, lat: float, lon: float) -> dict:
         'notice_ids': list(NOTICES),
         'catalog_version': meta.get('version'),
         'osm_timestamp': graph.meta.get('timestamp'),
-        'attribution': '場所：臺北市教育局避難收容處所一覽表、公園處防災公園；路網：© OpenStreetMap contributors，ODbL 1.0',
+        'attribution': ATTRIBUTION,
     }

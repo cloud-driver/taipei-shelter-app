@@ -8,6 +8,7 @@ struct StubRequest: Sendable {
     let method: String?
     let contentType: String?
     let authorization: String?
+    let ifNoneMatch: String?
     let idempotencyKey: String?
     let body: Data?
 
@@ -18,6 +19,7 @@ struct StubRequest: Sendable {
         method = request.httpMethod
         contentType = request.value(forHTTPHeaderField: "Content-Type")
         authorization = request.value(forHTTPHeaderField: "Authorization")
+        ifNoneMatch = request.value(forHTTPHeaderField: "If-None-Match")
         idempotencyKey = request.value(forHTTPHeaderField: "Idempotency-Key")
         if let body = request.httpBody {
             self.body = body

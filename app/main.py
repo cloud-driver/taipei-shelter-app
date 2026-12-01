@@ -81,6 +81,7 @@ from .simulation import experiment
 from .v1_auth import GoogleVerifier, make_current_session
 from .v1_auth import make_router as make_auth_router
 from .v1_navigation import make_router as make_navigation_router
+from .v1_offline import make_router as make_offline_router
 
 ROOT = Path(__file__).resolve().parent.parent
 logger = logging.getLogger('anxing')
@@ -213,7 +214,7 @@ def create_app(
         response.headers.update(SECURITY_HEADERS)
         path = request.url.path
         if path.startswith('/api/'):
-            response.headers['Cache-Control'] = 'no-store'
+            response.headers.setdefault('Cache-Control', 'no-store')
         elif path in HTML_PAGES or path == '/sw.js' or path.startswith('/static/'):
             response.headers['Cache-Control'] = 'no-cache'
         if v1:
@@ -228,6 +229,8 @@ def create_app(
         errors = exc.errors()
         if is_v1(request.url.path) and any(error['type'] == 'json_invalid' for error in errors):
             return api_error_response(request_id_of(request), ApiError(400, '無法讀取 JSON。'))
+        if request.url.path.rstrip('/') == '/api/v1/evacuation-cards':
+            return api_error_response(request_id_of(request), ApiError(422, '欄位驗證失敗'))
         # Never echo passwords, tokens, or an entire sensitive input in validation responses.
         fields = [
             {'field': '.'.join(str(x) for x in e['loc']), 'message': e['msg']} for e in errors
@@ -1013,11 +1016,9 @@ def create_app(
         ]
         google_verifier = GoogleVerifier(client_ids) if client_ids else None
     app.include_router(make_auth_router(db, google_verifier, app.state.cursors, clock))
-    app.include_router(
-        make_navigation_router(
-            db, public_repository, make_current_session(db, clock), clock, in_taipei
-        )
-    )
+    current = make_current_session(db, clock)
+    app.include_router(make_navigation_router(db, public_repository, current, clock, in_taipei))
+    app.include_router(make_offline_router(public_repository, current, in_taipei, rate_attempt))
     app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
     return app
 

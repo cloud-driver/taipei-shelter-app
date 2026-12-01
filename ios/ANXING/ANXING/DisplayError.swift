@@ -56,6 +56,12 @@ struct DisplayError {
                 code = String(localized: "HTTP \(status)")
             case ShelterCatalog.LoadError.pageLimitExceeded:
                 message = String(localized: "無法讀取完整場所名冊，請重新整理。")
+            case let location as NavigationLocation.Issue:
+                message = location.message
+            case OfflineStoreError.cardLimit:
+                message = String(localized: "避難卡已達上限。")
+            case OfflineStoreError.inactiveAccount, OfflineStoreError.cardNotFound:
+                message = String(localized: "無法讀取這張避難卡。")
             case is KeychainStoreError:
                 message = String(localized: "無法存取本機登入憑證。")
             default:

@@ -32,6 +32,9 @@ fixtures = {
   'route-input' => request.call('/routes'),
   'created-route' => response.call('/routes', 'post', '201'),
   'route' => response.call('/routes/{route_id}', 'get', '200'),
+  'offline-bundle' => response.call('/offline-bundle', 'get', '200'),
+  'evacuation-card-input' => request.call('/evacuation-cards'),
+  'evacuation-card' => response.call('/evacuation-cards', 'post', '200'),
   'unauthorized' => error.call('401'),
   'not-found' => error.call('404'),
 }

@@ -6,25 +6,53 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "計算到避難場所的步行路線，只在使用 App 時讀取。"
+            "value": "計算到避難場所的步行路線與製作避難卡，只在使用 App 時讀取位置。"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your location is read only while you use the app to calculate a walking route to an evacuation site."
+            "value": "The app reads your location only while you use it to calculate a walking route or make an evacuation card."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ứng dụng chỉ đọc vị trí khi bạn đang sử dụng ứng dụng để tính tuyến đường đi bộ đến địa điểm sơ tán."
+            "value": "Ứng dụng chỉ đọc vị trí khi bạn đang sử dụng ứng dụng để tính tuyến đường đi bộ hoặc tạo thẻ sơ tán."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lokasi hanya dibaca saat Anda menggunakan aplikasi untuk menghitung rute jalan kaki ke lokasi evakuasi."
+            "value": "Aplikasi hanya membaca lokasi saat digunakan untuk menghitung rute jalan kaki atau membuat kartu evakuasi."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將您選擇匯出的避難卡圖片存到相簿。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the evacuation card image you choose to export to Photos."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu ảnh thẻ sơ tán mà bạn chọn xuất vào Ảnh."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan gambar kartu evakuasi yang Anda pilih untuk diekspor ke Foto."
           }
         }
       }
