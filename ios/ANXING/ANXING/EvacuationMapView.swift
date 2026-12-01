@@ -14,7 +14,6 @@ struct EvacuationMapView: View {
     @State private var showUnavailable = false
     @State private var mapSelection: String?
     @State private var sheetSelection: Selection?
-    @State private var controlsHeight: CGFloat?
     @State private var road = RoadReportDraft()
     @State private var rating: CheckIn?
 
@@ -34,35 +33,15 @@ struct EvacuationMapView: View {
 
     var body: some View {
         GeometryReader { layout in
-            let panelHeightLimit = layout.size.height * 0.52
             MapReader { reader in
                 map
                     .simultaneousGesture(
                         manualOriginGesture(reader), including: model.isDrill ? .all : .subviews
                     )
                     .safeAreaInset(edge: .bottom, spacing: 0) {
-                        VStack(spacing: 0) {
-                            Divider()
-                            Capsule()
-                                .fill(Theme.border)
-                                .frame(width: 36, height: 4)
-                                .padding(.top, Theme.Spacing.sm)
-                                .padding(.bottom, Theme.Spacing.xs)
-                                .accessibilityHidden(true)
-                            ScrollView {
-                                controls
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(.horizontal, Theme.Spacing.lg)
-                                    .padding(.top, Theme.Spacing.xs)
-                                    .padding(.bottom, Theme.Spacing.lg)
-                                    .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) {
-                                        controlsHeight = $0
-                                    }
-                            }
-                            .frame(height: min(controlsHeight ?? panelHeightLimit, panelHeightLimit))
-                            .scrollBounceBehavior(.basedOnSize)
+                        MapControlsPanel(availableHeight: layout.size.height) {
+                            controls
                         }
-                        .background(.regularMaterial)
                     }
             }
         }
@@ -539,6 +518,130 @@ struct EvacuationMapView: View {
             return rect.union(MKMapRect(x: point.x, y: point.y, width: 1, height: 1))
         }
         camera = .rect(rect.insetBy(dx: -padding, dy: -padding))
+    }
+}
+
+private struct MapControlsPanel<Content: View>: View {
+    private enum Detent: Int, CaseIterable {
+        case collapsed, medium, large
+
+        var fraction: CGFloat {
+            switch self {
+            case .collapsed: 0.30
+            case .medium: 0.52
+            case .large: 0.85
+            }
+        }
+
+        var title: LocalizedStringKey {
+            switch self {
+            case .collapsed: "收合"
+            case .medium: "中等"
+            case .large: "展開"
+            }
+        }
+    }
+
+    let availableHeight: CGFloat
+    @ViewBuilder let content: Content
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var detent: Detent = .medium
+    @State private var expanding = true
+    @State private var contentHeight: CGFloat?
+    @GestureState private var dragTranslation: CGFloat?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            grabber
+            ScrollView {
+                content
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, Theme.Spacing.lg)
+                    .padding(.top, Theme.Spacing.xs)
+                    .padding(.bottom, Theme.Spacing.lg)
+                    .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) {
+                        contentHeight = $0
+                    }
+            }
+            .frame(height: visibleControlsHeight)
+            .scrollBounceBehavior(.basedOnSize)
+            .animation(resizeAnimation, value: dragTranslation == nil)
+            .animation(resizeAnimation, value: detent)
+        }
+        .background(.regularMaterial)
+        .overlay(alignment: .top) {
+            Divider()
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var grabber: some View {
+        Capsule()
+            .fill(Theme.unknown)
+            .frame(width: 36, height: 4)
+            .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+            .contentShape(Rectangle())
+            .gesture(resizeGesture.exclusively(before: TapGesture().onEnded { cycleDetent() }))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("調整面板高度")
+            .accessibilityValue(detent.title)
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment: adjustDetent(by: 1)
+                case .decrement: adjustDetent(by: -1)
+                @unknown default: break
+                }
+            }
+    }
+
+    private var resizeGesture: some Gesture {
+        DragGesture(minimumDistance: 8, coordinateSpace: .global)
+            .updating($dragTranslation) { value, translation, transaction in
+                transaction.animation = nil
+                translation = value.translation.height
+            }
+            .onEnded { value in
+                let predictedHeight = controlsHeight(at: detent) - value.predictedEndTranslation.height
+                let candidates = [detent] + Detent.allCases.filter { $0 != detent }
+                if let nearest = candidates.min(by: {
+                    abs(controlsHeight(at: $0) - predictedHeight) < abs(controlsHeight(at: $1) - predictedHeight)
+                }) {
+                    select(nearest)
+                }
+            }
+    }
+
+    private var visibleControlsHeight: CGFloat {
+        let proposedHeight = controlsHeight(at: detent) - (dragTranslation ?? 0)
+        return min(max(proposedHeight, controlsHeight(at: .collapsed)), controlsHeight(at: .large))
+    }
+
+    private var resizeAnimation: Animation? {
+        reduceMotion || dragTranslation != nil ? nil : .snappy
+    }
+
+    private func controlsHeight(at detent: Detent) -> CGFloat {
+        let limit = max(0, availableHeight * detent.fraction - Theme.minTouchTarget)
+        return min(contentHeight ?? limit, limit)
+    }
+
+    private func cycleDetent() {
+        adjustDetent(by: expanding ? 1 : -1)
+    }
+
+    private func adjustDetent(by offset: Int) {
+        if let next = Detent(rawValue: detent.rawValue + offset) {
+            select(next)
+        }
+    }
+
+    private func select(_ next: Detent) {
+        detent = next
+        if next == .collapsed || next == .large {
+            expanding = next == .collapsed
+        }
     }
 }
 

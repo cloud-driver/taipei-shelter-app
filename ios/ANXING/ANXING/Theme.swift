@@ -24,6 +24,9 @@ enum Theme {
     /// 全 App 單一主色（冷靜公共服務藍）。
     static let accent = dynamicColor(light: (20, 90, 134), dark: (58, 144, 214))
 
+    static let actionAccent = dynamicColor(light: (20, 90, 134), dark: (160, 209, 245))
+    static let onActionAccent = dynamicColor(light: (255, 255, 255), dark: (0, 0, 0))
+
     /// 室外空曠處／防災公園。
     static let openSpace = dynamicColor(light: (30, 111, 80), dark: (76, 194, 146))
 

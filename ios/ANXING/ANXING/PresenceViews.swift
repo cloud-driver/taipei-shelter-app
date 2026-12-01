@@ -5,6 +5,8 @@ struct PresenceCard: View {
     let model: PresenceModel
     let onRate: (CheckIn) -> Void
 
+    private let cardShape = RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous)
+
     var body: some View {
         TimelineView(.periodic(from: .now, by: 15)) { timeline in
             if let current = model.current {
@@ -38,6 +40,7 @@ struct PresenceCard: View {
                     actionButtons(current, now: timeline.date)
                 }
                 .themeCard(tone: .success, padding: Theme.Spacing.md)
+                .background(Theme.surface, in: cardShape)
             } else if let departed = model.recentDeparture, departed.canRate(at: timeline.date) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     HStack(alignment: .top, spacing: Theme.Spacing.sm) {
@@ -53,6 +56,7 @@ struct PresenceCard: View {
                     ratingButton(departed, now: timeline.date)
                 }
                 .themeCard(tone: .accent, padding: Theme.Spacing.md)
+                .background(Theme.surface, in: cardShape)
             }
         }
     }
@@ -83,9 +87,8 @@ struct PresenceCard: View {
                 onRate(checkIn)
             } label: {
                 Label("評分", systemImage: "chart.bar.fill")
-                    .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(PresenceActionStyle(prominent: true))
         }
     }
 
@@ -94,10 +97,44 @@ struct PresenceCard: View {
             Task { await model.depart(current) }
         } label: {
             Text("我已離開")
-                .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(PresenceActionStyle(prominent: false))
         .disabled(model.isWriting)
+    }
+}
+
+private struct PresenceActionStyle: ButtonStyle {
+    let prominent: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        Action(configuration: configuration, prominent: prominent)
+    }
+
+    private struct Action: View {
+        @Environment(\.isEnabled) private var isEnabled
+
+        let configuration: Configuration
+        let prominent: Bool
+
+        var body: some View {
+            let shape = RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+            let filled = isEnabled && prominent
+            let enabledForeground = prominent ? Theme.onActionAccent : Theme.actionAccent
+            configuration.label
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.sm)
+                .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+                .foregroundStyle(isEnabled ? enabledForeground : Theme.unknown)
+                .background(filled ? Theme.actionAccent : Theme.surface, in: shape)
+                .overlay {
+                    if !filled {
+                        shape.strokeBorder(isEnabled ? Theme.actionAccent : Theme.border, lineWidth: 2)
+                    }
+                }
+                .scaleEffect(isEnabled && configuration.isPressed ? 0.98 : 1)
+                .contentShape(Rectangle())
+        }
     }
 }
 

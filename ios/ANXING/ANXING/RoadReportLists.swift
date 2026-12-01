@@ -139,13 +139,8 @@ struct AdminRoadReportsView: View {
 
     var body: some View {
         List {
+            statusFilter
             TranslationDraftNotice()
-            Picker("回報狀態", selection: $filter) {
-                ForEach(RoadReportStatus.allCases, id: \.self) { status in
-                    Text(status.roadLabel).tag(status)
-                }
-            }
-            .disabled(reviewing)
             if let reloadMessage {
                 ThemeBanner(tone: .notice, systemImage: "arrow.clockwise") {
                     Text(reloadMessage).font(.subheadline)
@@ -229,6 +224,39 @@ struct AdminRoadReportsView: View {
             }
             .interactiveDismissDisabled(reviewing)
         }
+    }
+
+    private var statusFilter: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: Theme.Spacing.sm) {
+                ForEach(RoadReportStatus.allCases, id: \.self) { status in
+                    let isSelected = status == filter
+                    Button {
+                        filter = status
+                    } label: {
+                        ThemeStatusChip(
+                            text: status.roadLabel,
+                            systemImage: isSelected ? "checkmark" : status.roadSymbol,
+                            tone: status.roadTone
+                        )
+                        .fixedSize(horizontal: true, vertical: false)
+                        .overlay {
+                            if isSelected {
+                                RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                                    .strokeBorder(Theme.accent, lineWidth: 2)
+                            }
+                        }
+                        .frame(minWidth: Theme.minTouchTarget, minHeight: Theme.minTouchTarget)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("回報狀態")
+        .disabled(reviewing)
     }
 
     @ViewBuilder

@@ -7236,6 +7236,98 @@
           }
         }
       }
+    },
+    "調整面板高度": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust panel height"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều chỉnh chiều cao bảng"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesuaikan tinggi panel"
+          }
+        }
+      }
+    },
+    "收合": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã thu gọn"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diperkecil"
+          }
+        }
+      }
+    },
+    "中等": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trung bình"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang"
+          }
+        }
+      }
+    },
+    "展開": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã mở rộng"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diperluas"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
