@@ -24,7 +24,9 @@ from .v1_navigation import (
     _route_status,
     _selected_shelters,
     _shelter_body,
+    opening_rows,
 )
+from .v1_notifications import enqueue_notification, send_route_notifications
 
 ShelterID = Annotated[str, Path(pattern=r'^[A-Za-z0-9._:-]{1,120}$')]
 
@@ -213,6 +215,15 @@ def _arrive(conn, repository, in_taipei, user_id, body, now):
             ),
         )
         present = _present(conn, event_id, user_id)
+        enqueue_notification(
+            conn,
+            [user_id],
+            'crowd_rating_requested',
+            {'check_in_id': present['check_in_id']},
+            event_id,
+            present['rating_deadline'],
+            now=now,
+        )
         status = 201
     conn.execute(
         "UPDATE v1_routes SET status='completed',check_in_id=? WHERE route_id=?",
@@ -250,8 +261,10 @@ def refresh_crowd_state(conn, event_id, now, *, bump_revision=True):
         'WHERE event_id=? GROUP BY shelter_id) AND expires_at>?',
         (event_id, event_id, now),
     )
+    forced_pauses = set()
     for row in overrides:
         if row['action'] == 'force_pause':
+            forced_pauses.add(row['shelter_id'])
             paused.add(row['shelter_id'])
         else:
             paused.discard(row['shelter_id'])
@@ -271,18 +284,24 @@ def refresh_crowd_state(conn, event_id, now, *, bump_revision=True):
             'INSERT INTO v1_crowd_pauses VALUES (?,?)',
             ((event_id, shelter_id) for shelter_id in newly_paused),
         )
-        if newly_paused:
-            conn.execute(
-                "UPDATE v1_routes SET status='reroute_required',reroute_reason='shelter_crowded' "
-                "WHERE event_id=? AND status='active' AND valid_until>? "
-                'AND shelter_id IN (SELECT value FROM json_each(?))',
-                (event_id, now, json.dumps(sorted(newly_paused))),
-            )
         if bump_revision:
             conn.execute(
                 'UPDATE v1_drill_events SET routing_revision=routing_revision+1 WHERE event_id=?',
                 (event_id,),
             )
+        for reason, sites in (
+            ('shelter_paused', newly_paused & forced_pauses),
+            ('shelter_crowded', newly_paused - forced_pauses),
+        ):
+            if not sites:
+                continue
+            routes = conn.execute(
+                "UPDATE v1_routes SET status='reroute_required',reroute_reason=? "
+                "WHERE event_id=? AND status='active' AND valid_until>? "
+                'AND shelter_id IN (SELECT value FROM json_each(?)) RETURNING route_id,user_id',
+                (reason, event_id, now, json.dumps(sorted(sites))),
+            ).fetchall()
+            send_route_notifications(conn, routes, event_id, reason, now)
     return {site: 'reported' for site in checked} | {site: 'paused' for site in paused}, checked
 
 
@@ -385,7 +404,9 @@ def make_router(db, repository, current, clock, in_taipei):
             site = _site(conn, repository, event, shelter_id)
             states, counts = refresh_crowd_state(conn, event_id, now)
             crowd_status = states.get(shelter_id, 'unknown')
-            shelter = _shelter_body(repository, site, event, crowd_status)
+            shelter = _shelter_body(
+                repository, site, event, crowd_status, opening_rows(conn, event).get(shelter_id)
+            )
             active = conn.execute(
                 'SELECT COUNT(*) AS total FROM v1_check_ins '
                 "WHERE event_id=? AND shelter_id=? AND status='present'",
@@ -431,7 +452,11 @@ def make_router(db, repository, current, clock, in_taipei):
             states, _ = refresh_crowd_state(conn, event_id, now)
             return {
                 'shelter': _shelter_body(
-                    repository, site, event, states.get(shelter_id, 'unknown')
+                    repository,
+                    site,
+                    event,
+                    states.get(shelter_id, 'unknown'),
+                    opening_rows(conn, event).get(shelter_id),
                 ),
                 'action': body.action,
                 'expires_at': _iso(expires_at) if expires_at is not None else None,

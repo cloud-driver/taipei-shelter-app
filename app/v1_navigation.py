@@ -35,6 +35,8 @@ POLICY = {
     'gps_min_sample_gap_seconds': 5,
 }
 NOTICE = '演練中。路線與場所狀態為演練資料，不代表現場狀況。'
+REAL_NOTICE = '依使用者回報，未經官方查證。請以官方指引、廣播與 119 指示為準。優先前往室外空曠處。'
+OPEN_END = 253402300799.0
 VERSION_PATTERN = re.compile(r'[A-Za-z0-9._:-]{1,120}')
 WALKING = Needs()
 ACTIVE_ROUTES = ('active', 'reroute_required')
@@ -81,6 +83,16 @@ def create_tables(db):
             'FOREIGN KEY(event_id, shelter_id) REFERENCES v1_drill_shelters(event_id, shelter_id))'
         )
         conn.execute('CREATE INDEX IF NOT EXISTS v1_route_event ON v1_routes(event_id)')
+        event_columns = {
+            column['name'] for column in conn.execute('PRAGMA table_info(v1_drill_events)')
+        }
+        for name, definition in (
+            ('mode', "TEXT NOT NULL DEFAULT 'drill' CHECK(mode IN ('drill','real'))"),
+            ('earthquake_id', 'TEXT'),
+            ('ended_at', 'REAL'),
+        ):
+            if name not in event_columns:
+                conn.execute(f'ALTER TABLE v1_drill_events ADD COLUMN {name} {definition}')
         columns = {column['name'] for column in conn.execute('PRAGMA table_info(v1_routes)')}
         if 'reroute_reason' not in columns:
             conn.execute('ALTER TABLE v1_routes ADD COLUMN reroute_reason TEXT')
@@ -109,7 +121,7 @@ def _check_snapshots(repository, event):
     if loaded != expected:
         raise ApiError(
             503,
-            '目前的名冊或路網與演練指定的版本不符。',
+            '目前的名冊或路網與事件指定的版本不符。',
             details={'event': expected, 'loaded': loaded},
         )
 
@@ -140,39 +152,40 @@ def _drill_exclusion(site):
 
 def _select_shelters(repository, districts, shelter_ids):
     catalog, _ = repository.load()
-    if districts:
-        selected = {
-            site['id']
-            for site in catalog
-            if site['district'] in districts and _drill_exclusion(site) is None
-        }
-    else:
+    selected = {
+        site['id']
+        for site in catalog
+        if (districts and site['district'] in districts or not districts and not shelter_ids)
+        and _drill_exclusion(site) is None
+    }
+    if shelter_ids:
         by_id = {site['id']: site for site in catalog}
-        selected = set(shelter_ids)
         errors = []
-        for shelter_id in sorted(selected):
+        for shelter_id in sorted(set(shelter_ids)):
             reason = _drill_exclusion(by_id.get(shelter_id))
             if reason:
                 errors.append(f'{shelter_id}（{reason}）')
         if errors:
-            raise ValueError('無法納入演練的場所：' + '、'.join(errors))
+            raise ValueError('無法納入事件的場所：' + '、'.join(errors))
+        selected.update(shelter_ids)
     if not selected:
-        raise ValueError('沒有符合條件的演練場所')
+        raise ValueError('沒有符合條件的事件場所')
     return sorted(selected)
 
 
 def event_body(event):
+    end = event['ended_at'] if event['ended_at'] is not None else event['ends_at']
     return {
         'event_id': event['event_id'],
-        'mode': 'drill',
+        'mode': event['mode'],
         'title': event['title'],
         'starts_at': utc_iso(datetime.fromtimestamp(event['starts_at'], UTC)),
-        'ends_at': utc_iso(datetime.fromtimestamp(event['ends_at'], UTC)),
+        'ends_at': utc_iso(datetime.fromtimestamp(end, UTC)) if end != OPEN_END else None,
         'graph_version': event['graph_version'],
         'catalog_version': event['catalog_version'],
         'routing_revision': event['routing_revision'],
-        'earthquake_id': None,
-        'notice': NOTICE,
+        'earthquake_id': event['earthquake_id'],
+        'notice': REAL_NOTICE if event['mode'] == 'real' else NOTICE,
         'policy': POLICY,
     }
 
@@ -180,14 +193,14 @@ def event_body(event):
 def _event(conn, event_id):
     event = conn.execute('SELECT * FROM v1_drill_events WHERE event_id=?', (event_id,)).fetchone()
     if event is None:
-        raise ApiError(404, '找不到演練事件。')
+        raise ApiError(404, '找不到事件。')
     return event
 
 
 def _event_for_navigation(conn, event_id, now):
     event = _event(conn, event_id)
-    if not event['starts_at'] <= now < event['ends_at']:
-        raise ApiError(409, '演練事件尚未開始或已結束。', code='EVENT_NOT_ACTIVE')
+    if event['ended_at'] is not None or not event['starts_at'] <= now < event['ends_at']:
+        raise ApiError(409, '事件尚未開始或已結束。', code='EVENT_NOT_ACTIVE')
     return event
 
 
@@ -204,7 +217,24 @@ def _selected_shelters(conn, repository, event_id):
         raise ApiError(503, '名冊快照缺少已排定的演練場所。') from error
 
 
-def _navigation_disabled_reason(repository, site, *, crowd_paused):
+def opening_rows(conn, event):
+    return {
+        row['shelter_id']: row
+        for row in conn.execute(
+            'SELECT * FROM v1_shelter_opening_audit WHERE event_id=? '
+            'AND (shelter_id,version) IN (SELECT shelter_id,MAX(version) '
+            'FROM v1_shelter_opening_audit WHERE event_id=? GROUP BY shelter_id)',
+            (event['event_id'], event['event_id']),
+        )
+    }
+
+
+def _navigation_disabled_reason(repository, site, event, opening, *, crowd_paused):
+    if event['mode'] == 'real' and shelter_kind(site) == 'shelter':
+        if opening is None or opening['status'] == 'unknown':
+            return 'opening_unconfirmed'
+        if opening['status'] == 'closed':
+            return 'closed'
     if crowd_paused:
         return 'crowd_paused'
     if site['lat'] is None or site['lon'] is None or not repository.snaps(site):
@@ -212,29 +242,84 @@ def _navigation_disabled_reason(repository, site, *, crowd_paused):
     return None
 
 
-def _shelter_body(repository, site, event, crowd_status):
+def _shelter_body(repository, site, event, crowd_status, opening=None):
     location = None
     if site['lat'] is not None and site['lon'] is not None:
         location = {'lat': site['lat'], 'lon': site['lon']}
     disabled_reason = _navigation_disabled_reason(
-        repository, site, crowd_paused=crowd_status == 'paused'
+        repository, site, event, opening, crowd_paused=crowd_status == 'paused'
     )
+    real = event['mode'] == 'real'
+    published = opening is not None and opening['status'] != 'unknown'
+    operational = 'open' if not real or shelter_kind(site) == 'refuge' else 'unknown'
+    opening_body = None
+    if published:
+        operational = opening['status']
+        opening_body = {
+            'status': operational,
+            'basis_source': opening['basis_source'],
+            'basis_url': opening['basis_url'],
+            'basis_published_at': utc_iso(
+                datetime.fromtimestamp(opening['basis_published_at'], UTC)
+            ),
+            'set_at': utc_iso(datetime.fromtimestamp(opening['set_at'], UTC)),
+            'version': opening['version'],
+        }
     return {
         'shelter_id': site['id'],
         'name': site['name'],
         'district': site['district'],
         'kind': shelter_kind(site),
         'location': location,
-        'operational_status': 'open',
-        'status_source': 'drill',
+        'operational_status': operational,
+        'status_source': 'official_notice' if published else ('catalog' if real else 'drill'),
         'crowd_status': crowd_status,
         'navigation_enabled': disabled_reason is None,
         'navigation_disabled_reason': disabled_reason,
         'entrance_step_free': 'unknown',
         'entrance': None,
-        'status_updated_at': utc_iso(datetime.fromtimestamp(event['created_at'], UTC)),
-        'opening': None,
+        'status_updated_at': utc_iso(
+            datetime.fromtimestamp(opening['set_at'] if opening else event['created_at'], UTC)
+        ),
+        'opening': opening_body,
     }
+
+
+def insert_event(
+    conn, repository, *, title, mode, start, end, now, earthquake_id, districts, shelter_ids
+):
+    if conn.execute(
+        'SELECT 1 FROM v1_drill_events WHERE starts_at<? AND COALESCE(ended_at,ends_at)>? LIMIT 1',
+        (end, start),
+    ).fetchone():
+        raise ApiError(409, '事件時段與既有事件重疊', code='EVENT_ALREADY_ACTIVE')
+    versions = snapshot_versions(repository)
+    try:
+        selected = _select_shelters(repository, districts, shelter_ids)
+    except ValueError as error:
+        raise ApiError(422, str(error)) from None
+    event_id = str(uuid.uuid4())
+    conn.execute(
+        'INSERT INTO v1_drill_events '
+        '(event_id,title,starts_at,ends_at,created_at,graph_version,catalog_version,mode,earthquake_id) '
+        'VALUES (?,?,?,?,?,?,?,?,?)',
+        (
+            event_id,
+            title,
+            start,
+            end,
+            now,
+            versions['graph_version'],
+            versions['catalog_version'],
+            mode,
+            earthquake_id,
+        ),
+    )
+    conn.executemany(
+        'INSERT INTO v1_drill_shelters VALUES (?,?)',
+        ((event_id, shelter_id) for shelter_id in selected),
+    )
+    return _event(conn, event_id)
 
 
 def create_drill_event(db, repository, title, starts_at, ends_at, districts, shelter_ids):
@@ -247,35 +332,19 @@ def create_drill_event(db, repository, title, starts_at, ends_at, districts, she
     start, end = start.timestamp(), end.timestamp()
     if start >= end:
         raise ValueError('演練結束時間必須晚於開始時間')
-    versions = snapshot_versions(repository)
-    selected = _select_shelters(repository, districts, shelter_ids)
-    event_id = str(uuid.uuid4())
     with db.transaction() as conn:
-        if conn.execute(
-            'SELECT 1 FROM v1_drill_events WHERE starts_at<? AND ends_at>? LIMIT 1', (end, start)
-        ).fetchone():
-            raise ValueError('演練時段與既有事件重疊')
-        conn.execute(
-            'INSERT INTO v1_drill_events '
-            '(event_id, title, starts_at, ends_at, created_at, graph_version, catalog_version) '
-            'VALUES (?,?,?,?,?,?,?)',
-            (
-                event_id,
-                title,
-                start,
-                end,
-                time.time(),
-                versions['graph_version'],
-                versions['catalog_version'],
-            ),
+        event = insert_event(
+            conn,
+            repository,
+            title=title,
+            mode='drill',
+            start=start,
+            end=end,
+            now=time.time(),
+            earthquake_id=None,
+            districts=districts,
+            shelter_ids=shelter_ids,
         )
-        conn.executemany(
-            'INSERT INTO v1_drill_shelters VALUES (?,?)',
-            ((event_id, shelter_id) for shelter_id in selected),
-        )
-        event = conn.execute(
-            'SELECT * FROM v1_drill_events WHERE event_id=?', (event_id,)
-        ).fetchone()
     return event_body(event)
 
 
@@ -330,15 +399,17 @@ def _route_steps(graph, edge_ids, node_ids):
     return steps
 
 
-def _destination_pool(repository, selected, destination_id, paused):
+def _destination_pool(repository, selected, destination_id, paused, event, openings):
     def disabled_reason(site):
-        return _navigation_disabled_reason(repository, site, crowd_paused=site['id'] in paused)
+        return _navigation_disabled_reason(
+            repository, site, event, openings.get(site['id']), crowd_paused=site['id'] in paused
+        )
 
     if destination_id is None:
         return [site for site in selected if disabled_reason(site) is None]
     site = next((site for site in selected if site['id'] == destination_id), None)
     if site is None:
-        raise ApiError(404, '找不到這場演練的指定場所。')
+        raise ApiError(404, '找不到此事件的指定場所。')
     reason = disabled_reason(site)
     if reason is not None:
         raise ApiError(
@@ -358,7 +429,7 @@ def _compute_route(repository, origin, destinations, blocked=None, multipliers=N
     _, start = starts[0]
     targets = [(repository.snaps(site)[0][1], site) for site in destinations]
     if not targets:
-        raise ApiError(409, '找不到可導航的演練場所。', code='NO_ROUTE')
+        raise ApiError(409, '找不到可導航的場所。', code='NO_ROUTE')
     distances, previous = graph.dijkstra(
         start,
         WALKING,
@@ -382,7 +453,7 @@ def _compute_route(repository, origin, destinations, blocked=None, multipliers=N
                 actual[node] = distances[node]
         reachable.append((actual[node], site['id'], node, site))
     if not reachable:
-        raise ApiError(409, '找不到可抵達演練場所的步行路線。', code='NO_ROUTE')
+        raise ApiError(409, '找不到可抵達場所的步行路線。', code='NO_ROUTE')
     distance, _, target, site = min(reachable)
     node_ids, edge_ids = graph.path(start, target, previous)
     return site, {
@@ -455,7 +526,9 @@ def _prepare_route(conn, repository, user_id, body, now, in_taipei):
             'SELECT shelter_id FROM v1_crowd_pauses WHERE event_id=?', (event_id,)
         )
     }
-    destinations = _destination_pool(repository, selected, body.destination_shelter_id, paused)
+    destinations = _destination_pool(
+        repository, selected, body.destination_shelter_id, paused, event, opening_rows(conn, event)
+    )
     return event, destinations
 
 
@@ -513,6 +586,8 @@ def make_router(db, repository, current, clock, in_taipei):
     def refresh_routing(conn, event_id, now):
         event = _event(conn, event_id)
         revision = event['routing_revision']
+        if event['ended_at'] is not None or event['ends_at'] <= now:
+            return revision
         refresh_road_state(conn, event_id, now)
         latest = _event(conn, event_id)['routing_revision']
         refresh_crowd_state(conn, event_id, now, bump_revision=revision == latest)
@@ -523,10 +598,11 @@ def make_router(db, repository, current, clock, in_taipei):
         now = clock()
         with db.transaction() as conn:
             event = conn.execute(
-                'SELECT * FROM v1_drill_events WHERE starts_at<=? AND ends_at>?', (now, now)
+                'SELECT * FROM v1_drill_events WHERE starts_at<=? AND ends_at>? AND ended_at IS NULL',
+                (now, now),
             ).fetchone()
             if event is None:
-                raise ApiError(404, '目前沒有進行中的演練。', code='NO_ACTIVE_EVENT')
+                raise ApiError(404, '目前沒有進行中的事件。', code='NO_ACTIVE_EVENT')
             refresh_crowd_state(conn, event['event_id'], now)
             return event_body(_event(conn, event['event_id']))
 
@@ -555,6 +631,7 @@ def make_router(db, repository, current, clock, in_taipei):
             event = _event_for_navigation(conn, event_id, now)
             _check_snapshots(repository, event)
             selected = _selected_shelters(conn, repository, event_id)
+            openings = opening_rows(conn, event)
             states, _ = refresh_crowd_state(conn, event_id, now)
             revision = _event(conn, event_id)['routing_revision']
         page = [
@@ -567,7 +644,13 @@ def make_router(db, repository, current, clock, in_taipei):
             next_cursor = cursors.encode({'after': page[size - 1]['id'], 'filters': filters})
         return {
             'items': [
-                _shelter_body(repository, site, event, states.get(site['id'], 'unknown'))
+                _shelter_body(
+                    repository,
+                    site,
+                    event,
+                    states.get(site['id'], 'unknown'),
+                    openings.get(site['id']),
+                )
                 for site in page[:size]
             ],
             'next_cursor': next_cursor,

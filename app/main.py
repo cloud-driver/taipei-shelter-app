@@ -10,6 +10,7 @@ Layout of ``create_app``:
 All drill data is synthetic; nothing here promises real shelter space or rescue dispatch.
 """
 
+import asyncio
 import csv
 import hashlib
 import io
@@ -20,7 +21,7 @@ import secrets
 import sqlite3
 import time
 import uuid
-from contextlib import closing
+from contextlib import asynccontextmanager, closing, suppress
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
@@ -80,7 +81,12 @@ from .security import (
 from .simulation import experiment
 from .v1_auth import GoogleVerifier, make_current_session
 from .v1_auth import make_router as make_auth_router
+from .v1_earthquakes import get_api_key, make_fetcher, sync_once
+from .v1_earthquakes import make_router as make_earthquake_router
+from .v1_email import smtp_sender, work_once
+from .v1_events import make_router as make_event_router
 from .v1_navigation import make_router as make_navigation_router
+from .v1_notifications import make_router as make_notification_router
 from .v1_offline import make_router as make_offline_router
 from .v1_presence import make_router as make_presence_router
 from .v1_road import make_router as make_road_router
@@ -151,15 +157,50 @@ def public_allocation(row, conn):
 
 
 def create_app(
-    db_path=None, admin_token=None, public_data_dir=None, google_verifier=None, clock=None
+    db_path=None,
+    admin_token=None,
+    public_data_dir=None,
+    google_verifier=None,
+    clock=None,
+    cwa_fetcher=None,
 ):
     db = Database(db_path or DATA_DIR / 'shelter.sqlite3')
     secret = admin_token or admin_secret(DATA_DIR)
     dummy = password_hash('synthetic-dummy-password')
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        async def run_job(job, dependency, delay, name):
+            while True:
+                try:
+                    await asyncio.to_thread(job, db, dependency, clock)
+                except sqlite3.Error:
+                    logging.getLogger(__name__).warning('%s_database_unavailable', name)
+                await asyncio.sleep(delay)
+
+        workers = []
+        if os.environ.get('SHELTER_BACKGROUND_JOBS') == '1':
+            if sender := smtp_sender():
+                workers.append(asyncio.create_task(run_job(work_once, sender, 10, 'email_worker')))
+            if cwa_fetcher is not None or (key := get_api_key()):
+                fetcher = cwa_fetcher if cwa_fetcher is not None else make_fetcher(key)
+                workers.append(asyncio.create_task(run_job(sync_once, fetcher, 5, 'cwa_worker')))
+            else:
+                logging.getLogger(__name__).warning('cwa_sync_disabled')
+        try:
+            yield
+        finally:
+            for worker in workers:
+                worker.cancel()
+            for worker in workers:
+                with suppress(asyncio.CancelledError):
+                    await worker
+
     app = FastAPI(
         title='臺北官方避難名冊・OSM導航與演練 API',
         version=API_VERSION,
         docs_url=None,
+        lifespan=lifespan,
         redoc_url=None,
         description='macOS / Debian 後端：官方名冊、OSM步行路線參考與OSM無障礙標記；容量分流與供需實驗使用合成資料。不提供官方即時預警、現場查核或救援派遣。',
     )
@@ -1019,9 +1060,12 @@ def create_app(
         google_verifier = GoogleVerifier(client_ids) if client_ids else None
     app.include_router(make_auth_router(db, google_verifier, app.state.cursors, clock))
     current = make_current_session(db, clock)
+    app.include_router(make_notification_router(db, current, app.state.cursors, clock))
+    app.include_router(make_earthquake_router(db, current, app.state.cursors, clock))
     app.include_router(make_navigation_router(db, public_repository, current, clock, in_taipei))
     app.include_router(make_road_router(db, public_repository, current, clock, in_taipei))
     app.include_router(make_presence_router(db, public_repository, current, clock, in_taipei))
+    app.include_router(make_event_router(db, public_repository, current, app.state.cursors, clock))
     app.include_router(make_offline_router(public_repository, current, in_taipei, rate_attempt))
     app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
     return app

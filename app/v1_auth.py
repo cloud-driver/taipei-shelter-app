@@ -1,12 +1,12 @@
 """B1: Google sign-in, App sessions and account roles under ``/api/v1``.
 
-Contract: ``docs/api/ANXING-API-v0.3.md`` (第一人｜帳號) and the OpenAPI schemas ``GoogleLogin``,
+Contract: ``docs/api/ANXING-API-v0.4.md`` (第一人｜帳號) and the OpenAPI schemas ``GoogleLogin``,
 ``Session``, ``User``, ``AdminUser``, ``AccountAccessInput``.
 
 * **Google ID token**: RS256 signature checked with Google's published keys (fetched over HTTPS
   and cached for the time Google's ``Cache-Control`` allows), issuer, audience (the configured
-  OAuth client IDs), expiry and issued-at. The account is keyed by the token's ``sub`` only; no
-  e-mail or name is stored.
+  OAuth client IDs), expiry and issued-at. Accounts use Google's ``sub`` as their identity.
+  Verified email is stored with notification preferences.
 * **Sessions** are bound to one app installation (``device_id``). The access token lives
   15 minutes; the refresh token rotates on every refresh and the session ends 30 days after
   sign-in. Only SHA-256 digests of tokens are stored. Re-using a rotated refresh token revokes the
@@ -37,6 +37,8 @@ from pydantic import BeforeValidator, Field, StringConstraints
 from .api_v1 import PREFIX, ApiError, page_limit, utc_iso
 from .models import Model
 from .security import client_ip, digest
+from .v1_notifications import create_tables as create_notification_tables
+from .v1_notifications import disable_email, update_account_email
 
 ACCESS_TTL = 15 * 60
 SESSION_LIFETIME = 30 * 24 * 3600
@@ -217,7 +219,7 @@ def _session_body(user, access, refresh, access_expires, expires_at):
         'access_expires_at': _iso(access_expires),
         'refresh_token': refresh,
         'refresh_expires_at': _iso(expires_at),
-        'user': {'user_id': user['user_id'], 'role': user['role']},
+        'user': {'user_id': user['user_id'], 'role': user['role'], 'email': user['email']},
     }
 
 
@@ -248,7 +250,7 @@ def grant_admin(db, google_sub: str, clock=time.time) -> dict:
         if row is None:
             user_id = str(uuid.uuid4())
             conn.execute(
-                'INSERT INTO v1_users VALUES (?,?,?,?,?,?,?)',
+                'INSERT INTO v1_users (user_id,google_sub,role,status,version,created_at,last_login_at) VALUES (?,?,?,?,?,?,?)',
                 (user_id, google_sub, 'admin', 'active', 1, now, None),
             )
             before = None
@@ -289,7 +291,8 @@ def make_current_session(db, clock=time.time):
         conn = db.connect()
         try:
             row = conn.execute(
-                'SELECT s.*, u.role, u.status FROM v1_sessions s JOIN v1_users u USING(user_id) '
+                'SELECT s.*, u.role, u.status, p.email FROM v1_sessions s JOIN v1_users u USING(user_id) '
+                'LEFT JOIN v1_user_notification_settings p ON p.user_id=u.user_id AND p.email_verified=1 '
                 'WHERE s.access_hash=? AND s.revoked_at IS NULL',
                 (digest(authorization[7:].strip()),),
             ).fetchone()
@@ -318,6 +321,7 @@ def make_admin_dependency(current):
 def make_router(db, verifier: GoogleVerifier | None, cursors, clock=time.time):
     """``verifier`` is None when no Google client ID is configured: sign-in answers 503."""
     create_tables(db)
+    create_notification_tables(db)
     router = APIRouter(prefix=PREFIX, tags=['帳號'])
     current = make_current_session(db, clock)
     admin = make_admin_dependency(current)
@@ -331,12 +335,19 @@ def make_router(db, verifier: GoogleVerifier | None, cursors, clock=time.time):
             raise ApiError(503, '伺服器尚未設定 Google 登入', headers={'Retry-After': '3600'})
         claims = verifier.verify(body.id_token)
         sub = str(claims['sub'])
+        email = claims.get('email')
+        if (
+            claims.get('email_verified') is not True
+            or not isinstance(email, str)
+            or not re.fullmatch(r'[^@\s]+@[^@\s]+', email)
+        ):
+            email = None
         with db.transaction() as conn:
             user = conn.execute('SELECT * FROM v1_users WHERE google_sub=?', (sub,)).fetchone()
             if user is None:
                 user_id = str(uuid.uuid4())
                 conn.execute(
-                    'INSERT INTO v1_users VALUES (?,?,?,?,?,?,?)',
+                    'INSERT INTO v1_users (user_id,google_sub,role,status,version,created_at,last_login_at) VALUES (?,?,?,?,?,?,?)',
                     (user_id, sub, 'member', 'active', 1, now, now),
                 )
                 user = conn.execute('SELECT * FROM v1_users WHERE user_id=?', (user_id,)).fetchone()
@@ -345,6 +356,7 @@ def make_router(db, verifier: GoogleVerifier | None, cursors, clock=time.time):
             conn.execute(
                 'UPDATE v1_users SET last_login_at=? WHERE user_id=?', (now, user['user_id'])
             )
+            update_account_email(conn, user['user_id'], email, now)
             # One installation, one session: a new sign-in replaces any earlier one on the device.
             revoke_sessions(conn, 'device_id=?', (body.device_id,), 'new_sign_in_on_device', now)
             expires_at = now + SESSION_LIFETIME
@@ -365,7 +377,9 @@ def make_router(db, verifier: GoogleVerifier | None, cursors, clock=time.time):
                     None,
                 ),
             )
-        return _session_body(user, access, refresh, access_expires, expires_at)
+        return _session_body(
+            dict(user) | {'email': email}, access, refresh, access_expires, expires_at
+        )
 
     @router.post('/auth/refresh')
     def refresh(body: RefreshRequest, request: Request):
@@ -376,7 +390,8 @@ def make_router(db, verifier: GoogleVerifier | None, cursors, clock=time.time):
             _rate(conn, 'v1-refresh:' + client_ip(request), *REFRESH_RATE, now)
         with db.transaction() as conn:
             row = conn.execute(
-                'SELECT s.*, u.role, u.status FROM v1_sessions s JOIN v1_users u USING(user_id) '
+                'SELECT s.*, u.role, u.status, p.email FROM v1_sessions s JOIN v1_users u USING(user_id) '
+                'LEFT JOIN v1_user_notification_settings p ON p.user_id=u.user_id AND p.email_verified=1 '
                 'WHERE s.refresh_hash=? AND s.revoked_at IS NULL',
                 (token_hash,),
             ).fetchone()
@@ -405,19 +420,17 @@ def make_router(db, verifier: GoogleVerifier | None, cursors, clock=time.time):
                 )
         if row is None:
             raise invalid
-        user = {'user_id': row['user_id'], 'role': row['role']}
-        return _session_body(user, access, new_refresh, access_expires, row['expires_at'])
+        return _session_body(row, access, new_refresh, access_expires, row['expires_at'])
 
     @router.post('/auth/logout', status_code=204)
     def logout(session=Depends(current)):
         with db.transaction() as conn:
             revoke_sessions(conn, 'session_id=?', (session['session_id'],), 'logout', clock())
-            # B5 adds device push registrations; they are removed here too.
         return Response(status_code=204)
 
     @router.get('/me')
     def me(session=Depends(current)):
-        return {'user_id': session['user_id'], 'role': session['role']}
+        return {'user_id': session['user_id'], 'role': session['role'], 'email': session['email']}
 
     @router.get('/admin/users')
     def list_users(
@@ -487,6 +500,8 @@ def make_router(db, verifier: GoogleVerifier | None, cursors, clock=time.time):
                 'UPDATE v1_users SET role=?, status=?, version=version+1 WHERE user_id=?',
                 (body.role, body.status, user_id),
             )
+            if body.status == 'disabled':
+                disable_email(conn, user_id)
             after = conn.execute('SELECT * FROM v1_users WHERE user_id=?', (user_id,)).fetchone()
             conn.execute(
                 'INSERT INTO v1_access_audit (actor, target_user_id, before, after, reason, '

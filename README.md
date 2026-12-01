@@ -103,7 +103,7 @@ cd taipei-shelter
 | `app/daan_experiment.py` | W4：A／B／C 策略套用大安區真實路網與名冊容量 |
 | `app/card.py` | 地震避難卡資料（`POST /api/card`，頁面 `/card`） |
 | `app/card_places.py` | 網頁避難卡地址與地標查詢（`POST /api/card/places`） |
-| `app/api_v1.py` | App 用新版 API 骨架（`/api/v1`）：錯誤格式、`Idempotency-Key`、分頁游標、健康檢查；契約見 `docs/api/` |
+| `app/api_v1.py` | App 用新版 API 骨架（`/api/v1`）：錯誤格式、`Idempotency-Key`、分頁游標、健康檢查；契約見 [v0.4 Markdown](docs/api/ANXING-API-v0.4.md) 與 [OpenAPI](docs/api/anxing-openapi-v0.4.yaml) |
 | `app/v1_auth.py` | App 的 Google 登入、工作階段與管理員權限 |
 | `app/v1_navigation.py` | App 的演練事件、名冊場所分頁、步行算路與本人路線查詢 |
 | `static/` | 原生 HTML/CSS/JS 前端（`vendor/` 為 Leaflet） |
@@ -167,6 +167,18 @@ npx prettier@3.3.3 --check "static/*.{js,html,css}"
 
 完整指令、systemd、Nginx、備份與驗證方式見 `docs/DEBIAN.md`。本次只在 macOS 實測，未聲稱已在 Debian 實機執行。
 
+## iOS App 的後端設定
+
+安行 App 使用 `/api/v1`，支援 Google 登入、通知收件匣、氣象署地震報告及演練／真實事件管理。背景工作預設關閉，部署時才配置授權碼及 SMTP。Email 只寄到已驗證的 Google 帳號地址，地震報告與改道可個別開啟。 [Debian 設定及指令](docs/DEBIAN.md#氣象署同步與-email)
+
+| 環境變數 | 用途 |
+|---|---|
+| `SHELTER_GOOGLE_CLIENT_IDS` | 後端允許的 Google OAuth Client ID。 |
+| `SHELTER_BACKGROUND_JOBS` | 設為 `1` 啟用 FastAPI 背景工作。 |
+| `SHELTER_CWA_API_KEY`、`SHELTER_CWA_API_KEY_FILE` | 氣象署授權碼直接設定或指定檔案，直接設定優先。 |
+| `SHELTER_SMTP_ENV_FILE` | SMTP 設定檔路徑。 |
+| `SHELTER_SMTP_HOST`、`SHELTER_SMTP_PORT`、`SHELTER_SMTP_USER`、`SHELTER_SMTP_PASS`、`SHELTER_SMTP_MAIL_FROM`、`SHELTER_SMTP_MAIL_FROM_NAME` | 逐項覆寫 SMTP 檔案設定。 |
+
 ## 資料整備與匯入
 
 `data/demo.json` 是可檢查的標準格式，`docs/DATA_DICTIONARY.md` 說明欄位。
@@ -206,11 +218,11 @@ SHELTER_DATA_DIR=/path/to/new-store ./start.sh
 
 | 項目 | 本次狀態 |
 |---|---|
-| 官方強震即時速報、資格、再發布授權 | 未接入；只做演練事件 |
-| 官方震後報告自動同步 | 未接入；事件模型與版本 API 已提供 |
+| 官方強震即時速報、資格、再發布授權 | 未接入。震後報告的讀取與事件管理見 iOS App 設定。 |
+| 官方震後報告正式聯調 | 已以公開樣本及替身驗證同步、去重和查詢。正式環境的 CWA 連線待驗證。 |
 | 全市官方場所與 OSM 步行路網 | 已整備官方419筆收容、13筆防災公園、22443筆防空；161478節點／221520路段；里界人口仍未接入 |
 | 現場開設、入口查核、即時空位 | 未取得；公開頁標示未知／名冊暫停用，演練頁另有合成狀態 |
-| Flutter／iOS App、實機定位、APNs／Critical Alerts | 不在此後端與測試網頁交付內，尚未實作 |
+| iOS 實機、背景推播 | iOS 介面已實作，實機定位及離線驗證待接手。通知在 App 內收取，可另開啟 Email。 |
 | 樓內垂直撤離、救援派遣、通知可靠度 | 未提供，不以導航代替救援 |
 | PostgreSQL／PostGIS | 尚未整合；此版本用 SQLite 支援 macOS 與 Debian |
 | 正式多人高可用、全市災時負載 | 未驗證；本次範圍為單機研究原型 |

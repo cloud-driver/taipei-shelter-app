@@ -26,7 +26,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 PREFIX = '/api/v1'
-CONTRACT_VERSION = '0.3.1'
+CONTRACT_VERSION = '0.4.0'
 IDEMPOTENCY_TTL = 24 * 3600
 # An in-progress key older than this is treated as abandoned (the worker died mid-request).
 IDEMPOTENCY_LEASE = 60

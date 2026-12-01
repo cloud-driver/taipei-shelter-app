@@ -27,6 +27,7 @@ from pathlib import Path
 from .data import fixture
 from .datasets import quality_report, read_dataset
 from .db import Database, admin_secret, bump_revision
+from .v1_notifications import prune_notifications
 
 RETENTION_DAYS = 30
 RATE_LIMIT_RETENTION = 24 * 3600
@@ -193,6 +194,7 @@ def prune(db: Database, now: float | None = None) -> dict:
         )
         _prune_v1_sessions(conn, now)
         _prune_v1_route_data(conn, now)
+        prune_notifications(conn, now)
     return {
         'deleted_inactive_allocations': deleted,
         'redacted_reports': redacted,
@@ -230,6 +232,86 @@ def cmd_v1_drill_event(args, directory):
     print(json.dumps(event, ensure_ascii=False))
 
 
+def _notification_db(directory):
+    from .v1_auth import create_tables as create_accounts
+    from .v1_notifications import create_tables as create_notifications
+
+    db = open_database(directory)
+    create_accounts(db)
+    create_notifications(db)
+    return db
+
+
+def cmd_v1_cwa_sync(args, directory):
+    from .v1_earthquakes import DATASETS, create_tables, get_api_key, make_fetcher, sync_once
+
+    key = get_api_key()
+    if not key:
+        raise ValueError('氣象署同步尚未設定授權碼')
+    db = _notification_db(directory)
+    create_tables(db)
+    fetch = make_fetcher(key)
+    if args.once:
+        result = sync_once(db, fetch, force=True)
+        success = all(result.get(source) for source in DATASETS)
+        print('同步成功' if success else '同步未完成')
+        return 0 if success else 1
+    while True:
+        sync_once(db, fetch)
+        time.sleep(5)
+
+
+def cmd_v1_inject_earthquake(args, directory):
+    from .v1_earthquakes import create_tables, inject_record
+
+    db = _notification_db(directory)
+    create_tables(db)
+    try:
+        record = json.loads(Path(args.path).read_text(encoding='utf-8'))
+        if isinstance(record, dict) and 'records' in record:
+            records = record['records']['Earthquake']
+            if len(records) != 1:
+                raise ValueError
+            record = records[0]
+        earthquake_id = inject_record(db, record)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
+        raise ValueError('無法匯入地震報告，請提供一筆氣象署格式的資料') from None
+    print(json.dumps({'earthquake_id': earthquake_id}))
+    return 0
+
+
+def cmd_v1_notify_worker(args, directory):
+    from .v1_earthquakes import create_tables
+    from .v1_email import smtp_sender, work_once
+
+    sender = smtp_sender()
+    if sender is None:
+        return 1
+    db = _notification_db(directory)
+    create_tables(db)
+    if args.once:
+        print(json.dumps({'processed': work_once(db, sender)}))
+        return 0
+    while True:
+        work_once(db, sender)
+        time.sleep(10)
+
+
+def cmd_v1_send_test_email(args, _directory):
+    from .v1_email import smtp_sender
+
+    try:
+        sender = smtp_sender(log_unavailable=False)
+        if sender is None:
+            raise ValueError
+        sender(args.to, '安行 Email 測試', '這是一封安行 SMTP 設定測試信。')
+    except Exception:  # noqa: BLE001 - SMTP errors may include addresses or credentials
+        print('發送失敗')
+        return 1
+    print('發送成功')
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     from .public_data import DISTRICTS
 
@@ -262,17 +344,32 @@ def build_parser() -> argparse.ArgumentParser:
     places.add_argument('--district', action='append', choices=DISTRICTS)
     places.add_argument('--shelter-id', action='append')
     drill.set_defaults(handler=cmd_v1_drill_event)
+    for name, handler, help_text in (
+        ('v1-cwa-sync', cmd_v1_cwa_sync, '同步氣象署地震報告'),
+        ('v1-notify-worker', cmd_v1_notify_worker, '處理 Email 發送佇列'),
+    ):
+        worker = sub.add_parser(name, help=help_text)
+        mode = worker.add_mutually_exclusive_group(required=True)
+        mode.add_argument('--once', action='store_true')
+        mode.add_argument('--loop', action='store_true')
+        worker.set_defaults(handler=handler)
+    command(
+        'v1-inject-earthquake', cmd_v1_inject_earthquake, '在開發資料庫注入一筆地震報告', 'path'
+    )
+    command('v1-send-test-email', cmd_v1_send_test_email, '經已設定的 SMTP 發送一封測試信', 'to')
     return parser
 
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        args.handler(args, data_directory())
+        result = args.handler(args, data_directory())
+    except KeyboardInterrupt:
+        return 130
     except (ValueError, OSError) as error:
         print(str(error), file=sys.stderr)
         return 1
-    return 0
+    return result or 0
 
 
 if __name__ == '__main__':

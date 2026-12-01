@@ -42,7 +42,7 @@ def assert_error(response, status, code):
 def test_health_is_public_and_matches_the_contract(client):
     response = client.get('/api/v1/health')
     assert response.status_code == 200
-    assert response.json() == {'status': 'ready', 'api_version': '0.3.1'}
+    assert response.json() == {'status': 'ready', 'api_version': '0.4.0'}
     assert UUID.match(response.headers['X-Request-ID'])
     assert response.headers['Cache-Control'] == 'no-store'
 

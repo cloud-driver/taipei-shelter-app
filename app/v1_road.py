@@ -20,6 +20,7 @@ from .osm_graph import edge_allowed
 from .v1_auth import make_admin_dependency
 from .v1_gps import GpsFix, validate_gps_fix
 from .v1_navigation import POLICY, WALKING, _event_for_navigation, snapshot_versions
+from .v1_notifications import send_route_notifications
 
 EDGE_RANGE_M = 60
 # 移除座標換算造成的浮點誤差，保留正好 60 公尺的路段。
@@ -291,14 +292,15 @@ def _mark_routes(conn, event_id, now, changed):
     ]
     for reason, edges in (('road_closed', closed), ('road_congested', congested)):
         if edges:
-            conn.execute(
+            routes = conn.execute(
                 "UPDATE v1_routes AS route SET status='reroute_required', reroute_reason=? "
                 "WHERE event_id=? AND status='active' AND valid_until>? AND EXISTS ("
                 "SELECT 1 FROM json_each(route.payload, '$.steps') AS step "
                 "JOIN json_each(step.value, '$.edge_ids') AS edge "
-                'WHERE edge.value IN (SELECT value FROM json_each(?)))',
+                'WHERE edge.value IN (SELECT value FROM json_each(?))) RETURNING route_id,user_id',
                 (reason, event_id, now, json.dumps(edges)),
-            )
+            ).fetchall()
+            send_route_notifications(conn, routes, event_id, reason, now)
 
 
 def refresh_road_state(conn, event_id, now, edge_ids=()):

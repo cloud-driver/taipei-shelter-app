@@ -119,6 +119,9 @@ def test_manual_arrival_link_and_replay(nav, drill):
     assert result['status'] == 'present'
     assert result['route_id'] == first['route_id']
     assert current(api, owner, drill) == result
+    inbox = api.get(f'{PREFIX}/me/notifications', headers=owner).json()['items']
+    assert inbox[0]['data']['type'] == 'crowd_rating_requested'
+    assert inbox[0]['summary'] == {'shelter_name': result['shelter_name']}
     path = CHECK_INS + '/' + result['check_in_id']
     assert get_check_in(api.get(path, headers=owner)) == result
     assert_error(api.get(path, headers=other), 404, 'NOT_FOUND')
@@ -384,3 +387,34 @@ def test_force_allow_temporarily_overrides_rating_threshold(nav, drill, clock):
     clock[0] += 60
     state = occupy(api, admin, drill)
     assert (state['crowd_status'], state['routing_revision']) == ('paused', 1)
+
+
+def test_check_in_and_manual_pause_inbox(nav, drill, clock):
+    api, db = nav
+    inbox = PREFIX + '/me/notifications'
+
+    arrived = sign_in(api, 'arrived')
+    travelling = sign_in(api, 'travelling')
+    grant_admin(db, 'admin')
+    admin = sign_in(api, 'admin')
+    completed = route(api, arrived, drill)
+    active = route(api, travelling, drill)
+    for status in (201, 200):
+        assert arrive(api, arrived, completed['route_id']).status_code == status
+    arrival_items = api.get(inbox, headers=arrived).json()['items']
+    assert len(arrival_items) == 1 and arrival_items[0]['data']['type'] == 'crowd_rating_requested'
+    expires = clock[0] + 120
+    response = override(api, admin, drill, 'force_pause', at(expires - 1))
+    assert response.status_code == 200, response.text
+    response = override(api, admin, drill, 'force_pause', at(expires - 1))
+    assert response.status_code == 200, response.text
+    items = api.get(inbox, headers=travelling).json()['items']
+    assert len(items) == 1
+    assert items[0]['data'] | {'notification_id': ''} == {
+        'type': 'route_changed',
+        'notification_id': '',
+        'route_id': active['route_id'],
+        'reason': 'shelter_paused',
+        'event_id': drill,
+        'routing_revision': '1',
+    }

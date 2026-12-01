@@ -1,0 +1,752 @@
+{
+  "success": "true",
+  "result": {
+    "resource_id": "E-A0015-001",
+    "fields": [
+      {
+        "id": "datasetDescription",
+        "type": "String"
+      },
+      {
+        "id": "IssueTime",
+        "type": "Timestamp"
+      },
+      {
+        "id": "EndTime",
+        "type": "Timestamp"
+      },
+      {
+        "id": "EarthquakeNo",
+        "type": "Integer"
+      },
+      {
+        "id": "ReportType",
+        "type": "String"
+      },
+      {
+        "id": "ReportColor",
+        "type": "String"
+      },
+      {
+        "id": "ReportContent",
+        "type": "String"
+      },
+      {
+        "id": "ReportImageURI",
+        "type": "String"
+      },
+      {
+        "id": "ReportRemark",
+        "type": "String"
+      },
+      {
+        "id": "Web",
+        "type": "String"
+      },
+      {
+        "id": "WaveImageURI",
+        "type": "String"
+      },
+      {
+        "id": "OriginTime",
+        "type": "Timestamp"
+      },
+      {
+        "id": "Source",
+        "type": "String"
+      },
+      {
+        "id": "FocalDepth",
+        "type": "Float"
+      },
+      {
+        "id": "Location",
+        "type": "String"
+      },
+      {
+        "id": "EpicenterLatitude",
+        "type": "Float"
+      },
+      {
+        "id": "EpicenterLongitude",
+        "type": "Float"
+      },
+      {
+        "id": "MagnitudeType",
+        "type": "String"
+      },
+      {
+        "id": "MagnitudeValue",
+        "type": "Float"
+      },
+      {
+        "id": "AreaDesc",
+        "type": "String"
+      },
+      {
+        "id": "CountyName",
+        "type": "String"
+      },
+      {
+        "id": "InfoStatus",
+        "type": "String"
+      },
+      {
+        "id": "AreaIntensity",
+        "type": "String"
+      },
+      {
+        "id": "unit",
+        "type": "String"
+      },
+      {
+        "id": "EWComponent",
+        "type": "String"
+      },
+      {
+        "id": "NSComponent",
+        "type": "String"
+      },
+      {
+        "id": "VComponent",
+        "type": "String"
+      },
+      {
+        "id": "IntScaleValue",
+        "type": "String"
+      },
+      {
+        "id": "StationName",
+        "type": "String"
+      },
+      {
+        "id": "StationID",
+        "type": "String"
+      },
+      {
+        "id": "IntScaleValue",
+        "type": "Float"
+      },
+      {
+        "id": "IntScaleValue",
+        "type": "Float"
+      },
+      {
+        "id": "IntScaleValue",
+        "type": "String"
+      },
+      {
+        "id": "StationLatitude",
+        "type": "Float"
+      },
+      {
+        "id": "StationLongitude",
+        "type": "Float"
+      },
+      {
+        "id": "WaveImageURI",
+        "type": "String"
+      }
+    ]
+  },
+  "records": {
+    "datasetDescription": "地震報告",
+    "Earthquake": [
+      {
+        "IssueTime": "2026-11-25T16:52:14+08:00",
+        "ValidTime": {
+          "EndTime": "2026-11-26T00:52:14+08:00"
+        },
+        "EarthquakeNo": 115081,
+        "ReportType": "地震報告",
+        "ReportColor": "黃色",
+        "ReportContent": "11/25-16:47臺灣東南部海域發生規模5.5有感地震，最大震度臺東縣蘭嶼4級。",
+        "ReportImageURI": "https://scweb.cwa.gov.tw/webdata/OLDEQ/202611/2026112516471755081_H.png",
+        "ReportRemark": "本報告係中央氣象署地震觀測網即時地震資料地震速報之結果。",
+        "Web": "https://scweb.cwa.gov.tw/zh-tw/earthquake/details/2026081",
+        "ShakemapImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/plotContour/2026/2026081i.png",
+        "EarthquakeInfo": {
+          "OriginTime": "2026-11-25T16:47:17+08:00",
+          "Source": "中央氣象署",
+          "FocalDepth": 16.7,
+          "Epicenter": {
+            "Location": "臺東縣政府南南東方  101.9  公里 (位於臺灣東南部海域)",
+            "EpicenterLatitude": 21.88,
+            "EpicenterLongitude": 121.46
+          },
+          "EarthquakeMagnitude": {
+            "MagnitudeType": "芮氏規模",
+            "MagnitudeValue": 5.5
+          }
+        },
+        "Intensity": {
+          "ShakingArea": [
+            {
+              "AreaDesc": "臺東縣地區",
+              "CountyName": "臺東縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "4級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 51.81,
+                    "NSComponent": 53.85,
+                    "VComponent": 12.58,
+                    "IntScaleValue": 44.69
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 1.5,
+                    "NSComponent": 1.29,
+                    "VComponent": 0.43,
+                    "IntScaleValue": 1.5
+                  },
+                  "StationName": "蘭嶼",
+                  "StationID": "LAY",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 211.02,
+                  "EpicenterDistance": 20.36,
+                  "SeismicIntensity": "4級",
+                  "StationLatitude": 22.037,
+                  "StationLongitude": 121.558,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/4-LAY.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "屏東縣地區",
+              "CountyName": "屏東縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "2級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 3.84,
+                    "NSComponent": 2.17,
+                    "VComponent": 1.4,
+                    "IntScaleValue": 4.08
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.26,
+                    "NSComponent": 0.22,
+                    "VComponent": 0.15,
+                    "IntScaleValue": 0.29
+                  },
+                  "StationName": "鵝鑾鼻",
+                  "StationID": "SEB",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 92.14,
+                  "EpicenterDistance": 62.18,
+                  "SeismicIntensity": "2級",
+                  "StationLatitude": 21.901,
+                  "StationLongitude": 120.855,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/2-SEB.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "高雄市地區",
+              "CountyName": "高雄市",
+              "InfoStatus": "observe",
+              "AreaIntensity": "2級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 1.82,
+                    "NSComponent": 2.23,
+                    "VComponent": 1.2,
+                    "IntScaleValue": 2.92
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.19,
+                    "NSComponent": 0.23,
+                    "VComponent": 0.11,
+                    "IntScaleValue": 0.26
+                  },
+                  "StationName": "旗山",
+                  "StationID": "SCS",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 138.37,
+                  "EpicenterDistance": 149.21,
+                  "SeismicIntensity": "2級",
+                  "StationLatitude": 22.886,
+                  "StationLongitude": 120.494,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/2-SCS.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "花蓮縣地區",
+              "CountyName": "花蓮縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 1.03,
+                    "NSComponent": 0.93,
+                    "VComponent": 0.41,
+                    "IntScaleValue": 1.13
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.09,
+                    "NSComponent": 0.07,
+                    "VComponent": 0.05,
+                    "IntScaleValue": 0.1
+                  },
+                  "StationName": "富里",
+                  "StationID": "FULB",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 173.48,
+                  "EpicenterDistance": 147.24,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 23.199,
+                  "StationLongitude": 121.294,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/1-FULB.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "臺南市地區",
+              "CountyName": "臺南市",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 1.07,
+                    "NSComponent": 1.1,
+                    "VComponent": 0.67,
+                    "IntScaleValue": 1.29
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.1,
+                    "NSComponent": 0.13,
+                    "VComponent": 0.07,
+                    "IntScaleValue": 0.15
+                  },
+                  "StationName": "新化",
+                  "StationID": "SHH",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 137.97,
+                  "EpicenterDistance": 170.42,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 23.021,
+                  "StationLongitude": 120.348,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/1-SHH.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "嘉義縣地區",
+              "CountyName": "嘉義縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 1.36,
+                    "NSComponent": 1.01,
+                    "VComponent": 0.57,
+                    "IntScaleValue": 1.38
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.13,
+                    "NSComponent": 0.09,
+                    "VComponent": 0.06,
+                    "IntScaleValue": 0.14
+                  },
+                  "StationName": "大埔",
+                  "StationID": "WTP",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 150.44,
+                  "EpicenterDistance": 173.9,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 23.244,
+                  "StationLongitude": 120.622,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/1-WTP.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "雲林縣地區",
+              "CountyName": "雲林縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 1.96,
+                    "NSComponent": 1.96,
+                    "VComponent": 0.58,
+                    "IntScaleValue": 2.04
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.18,
+                    "NSComponent": 0.23,
+                    "VComponent": 0.06,
+                    "IntScaleValue": 0.24
+                  },
+                  "StationName": "草嶺",
+                  "StationID": "CHN5",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 157.2,
+                  "EpicenterDistance": 206.63,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 23.597,
+                  "StationLongitude": 120.677,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/1-CHN5.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "嘉義市地區",
+              "CountyName": "嘉義市",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 1.02,
+                    "NSComponent": 1.45,
+                    "VComponent": 0.41,
+                    "IntScaleValue": 1.48
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.1,
+                    "NSComponent": 0.13,
+                    "VComponent": 0.04,
+                    "IntScaleValue": 0.14
+                  },
+                  "StationName": "嘉義市",
+                  "StationID": "CHY",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 149.6,
+                  "EpicenterDistance": 207.86,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 23.496,
+                  "StationLongitude": 120.433,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/1-CHY.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "南投縣地區",
+              "CountyName": "南投縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 0.97,
+                    "NSComponent": 0.83,
+                    "VComponent": 0.24,
+                    "IntScaleValue": 0.99
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.09,
+                    "NSComponent": 0.1,
+                    "VComponent": 0.02,
+                    "IntScaleValue": 0.1
+                  },
+                  "StationName": "日月潭",
+                  "StationID": "SML",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 165.78,
+                  "EpicenterDistance": 229.02,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 23.881,
+                  "StationLongitude": 120.908,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/1-SML.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "彰化縣地區",
+              "CountyName": "彰化縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 0.71,
+                    "NSComponent": 0.97,
+                    "VComponent": 0.6,
+                    "IntScaleValue": 0.97
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.07,
+                    "NSComponent": 0.13,
+                    "VComponent": 0.04,
+                    "IntScaleValue": 0.13
+                  },
+                  "StationName": "員林",
+                  "StationID": "WYL",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 158.72,
+                  "EpicenterDistance": 247.68,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 23.961,
+                  "StationLongitude": 120.58,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/1-WYL.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "臺中市地區",
+              "CountyName": "臺中市",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 0.81,
+                    "NSComponent": 0.56,
+                    "VComponent": 0.44,
+                    "IntScaleValue": 0.81
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.08,
+                    "NSComponent": 0.06,
+                    "VComponent": 0.04,
+                    "IntScaleValue": 0.08
+                  },
+                  "StationName": "烏石坑",
+                  "StationID": "WHP",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 168.87,
+                  "EpicenterDistance": 271.08,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 24.278,
+                  "StationLongitude": 120.946,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026081/1-WHP.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "最大震度4級地區",
+              "CountyName": "臺東縣",
+              "AreaIntensity": "4級",
+              "EqStation": []
+            },
+            {
+              "AreaDesc": "最大震度2級地區",
+              "CountyName": "屏東縣、高雄市",
+              "AreaIntensity": "2級",
+              "EqStation": []
+            },
+            {
+              "AreaDesc": "最大震度1級地區",
+              "CountyName": "花蓮縣、臺南市、嘉義縣、雲林縣、嘉義市、南投縣、彰化縣、臺中市",
+              "AreaIntensity": "1級",
+              "EqStation": []
+            }
+          ]
+        }
+      },
+      {
+        "IssueTime": "2026-11-16T07:50:02+08:00",
+        "ValidTime": {
+          "EndTime": "2026-11-16T15:50:02+08:00"
+        },
+        "EarthquakeNo": 115080,
+        "ReportType": "地震報告",
+        "ReportColor": "綠色",
+        "ReportContent": "11/16-07:47臺南市安南區發生規模4.0有感地震，最大震度臺南市3級。",
+        "ReportImageURI": "https://scweb.cwa.gov.tw/webdata/OLDEQ/202611/2026111607470740080_H.png",
+        "ReportRemark": "本報告係中央氣象署地震觀測網即時地震資料地震速報之結果。",
+        "Web": "https://scweb.cwa.gov.tw/zh-tw/earthquake/details/2026080",
+        "ShakemapImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/plotContour/2026/2026080i.png",
+        "EarthquakeInfo": {
+          "OriginTime": "2026-11-16T07:47:07+08:00",
+          "Source": "中央氣象署",
+          "FocalDepth": 14.0,
+          "Epicenter": {
+            "Location": "臺南市政府西北西方  5.9  公里 (位於臺南市安南區)",
+            "EpicenterLatitude": 23.02,
+            "EpicenterLongitude": 120.14
+          },
+          "EarthquakeMagnitude": {
+            "MagnitudeType": "芮氏規模",
+            "MagnitudeValue": 4.0
+          }
+        },
+        "Intensity": {
+          "ShakingArea": [
+            {
+              "AreaDesc": "臺南市地區",
+              "CountyName": "臺南市",
+              "InfoStatus": "observe",
+              "AreaIntensity": "3級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 20.95,
+                    "NSComponent": 27.41,
+                    "VComponent": 18.17,
+                    "IntScaleValue": 23.46
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.63,
+                    "NSComponent": 0.85,
+                    "VComponent": 0.35,
+                    "IntScaleValue": 1.02
+                  },
+                  "StationName": "臺南市",
+                  "StationID": "TAI",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 292.31,
+                  "EpicenterDistance": 7.69,
+                  "SeismicIntensity": "3級",
+                  "StationLatitude": 22.993,
+                  "StationLongitude": 120.205,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026080/3-TAI.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "高雄市地區",
+              "CountyName": "高雄市",
+              "InfoStatus": "observe",
+              "AreaIntensity": "2級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 6.31,
+                    "NSComponent": 4.83,
+                    "VComponent": 2.23,
+                    "IntScaleValue": 5.12
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.13,
+                    "NSComponent": 0.08,
+                    "VComponent": 0.05,
+                    "IntScaleValue": 0.13
+                  },
+                  "StationName": "路竹",
+                  "StationID": "D009",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 321.89,
+                  "EpicenterDistance": 21.43,
+                  "SeismicIntensity": "2級",
+                  "StationLatitude": 22.868,
+                  "StationLongitude": 120.264,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026080/2-D009.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "嘉義縣地區",
+              "CountyName": "嘉義縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 1.21,
+                    "NSComponent": 1.45,
+                    "VComponent": 0.77,
+                    "IntScaleValue": 1.09
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.03,
+                    "NSComponent": 0.03,
+                    "VComponent": 0.01,
+                    "IntScaleValue": 0.04
+                  },
+                  "StationName": "太保市",
+                  "StationID": "CHY1",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 198.49,
+                  "EpicenterDistance": 51.18,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 23.457,
+                  "StationLongitude": 120.294,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026080/1-CHY1.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "屏東縣地區",
+              "CountyName": "屏東縣",
+              "InfoStatus": "observe",
+              "AreaIntensity": "1級",
+              "EqStation": [
+                {
+                  "pga": {
+                    "unit": "gal",
+                    "EWComponent": 0.96,
+                    "NSComponent": 0.59,
+                    "VComponent": 0.5,
+                    "IntScaleValue": 0.95
+                  },
+                  "pgv": {
+                    "unit": "kine",
+                    "EWComponent": 0.03,
+                    "NSComponent": 0.02,
+                    "VComponent": 0.01,
+                    "IntScaleValue": 0.03
+                  },
+                  "StationName": "屏東市",
+                  "StationID": "SPT",
+                  "InfoStatus": "observe",
+                  "BackAzimuth": 315.77,
+                  "EpicenterDistance": 53.07,
+                  "SeismicIntensity": "1級",
+                  "StationLatitude": 22.677,
+                  "StationLongitude": 120.496,
+                  "WaveImageURI": "https://scweb.cwa.gov.tw/webdata/drawTrace/outcome/2026/2026080/1-SPT.gif"
+                }
+              ]
+            },
+            {
+              "AreaDesc": "最大震度3級地區",
+              "CountyName": "臺南市",
+              "AreaIntensity": "3級",
+              "EqStation": []
+            },
+            {
+              "AreaDesc": "最大震度2級地區",
+              "CountyName": "高雄市",
+              "AreaIntensity": "2級",
+              "EqStation": []
+            },
+            {
+              "AreaDesc": "最大震度1級地區",
+              "CountyName": "嘉義縣、屏東縣",
+              "AreaIntensity": "1級",
+              "EqStation": []
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -75,6 +75,30 @@ sudo -u anxing env SHELTER_DATA_DIR=/var/lib/taipei-shelter \
 
 可重複指定 `--district`，或改用可重複的 `--shelter-id` 選名冊場所。命令會輸出演練 ID。演練期間可用 App 工作階段查詢 `GET /api/v1/events/active`。事件結束滿 24 小時後，下一次執行下方的 `prune` 會清除路線詳細內容及相關重送資料。
 
+## 氣象署同步與 Email
+
+本機及測試環境預設關閉背景工作。部署時可在服務的環境設定啟用。服務帳號須可讀取指定的 CWA 與 SMTP 設定檔。請將憑證和 SMTP 帳密放在受限檔案或部署端的密鑰管理服務。
+
+| 環境變數 | 用途 |
+|---|---|
+| `SHELTER_BACKGROUND_JOBS` | 設為 `1` 啟用 FastAPI 背景工作。氣象署雙資料集每 60 秒同步，Email 佇列約每 10 秒處理。 |
+| `SHELTER_CWA_API_KEY` | 氣象署授權碼。 |
+| `SHELTER_CWA_API_KEY_FILE` | 讀取純文字授權碼的路徑。直接設定優先，讀取時去除前後空白。 |
+| `SHELTER_SMTP_ENV_FILE` | 設定檔路徑。以 `KEY=VALUE` 填入 `SMTP_HOST`、`SMTP_PORT`、`SMTP_USER`、`SMTP_PASS`、`MAIL_FROM`、`MAIL_FROM_NAME`。支援空行、註解及引號。 |
+| `SHELTER_SMTP_HOST`、`SHELTER_SMTP_PORT`、`SHELTER_SMTP_USER`、`SHELTER_SMTP_PASS` | 個別覆寫 SMTP 主機、連接埠、帳號及密碼。 |
+| `SHELTER_SMTP_MAIL_FROM`、`SHELTER_SMTP_MAIL_FROM_NAME` | 個別覆寫寄件地址及寄件者顯示名稱。 |
+
+以服務帳號、服務使用的 `SHELTER_DATA_DIR` 與相同憑證設定執行管理指令。下列指令相對於專案目錄。SMTP 連線使用 STARTTLS。SMTP 缺少必要設定時，信件通道停用，App 內通知仍可查閱。
+
+| 指令 | 用途 |
+|---|---|
+| `python -m app.cli v1-cwa-sync --once` 或 `--loop` | 執行一次氣象署同步或持續同步。首次完整同步只匯入歷史資料。 |
+| `python -m app.cli v1-notify-worker --once` 或 `--loop` | 處理一批到期郵件工作或持續處理。暫時錯誤會退避重試。 |
+| `python -m app.cli v1-inject-earthquake <path.json>` | 在隔離的開發資料庫注入一筆氣象署格式的測試資料。先用替身完成雙資料集同步，才能走到地震明細。 |
+| `python -m app.cli v1-send-test-email <to>` | 透過已設定的 SMTP 送出一封純文字測試信，終端只印成功或失敗。 |
+
+`prune` 也清除超過 30 天的收件匣通知及相應郵件佇列。紀錄只寫固定錯誤代碼。地震報告同步成功時供 App 查詢。真實事件仍須管理員手動開啟。
+
 ## 先在本機做測試
 
 在伺服器另建測試虛擬環境（測試不用寫正式資料目錄）：

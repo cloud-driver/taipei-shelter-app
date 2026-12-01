@@ -2038,7 +2038,7 @@
 - 產生程式：app/v1_navigation.py。
 - 輸入：演練 CLI 的標題、時段及名冊與路網版本。
 - 更新：由應用程式寫入，透過版本控制、交易或清理指令更新。
-- 限制：現行後端以演練事件為範圍。時段不得重疊。
+- 限制：現行後端以演練與真實事件為範圍。時段不得重疊。
 
 #### `SQLite`
 
@@ -2047,11 +2047,14 @@
 | `event_id` | TEXT | — | 演練事件 ID。 |
 | `title` | TEXT | — | 演練標題。 |
 | `starts_at` | REAL | Unix 秒 | 演練開始時間。 |
-| `ends_at` | REAL | Unix 秒 | 演練結束時間。 |
+| `ends_at` | REAL | Unix 秒 | 事件排定或實際結束時間。未結束的真實事件使用資料庫上限值，API 以 null 回傳。 |
 | `created_at` | REAL | Unix 秒 | 建立時間。 |
 | `graph_version` | TEXT | — | 演練固定的路網 OSM 快照時間。 |
 | `catalog_version` | TEXT | — | 演練固定的名冊版本。 |
 | `routing_revision` | INTEGER | — | 路線資料版本。 |
+| `mode` | TEXT | — | 演練或真實模式。 |
+| `earthquake_id` | TEXT/null | UUID | 真實事件所參照的已同步報告。 |
+| `ended_at` | REAL/null | Unix 秒 | 管理員手動結束事件的時間。 |
 
 ### `sqlite:v1_drill_shelters`
 
@@ -2231,3 +2234,135 @@
 ### 保存期限
 
 `prune` 清理30天前已結束的導航、舊需求版本、照片與回報自由文字；清理 rate limit。確認封閉狀態、審核理由與聚合實驗保留供查核；任何紀錄內都不應寫入與導航無關的病名、診斷、身分證或聯絡地址。已到達人數及其必要持有紀錄不會被任意清空。
+
+### `sqlite:v1_user_notification_settings`
+
+以使用者 ID 對應帳號的通知偏好與已驗證 Email，管理員帳號 API 不公開地址。
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `user_id` | TEXT | UUID | 使用者 ID，主鍵。 |
+| `email` | TEXT/null | — | Google 已驗證的地址。 |
+| `email_verified` | INTEGER | 布林 | 本次登入是否提供已驗證地址。 |
+| `email_updated_at` | REAL/null | Unix 秒 | 上次更新驗證結果的時間。 |
+| `email_earthquake` | INTEGER | 布林 | 地震報告 Email 偏好，預設關閉。 |
+| `email_route_changed` | INTEGER | 布林 | 改道 Email 偏好，預設關閉。 |
+
+### `sqlite:v1_notifications`
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `notification_id` | TEXT | UUID | 收件匣通知 ID，主鍵。 |
+| `user_id` | TEXT | UUID | 收件帳號。 |
+| `type` | TEXT | — | 通知類型。 |
+| `event_id` | TEXT/null | UUID | 相關事件 ID。 |
+| `payload` | TEXT | JSON | `NotificationData`。 |
+| `dedupe_key` | TEXT | JSON | 特定通知類型的業務資源識別欄位。 |
+| `created_at` | REAL | Unix 秒 | 寫入時間。 |
+| `read_at` | REAL/null | Unix 秒 | 第一次標成已讀的時間。 |
+| `expires_at` | REAL/null | Unix 秒 | 通知相關行動的期限。 |
+
+### `sqlite:v1_email_outbox`
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `notification_id` | TEXT | UUID | 對應收件匣通知，主鍵。 |
+| `user_id` | TEXT | UUID | 收件帳號。 |
+| `type` | TEXT | — | 地震報告或改道。 |
+| `status` | TEXT | — | 等待、送出、失敗或取消。 |
+| `attempts` | INTEGER | 次 | 已領取的發送嘗試次數。 |
+| `next_attempt_at` | REAL | Unix 秒 | 最早可再次領取的時間。 |
+| `deadline_at` | REAL/null | Unix 秒 | 發送期限。 |
+| `sent_at` | REAL/null | Unix 秒 | SMTP 確認收件的時間。 |
+| `last_error` | TEXT/null | — | 固定錯誤代碼。 |
+
+### `sqlite:v1_earthquakes`
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `earthquake_id` | TEXT | UUID | 地震報告的穩定 ID。 |
+| `occurred_at` | REAL | Unix 秒 | 發震時間。 |
+| `latitude` | REAL | 度 | 震央緯度。 |
+| `longitude` | REAL | 度 | 震央經度。 |
+| `source_url` | TEXT/null | — | 本版報告的官方明細網址。 |
+| `taipei` | INTEGER | 布林 | 臺北市是否有大於零的震度。 |
+| `digest` | TEXT | SHA-256 | 正規化報告內容摘要。 |
+| `latest_issue_at` | REAL/null | Unix 秒 | 已辨識的最新發布時間，用以判斷報告修訂。 |
+| `version` | INTEGER | 版 | 採用的報告內容版本。 |
+| `payload` | TEXT | JSON | 地震報告 API 回應。 |
+
+### `sqlite:v1_earthquake_sources`
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `dataset` | TEXT | — | 氣象署資料集代碼。 |
+| `source_key` | TEXT | — | 來源內報告編號、網址或精確發震位置時間鍵。 |
+| `source_url` | TEXT/null | — | 來源官方報告明細網址。 |
+| `earthquake_id` | TEXT | UUID | 對應的穩定報告 ID。 |
+
+### `sqlite:v1_earthquake_sync`
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `source` | TEXT | — | 資料集或完整同步狀態鍵。 |
+| `lease_id` | TEXT/null | UUID | 本次來源同步工作的識別碼。 |
+| `lease_until` | REAL | Unix 秒 | 同步工作允許獨占的期限。 |
+| `next_attempt_at` | REAL | Unix 秒 | 下次可同步的時間。 |
+| `failures` | INTEGER | 次 | 連續上游失敗次數。 |
+| `advanced` | INTEGER | 布林 | 來源自上次完整同步後是否成功。 |
+| `last_complete_sync_at` | REAL/null | Unix 秒 | 最近兩來源完整同步時間。 |
+
+### `sqlite:v1_event_audit`
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `change_id` | INTEGER | — | 異動主鍵。 |
+| `event_id` | TEXT | UUID | 異動事件。 |
+| `operator_id` | TEXT | UUID | 管理員帳號。 |
+| `action` | TEXT | — | 開始或結束。 |
+| `reason` | TEXT | — | 管理員提供的理由。 |
+| `changed_at` | REAL | Unix 秒 | 異動時間。 |
+
+### `sqlite:v1_shelter_opening_audit`
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `event_id` | TEXT | UUID | 有效事件。 |
+| `shelter_id` | TEXT | — | 室內收容處所 ID。 |
+| `version` | INTEGER | 版 | 此事件及場所的遞增版本。 |
+| `status` | TEXT | — | 開設、關閉、未確認。 |
+| `basis_source` | TEXT/null | — | 官方公告來源。 |
+| `basis_url` | TEXT/null | — | 公告網址。 |
+| `basis_published_at` | REAL/null | Unix 秒 | 公告發布時間。 |
+| `set_at` | REAL | Unix 秒 | 管理員設定時間。 |
+| `operator_id` | TEXT | UUID | 管理員帳號。 |
+| `reason` | TEXT | — | 管理員提供的理由。 |
+
+### `sqlite:v1_event_announcements`
+
+#### `SQLite`
+
+| 欄位 | 型別 | 單位 | 說明 |
+|---|---|---|---|
+| `announcement_id` | TEXT | UUID | 公告主鍵。 |
+| `event_id` | TEXT | UUID | 所屬事件。 |
+| `operator_id` | TEXT | UUID | 發布者帳號。 |
+| `title` | TEXT | — | 公告標題。 |
+| `body` | TEXT | — | 公告內容。 |
+| `published_at` | REAL | Unix 秒 | 發布時間。 |
