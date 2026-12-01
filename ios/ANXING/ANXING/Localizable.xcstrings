@@ -7190,6 +7190,52 @@
           }
         }
       }
+    },
+    "臺北市震後步行避難": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taipei post-earthquake walking evacuation"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sơ tán đi bộ sau động đất tại Đài Bắc"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evakuasi jalan kaki pascagempa di Taipei"
+          }
+        }
+      }
+    },
+    "離線功能": {
+      "comment": "英文、越南文與印尼文翻譯草稿，待母語者校對。",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline tools"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công cụ ngoại tuyến"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitur luring"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

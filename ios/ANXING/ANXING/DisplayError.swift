@@ -84,13 +84,14 @@ struct ErrorMessageView: View {
     let failure: DisplayError
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        ThemeBanner(tone: .danger, systemImage: "exclamationmark.triangle.fill") {
             Text(failure.message)
-                .font(.subheadline)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.primary)
             if let code = failure.code {
                 Text(code)
                     .font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.danger)
             }
             if let requestID = failure.requestID {
                 Text("請求識別碼 \(requestID.uuidString.lowercased())")

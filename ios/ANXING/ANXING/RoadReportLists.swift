@@ -146,12 +146,17 @@ struct AdminRoadReportsView: View {
                 }
             }
             .disabled(reviewing)
-            if let reloadMessage { Text(reloadMessage).font(.subheadline) }
+            if let reloadMessage {
+                ThemeBanner(tone: .notice, systemImage: "arrow.clockwise") {
+                    Text(reloadMessage).font(.subheadline)
+                }
+            }
             if let failure { ErrorMessageView(failure: failure) }
             if loading {
                 ProgressView("正在載入回報")
             } else if failure == nil && items.isEmpty {
                 Text("沒有符合狀態的回報。")
+                    .foregroundStyle(.secondary)
             }
             ForEach(items) { item in
                 Button {
@@ -230,24 +235,46 @@ struct AdminRoadReportsView: View {
     private func actions(for item: AdminRoadReport) -> some View {
         switch item.report.status {
         case .known(.pending):
-            HStack {
-                reviewButton(.confirmed, item: item)
-                reviewButton(.rejected, item: item)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.sm) {
+                    reviewButton(.confirmed, item: item, prominent: true)
+                    reviewButton(.rejected, item: item, prominent: false)
+                }
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    reviewButton(.confirmed, item: item, prominent: true)
+                    reviewButton(.rejected, item: item, prominent: false)
+                }
             }
+            .padding(.vertical, Theme.Spacing.xs)
         case .known(.confirmed):
-            reviewButton(.resolved, item: item)
+            reviewButton(.resolved, item: item, prominent: false)
+                .padding(.vertical, Theme.Spacing.xs)
         default:
             EmptyView()
         }
     }
 
-    private func reviewButton(_ action: RoadReviewInput.Action, item: AdminRoadReport) -> some View {
-        Button(action.roadLabel) {
+    @ViewBuilder
+    private func reviewButton(
+        _ action: RoadReviewInput.Action, item: AdminRoadReport, prominent: Bool
+    ) -> some View {
+        let button = Button {
             reviewFailure = nil
             review = Review(item: item, action: action)
+        } label: {
+            Text(action.roadLabel)
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
         }
-        .buttonStyle(.bordered)
         .disabled(loading || reviewing)
+
+        if prominent {
+            button.buttonStyle(.borderedProminent)
+        } else {
+            button
+                .buttonStyle(.bordered)
+                .tint(action == .rejected ? Theme.danger : Theme.accent)
+        }
     }
 
     private func load(reset: Bool) async {
@@ -331,17 +358,23 @@ private struct RoadReportMap: View {
         let polyline = MKPolyline(coordinates: coordinates, count: coordinates.count)
         let padding = 40 * MKMapPointsPerMeterAtLatitude(points[0].lat)
         let region = polyline.boundingMapRect.insetBy(dx: -padding, dy: -padding)
-        return VStack(alignment: .leading, spacing: 6) {
+        return VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             Map(initialPosition: .rect(region)) {
                 MapPolyline(coordinates: coordinates)
-                    .stroke(.orange, lineWidth: 7)
+                    .stroke(Theme.mapNoticeLine, lineWidth: 7)
             }
             .frame(height: 240)
+            .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous)
+                    .strokeBorder(Theme.border.opacity(0.6), lineWidth: 1)
+            )
             .accessibilityLabel("回報位置")
             Text(verbatim: "© OpenStreetMap contributors · ODbL 1.0")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
+        .padding(.vertical, Theme.Spacing.xs)
     }
 }
 
@@ -350,18 +383,55 @@ private struct RoadReportSummary: View {
     let segmentName: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            LabeledContent(report.kind.roadLabel, value: report.status.roadLabel)
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: Theme.Spacing.sm) {
+                    kindHeader
+                    Spacer(minLength: Theme.Spacing.sm)
+                    statusChip
+                }
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    kindHeader
+                    statusChip
+                }
+            }
             if let level = report.congestionLevel {
                 Text("擁擠第 \(level) 級")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.crowdLevelTone(level).foreground)
             }
             if let segmentName {
                 LabeledContent("路段名稱", value: segmentName)
             }
-            LabeledContent("路段 ID", value: report.edgeID)
+            LabeledContent("路段 ID") {
+                Text(report.edgeID)
+                    .font(.footnote.monospaced())
+                    .foregroundStyle(.secondary)
+            }
             LabeledContent("觀測時間", value: report.observedAt.formatted(date: .abbreviated, time: .shortened))
         }
         .font(.subheadline)
+        .padding(.vertical, Theme.Spacing.xs)
+    }
+
+    private var kindHeader: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            Image(systemName: report.kind.roadSymbol)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(report.kind == .known(.closure) ? Theme.danger : Theme.notice)
+                .accessibilityHidden(true)
+            Text(report.kind.roadLabel)
+                .font(.headline)
+                .foregroundStyle(.primary)
+        }
+    }
+
+    private var statusChip: some View {
+        ThemeStatusChip(
+            text: report.status.roadLabel,
+            systemImage: report.status.roadSymbol,
+            tone: report.status.roadTone
+        )
     }
 }
 
@@ -370,6 +440,13 @@ private extension OpenAPIValue where Known == RoadReportKind {
         switch self {
         case .known(let kind): kind.roadLabel
         case .unknown: String(localized: "回報類型未確認")
+        }
+    }
+
+    var roadSymbol: String {
+        switch self {
+        case .known(let kind): kind.roadSymbol
+        case .unknown: "questionmark.circle"
         }
     }
 }
@@ -386,7 +463,11 @@ private struct ReviewRoadReportSheet: View {
         NavigationStack {
             Form {
                 Section("審核理由") {
-                    Button(action.preset) { reason = action.preset }
+                    Button {
+                        reason = action.preset
+                    } label: {
+                        Label(action.preset, systemImage: "text.badge.checkmark")
+                    }
                     TextField("自訂理由", text: $reason, axis: .vertical)
                         .lineLimit(2...4)
                         .onChange(of: reason) { _, value in

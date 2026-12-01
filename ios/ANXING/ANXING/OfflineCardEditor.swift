@@ -63,15 +63,32 @@ struct OfflineCardEditor: View {
                 }
                 if saved == nil {
                     Section {
-                        Button("使用目前位置") { chooseCurrentLocation() }
-                            .disabled(!model.canUseOnlineFeatures || locationTask != nil)
-                        Button("在地圖上選擇位置") { showsMap = true }
-                            .disabled(!model.canUseOnlineFeatures)
+                        Button {
+                            chooseCurrentLocation()
+                        } label: {
+                            Label("使用目前位置", systemImage: "location.fill")
+                        }
+                        .disabled(!model.canUseOnlineFeatures || locationTask != nil)
+                        Button {
+                            showsMap = true
+                        } label: {
+                            Label("在地圖上選擇位置", systemImage: "map")
+                        }
+                        .disabled(!model.canUseOnlineFeatures)
                         if locationTask != nil { ProgressView("正在取得位置") }
-                        if chosenLocation != nil { Label("已選擇位置", systemImage: "checkmark.circle") }
-                        if !model.canUseOnlineFeatures { Text("需要網路與登入") }
+                        if chosenLocation != nil {
+                            Label {
+                                Text("已選擇位置").font(.subheadline.weight(.medium))
+                            } icon: {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(Theme.success)
+                            }
+                        }
+                        if !model.canUseOnlineFeatures {
+                            Text("需要網路與登入").foregroundStyle(.secondary)
+                        }
                     } header: {
-                        Text("避難卡位置")
+                        ThemeSectionHeader(title: "避難卡位置", systemImage: "mappin.and.ellipse", tone: .accent)
                     } footer: {
                         Text("位置只用於這次計算，伺服器不會保存。")
                     }
@@ -197,15 +214,35 @@ private struct OfflineCardLocationMap: View {
                             }
                     )
                     .accessibilityLabel("避難卡位置地圖")
+                    .overlay {
+                        Image(systemName: "plus")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
+                            .padding(Theme.Spacing.sm)
+                            .background(.regularMaterial, in: Circle())
+                            .overlay(Circle().strokeBorder(Theme.Tone.accent.border, lineWidth: 1))
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
                     .safeAreaInset(edge: .bottom) {
-                        VStack(spacing: 8) {
+                        VStack(spacing: Theme.Spacing.sm) {
                             Text("長按地圖以選擇位置")
-                            Button("選擇地圖中心") { choose(center) }
-                                .buttonStyle(.borderedProminent)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            Button {
+                                choose(center)
+                            } label: {
+                                Text("選擇地圖中心")
+                                    .font(.headline)
+                                    .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
                         }
                         .frame(maxWidth: .infinity)
-                        .padding()
+                        .padding(Theme.Spacing.lg)
                         .background(.regularMaterial)
+                        .overlay(alignment: .top) { Divider() }
                     }
             }
             .navigationTitle("選擇避難卡位置")

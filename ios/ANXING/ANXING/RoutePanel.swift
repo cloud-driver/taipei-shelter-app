@@ -18,75 +18,215 @@ struct RoutePanel: View {
     }()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(route.shelterName).font(.headline).accessibilityAddTraits(.isHeader)
-            if let rerouteBanner {
-                VStack(alignment: .leading, spacing: 4) {
-                    Label(rerouteBanner, systemImage: "arrow.triangle.turn.up.right.diamond")
-                        .font(.subheadline.bold())
-                    Text("依使用者回報，未經官方查證")
-                        .font(.footnote)
-                    TranslationDraftNotice()
-                }
-                .foregroundStyle(.primary)
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.orange.opacity(0.16), in: RoundedRectangle(cornerRadius: 8))
-                .accessibilityElement(children: .combine)
-            } else if let name = state.newShelterName {
-                Label("已改到新場所：\(name)", systemImage: "arrow.triangle.turn.up.right.diamond")
-            }
-            Label(statusText, systemImage: statusIcon)
-                .font(.subheadline.weight(.semibold))
-            if case let .offline(_, lastUpdated) = state.connection {
-                Label(
-                    "離線：顯示 \(time(lastUpdated)) 取得的路線", systemImage: "wifi.slash"
-                )
-                .font(.subheadline)
-            }
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            destinationHeader
+            banners
             if state.activity == .rerouting && rerouteBanner == nil {
                 ProgressView("正在重新規劃")
             } else if state.activity == .idle && route.status != .known(.active) {
-                Button("重新規劃", action: replan).disabled(!canNavigate)
+                Button("重新規劃", action: replan)
+                    .buttonStyle(.bordered)
+                    .frame(minHeight: Theme.minTouchTarget)
+                    .disabled(!canNavigate)
             }
-
             if route.status.isPollable {
-                LabeledContent("步行距離", value: distance(route.distanceM))
-                LabeledContent("預估步行時間", value: walkingTime)
-                LabeledContent("預計抵達", value: time(route.estimatedArrival))
-                Text("路線有效至 \(time(route.validUntil))")
-                    .foregroundStyle(.secondary)
-                if geometryUnavailable {
-                    Label("路線座標無法顯示", systemImage: "exclamationmark.triangle")
-                }
-                if route.steps.contains(where: \.hasStairs) {
-                    Label("路線含樓梯", systemImage: "stairs")
-                }
-                ForEach(Array(route.warnings.enumerated()), id: \.offset) { _, warning in
-                    Text(warning)
-                }
-                if route.status == .known(.active), !geometryUnavailable,
-                   (state.error as? APIError)?.requiresNavigationReload != true,
-                   !route.steps.isEmpty {
-                    DisclosureGroup("路線步驟", isExpanded: $stepsExpanded) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            ForEach(Array(route.steps.enumerated()), id: \.offset) { _, step in
-                                let roadName = step.name.isEmpty ? String(localized: "未命名道路") : step.name
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text("\(maneuver(step.maneuver)) · \(roadName)")
-                                    Text(distance(step.distanceM)).foregroundStyle(.secondary)
-                                }
-                                .accessibilityElement(children: .combine)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, 8)
-                    }
-                }
+                heroSummary
+                warningsAndDisclaimers
+                stepsDisclosure
             }
         }
         .font(.subheadline)
         .onChange(of: route.routeID) { _, _ in stepsExpanded = false }
+    }
+
+    private var destinationHeader: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .center, spacing: Theme.Spacing.sm) {
+                Text(route.shelterName)
+                    .font(.title3.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: Theme.Spacing.sm)
+                ThemeStatusChip(text: statusText, systemImage: statusIcon, tone: statusTone)
+            }
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                Text(route.shelterName)
+                    .font(.title3.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .fixedSize(horizontal: false, vertical: true)
+                ThemeStatusChip(text: statusText, systemImage: statusIcon, tone: statusTone)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var banners: some View {
+        if let rerouteBanner {
+            ThemeBanner(tone: .notice, systemImage: "arrow.triangle.turn.up.right.diamond") {
+                Text(rerouteBanner)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.primary)
+                Text("依使用者回報，未經官方查證")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                TranslationDraftNotice()
+            }
+            .accessibilityElement(children: .combine)
+        } else if let name = state.newShelterName {
+            ThemeBanner(tone: .accent, systemImage: "arrow.triangle.turn.up.right.diamond") {
+                Text("已改到新場所：\(name)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+            }
+        }
+        if case let .offline(_, lastUpdated) = state.connection {
+            ThemeBanner(tone: .notice, systemImage: "wifi.slash") {
+                Text("離線：顯示 \(time(lastUpdated)) 取得的路線")
+                    .font(.subheadline)
+                    .foregroundStyle(.primary)
+            }
+        }
+    }
+
+    private var heroSummary: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: Theme.Spacing.md) {
+                    metricColumn(
+                        label: "預估步行時間",
+                        value: walkingTime,
+                        font: .title2.bold().monospacedDigit(),
+                        valueColor: .primary
+                    )
+                    Divider()
+                    metricColumn(
+                        label: "步行距離",
+                        value: distance(route.distanceM),
+                        font: .title2.bold().monospacedDigit(),
+                        valueColor: .primary
+                    )
+                    Divider()
+                    metricColumn(
+                        label: "預計抵達",
+                        value: time(route.estimatedArrival),
+                        font: .title3.weight(.semibold).monospacedDigit(),
+                        valueColor: Theme.accent
+                    )
+                }
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    LabeledContent("預估步行時間") {
+                        Text(walkingTime).font(.title3.bold().monospacedDigit())
+                    }
+                    LabeledContent("步行距離") {
+                        Text(distance(route.distanceM)).font(.title3.bold().monospacedDigit())
+                    }
+                    LabeledContent("預計抵達") {
+                        Text(time(route.estimatedArrival))
+                            .font(.headline.monospacedDigit())
+                            .foregroundStyle(Theme.accent)
+                    }
+                }
+            }
+            Text("路線有效至 \(time(route.validUntil))")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .themeCard(tone: .accent, padding: Theme.Spacing.md)
+    }
+
+    private func metricColumn(
+        label: LocalizedStringKey, value: String, font: Font, valueColor: Color
+    ) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+            Text(verbatim: value)
+                .font(font)
+                .foregroundStyle(valueColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private var warningsAndDisclaimers: some View {
+        if geometryUnavailable {
+            ThemeBanner(tone: .notice, systemImage: "exclamationmark.triangle") {
+                Text("路線座標無法顯示")
+                    .font(.subheadline)
+            }
+        }
+        if route.steps.contains(where: \.hasStairs) {
+            ThemeBanner(tone: .notice, systemImage: "stairs") {
+                Text("路線含樓梯")
+                    .font(.subheadline.weight(.medium))
+            }
+        }
+        if !route.warnings.isEmpty {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                ForEach(Array(route.warnings.enumerated()), id: \.offset) { _, warning in
+                    HStack(alignment: .top, spacing: Theme.Spacing.xs) {
+                        Image(systemName: "info.circle")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.unknown)
+                            .padding(.top, 2)
+                            .accessibilityHidden(true)
+                        Text(warning)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var stepsDisclosure: some View {
+        if route.status == .known(.active), !geometryUnavailable,
+           (state.error as? APIError)?.requiresNavigationReload != true,
+           !route.steps.isEmpty {
+            DisclosureGroup("路線步驟", isExpanded: $stepsExpanded) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    ForEach(Array(route.steps.enumerated()), id: \.offset) { index, step in
+                        let roadName = step.name.isEmpty ? String(localized: "未命名道路") : step.name
+                        if index > 0 { Divider() }
+                        HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+                            Image(systemName: maneuverSymbol(step.maneuver))
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.accent)
+                                .frame(minWidth: 20)
+                                .padding(.top, 2)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("\(maneuver(step.maneuver)) · \(roadName)")
+                                    .foregroundStyle(.primary)
+                                Text(distance(step.distanceM))
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, Theme.Spacing.sm)
+            }
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
+            .background(
+                Theme.surface,
+                in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                    .strokeBorder(Theme.border.opacity(0.6), lineWidth: 1)
+            )
+        }
     }
 
     static func showsRoadNoRoute(route: Route?, error: any Error) -> Bool {
@@ -139,6 +279,15 @@ struct RoutePanel: View {
         }
     }
 
+    private var statusTone: Theme.Tone {
+        switch route.status {
+        case .known(.active): .accent
+        case .known(.completed): .success
+        case .known(.rerouteRequired): .notice
+        default: .unknown
+        }
+    }
+
     private var walkingTime: String {
         let minutes = (Double(route.durationSeconds) / 60).rounded(.up)
         let count = minutes.formatted(.number.precision(.fractionLength(0)))
@@ -171,6 +320,17 @@ struct RoutePanel: View {
         case .known(.turnRight): String(localized: "右轉")
         case .known(.uTurn): String(localized: "迴轉")
         case .unknown: String(localized: "繼續前進")
+        }
+    }
+
+    private func maneuverSymbol(_ value: OpenAPIValue<RouteStep.Maneuver>) -> String {
+        switch value {
+        case .known(.depart): "figure.walk"
+        case .known(.continue): "arrow.up"
+        case .known(.turnLeft): "arrow.turn.up.left"
+        case .known(.turnRight): "arrow.turn.up.right"
+        case .known(.uTurn): "arrow.uturn.down"
+        case .unknown: "arrow.forward"
         }
     }
 

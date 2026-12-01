@@ -147,18 +147,36 @@ struct RoadReportControls: View {
     let submit: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("回報路況").font(.headline)
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            HStack(spacing: Theme.Spacing.sm) {
+                Label {
+                    Text("回報路況").font(.headline)
+                } icon: {
+                    Image(systemName: "exclamationmark.bubble.fill")
+                        .foregroundStyle(Theme.notice)
+                        .accessibilityHidden(true)
+                }
                 Spacer()
-                Button("關閉") { draft.close() }.disabled(draft.isBusy)
+                Button("關閉") { draft.close() }
+                    .buttonStyle(.bordered)
+                    .disabled(draft.isBusy)
             }
             TranslationDraftNotice()
             if let report = draft.report {
                 if report.status == .known(.pending) {
-                    Label("已送出，等待管理員確認", systemImage: "checkmark.circle")
+                    ThemeBanner(tone: .success, systemImage: "checkmark.circle.fill") {
+                        Text("已送出，等待管理員確認")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.primary)
+                    }
                 } else {
-                    LabeledContent("先前回報狀態", value: report.status.roadLabel)
+                    LabeledContent("先前回報狀態") {
+                        ThemeStatusChip(
+                            text: report.status.roadLabel,
+                            systemImage: report.status.roadSymbol,
+                            tone: report.status.roadTone
+                        )
+                    }
                 }
             } else {
                 selectionAndForm
@@ -169,36 +187,54 @@ struct RoadReportControls: View {
             Text("回報經管理員確認後才會影響路線；依使用者回報，未經官方查證。")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
+        .themeCard(tone: .notice, padding: Theme.Spacing.md)
     }
 
     private var selectionAndForm: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Text("使用目前定位，或長按地圖選擇回報位置。")
                 .font(.subheadline)
-            Button("使用目前定位", action: useGPS)
+                .foregroundStyle(.secondary)
+            Button(action: useGPS) {
+                Label("使用目前定位", systemImage: "location.fill")
+                    .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+            }
+            .buttonStyle(.bordered)
             if draft.isBusy { ProgressView() }
             if draft.point != nil && draft.segments.isEmpty && !draft.isBusy && draft.failure == nil {
-                Text("此位置附近沒有可回報的步行路段。").foregroundStyle(.secondary)
+                Text("此位置附近沒有可回報的步行路段。")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
             if !draft.segments.isEmpty {
                 Text("選擇路段").font(.subheadline.bold())
-                ForEach(draft.segments, id: \.edgeID) { segment in
-                    let isSelected = draft.selectedEdgeID == segment.edgeID
-                    let distance = segment.distanceM.formatted(.number.precision(.fractionLength(0...1)))
-                    Button {
-                        draft.select(segment.edgeID)
-                    } label: {
-                        HStack {
-                            if isSelected { Image(systemName: "checkmark.circle.fill").accessibilityHidden(true) }
-                            Text(segment.name)
-                            Spacer()
-                            Text("\(distance) m").foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    ForEach(draft.segments, id: \.edgeID) { segment in
+                        let isSelected = draft.selectedEdgeID == segment.edgeID
+                        let distance = segment.distanceM.formatted(.number.precision(.fractionLength(0...1)))
+                        Button {
+                            draft.select(segment.edgeID)
+                        } label: {
+                            HStack(spacing: Theme.Spacing.sm) {
+                                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(isSelected ? Theme.accent : Theme.unknown)
+                                    .accessibilityHidden(true)
+                                Text(segment.name)
+                                    .foregroundStyle(.primary)
+                                    .multilineTextAlignment(.leading)
+                                Spacer()
+                                Text("\(distance) m")
+                                    .font(.footnote.monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
                         }
-                        .frame(maxWidth: .infinity)
+                        .buttonStyle(.bordered)
+                        .tint(isSelected ? Theme.accent : Theme.unknown)
+                        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                     }
-                    .buttonStyle(.bordered)
-                    .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                 }
             }
             if draft.selectedEdgeID != nil {
@@ -216,12 +252,27 @@ struct RoadReportControls: View {
                 }
                 TextField("附註（選填）", text: $draft.note, axis: .vertical)
                     .lineLimit(2...4)
+                    .padding(Theme.Spacing.sm)
+                    .background(
+                        Theme.surface,
+                        in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                            .strokeBorder(Theme.border.opacity(0.6), lineWidth: 1)
+                    )
                     .onChange(of: draft.note) { _, note in
                         if note.unicodeScalars.count > 280 {
                             draft.note = String(note.unicodeScalars.prefix(280))
                         }
                     }
-                Button("送出回報", action: submit).buttonStyle(.borderedProminent)
+                Button(action: submit) {
+                    Text("送出回報")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
             }
         }
         .disabled(draft.isBusy)
@@ -233,6 +284,13 @@ extension RoadReportKind {
         switch self {
         case .closure: String(localized: "封閉")
         case .congestion: String(localized: "擁擠")
+        }
+    }
+
+    var roadSymbol: String {
+        switch self {
+        case .closure: "xmark.octagon"
+        case .congestion: "person.3"
         }
     }
 }
@@ -247,6 +305,25 @@ extension RoadReportStatus {
         case .expired: String(localized: "已逾期")
         }
     }
+
+    var roadTone: Theme.Tone {
+        switch self {
+        case .pending: .notice
+        case .confirmed: .success
+        case .rejected: .danger
+        case .resolved, .expired: .unknown
+        }
+    }
+
+    var roadSymbol: String {
+        switch self {
+        case .pending: "clock"
+        case .confirmed: "checkmark.circle.fill"
+        case .rejected: "xmark.circle"
+        case .resolved: "checkmark.circle"
+        case .expired: "clock.badge.xmark"
+        }
+    }
 }
 
 extension OpenAPIValue where Known == RoadReportStatus {
@@ -254,6 +331,20 @@ extension OpenAPIValue where Known == RoadReportStatus {
         switch self {
         case .known(let status): status.roadLabel
         case .unknown: String(localized: "回報狀態未確認")
+        }
+    }
+
+    var roadTone: Theme.Tone {
+        switch self {
+        case .known(let status): status.roadTone
+        case .unknown: .unknown
+        }
+    }
+
+    var roadSymbol: String {
+        switch self {
+        case .known(let status): status.roadSymbol
+        case .unknown: "questionmark.circle"
         }
     }
 }

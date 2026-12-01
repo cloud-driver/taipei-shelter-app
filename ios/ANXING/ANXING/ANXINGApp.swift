@@ -72,8 +72,10 @@ struct ANXINGApp: App {
                     if let failure = model.failure {
                         ErrorMessageView(failure: failure)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding()
+                            .padding(.horizontal, Theme.Spacing.lg)
+                            .padding(.vertical, Theme.Spacing.md)
                             .background(.regularMaterial)
+                            .overlay(alignment: .top) { Divider() }
                     }
                 }
                 .confirmationDialog("登出", isPresented: $confirmSignOut, titleVisibility: .visible) {
@@ -83,6 +85,7 @@ struct ANXINGApp: App {
                     Text("避難卡和離線資料會從這支手機刪除")
                 }
             }
+            .tint(Theme.accent)
             .id(model.offline.identity)
             .task(id: model.client.map { ObjectIdentifier($0) }) {
                 await model.observeAuthentication()

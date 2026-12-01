@@ -8,12 +8,13 @@ struct TranslationDraftNotice: View {
 
     var body: some View {
         if Self.isNeeded {
-            VStack(alignment: .leading, spacing: 2) {
+            ThemeBanner(tone: .notice, systemImage: "globe") {
                 Text("翻譯草稿，尚未經母語者校對")
                 Text(verbatim: "翻譯草稿，尚未經母語者校對")
             }
             .font(.footnote)
             .foregroundStyle(.secondary)
+            .accessibilityElement(children: .combine)
         }
     }
 }

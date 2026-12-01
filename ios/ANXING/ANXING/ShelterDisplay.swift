@@ -1,5 +1,6 @@
 import ANXINGKit
 import Foundation
+import SwiftUI
 
 extension Shelter {
     var crowdLabel: String {
@@ -10,11 +11,43 @@ extension Shelter {
         }
     }
 
+    var crowdTone: Theme.Tone {
+        switch crowdStatus {
+        case .known(.reported): .notice
+        case .known(.paused): .danger
+        case .known(.unknown), .unknown: .unknown
+        }
+    }
+
+    var crowdSymbol: String {
+        switch crowdStatus {
+        case .known(.reported): "person.2"
+        case .known(.paused): "pause.circle"
+        case .known(.unknown), .unknown: "questionmark.circle"
+        }
+    }
+
     var kindLabel: String {
         switch kind {
         case .known(.refuge): String(localized: "室外空曠處")
         case .known(.shelter): String(localized: "室內收容處所")
         case .unknown: String(localized: "類型未知")
+        }
+    }
+
+    var kindTone: Theme.Tone {
+        switch kind {
+        case .known(.refuge): .openSpace
+        case .known(.shelter): .shelter
+        case .unknown: .unknown
+        }
+    }
+
+    var kindSymbol: String {
+        switch kind {
+        case .known(.refuge): "tree"
+        case .known(.shelter): "building.2"
+        case .unknown: "mappin"
         }
     }
 
@@ -31,6 +64,31 @@ extension Shelter {
         return String(localized: "不可導航：\(reason)")
     }
 
+    var navigationTone: Theme.Tone {
+        if navigationEnabled { return .accent }
+        switch navigationDisabledReason {
+        case .known(.closed), .known(.crowdPaused):
+            return .danger
+        case .known(.unmapped), .known(.unknownStatus), .known(.openingUnconfirmed), .unknown, nil:
+            return .unknown
+        }
+    }
+
+    var navigationSymbol: String {
+        if navigationEnabled { return "figure.walk" }
+        switch navigationDisabledReason {
+        case .known(.crowdPaused): return "pause.circle"
+        case .known(.closed): return "nosign"
+        default: return "questionmark.circle"
+        }
+    }
+
+    var isPausedOrClosed: Bool {
+        crowdStatus == .known(.paused)
+            || navigationDisabledReason == .known(.crowdPaused)
+            || navigationDisabledReason == .known(.closed)
+    }
+
     var entranceLabel: String {
         guard entrance?.verification == .known(.fieldVerified) else {
             return String(localized: "入口無障礙：未查核")
@@ -39,6 +97,15 @@ extension Shelter {
         case .known(.yes): return String(localized: "入口階梯：已查核無階梯")
         case .known(.no): return String(localized: "入口階梯：已查核有階梯")
         case .known(.unknown), .unknown: return String(localized: "入口無障礙：未查核")
+        }
+    }
+
+    var entranceTone: Theme.Tone {
+        guard entrance?.verification == .known(.fieldVerified) else { return .unknown }
+        switch entranceStepFree {
+        case .known(.yes): return .accent
+        case .known(.no): return .notice
+        case .known(.unknown), .unknown: return .unknown
         }
     }
 }

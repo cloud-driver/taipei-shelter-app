@@ -8,26 +8,70 @@ struct PresenceCard: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 15)) { timeline in
             if let current = model.current {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("在場：\(current.shelterName)").font(.headline)
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.title3)
+                            .foregroundStyle(Theme.success)
+                            .accessibilityHidden(true)
+                        Text("在場：\(current.shelterName)")
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     if let occupancy = model.occupancy {
-                        Text("App 已報到在場人數：\(occupancy.activeAppUsers)")
-                        Text("只計算使用 App 報到的帳號。")
-                            .font(.footnote).foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                            Text("App 已報到在場人數：\(occupancy.activeAppUsers)")
+                                .font(.subheadline.weight(.semibold).monospacedDigit())
+                            Text("只計算使用 App 報到的帳號。")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
                     }
-                    ratingButton(current, now: timeline.date)
                     if model.departurePending {
-                        Text("離場尚未同步，請再試一次。").foregroundStyle(.secondary)
+                        ThemeBanner(tone: .notice, systemImage: "exclamationmark.triangle") {
+                            Text("離場尚未同步，請再試一次。")
+                                .font(.footnote)
+                                .foregroundStyle(.primary)
+                        }
                     }
-                    Button("我已離開") { Task { await model.depart(current) } }
-                        .buttonStyle(.bordered)
-                        .disabled(model.isWriting)
+                    actionButtons(current, now: timeline.date)
                 }
+                .themeCard(tone: .success, padding: Theme.Spacing.md)
             } else if let departed = model.recentDeparture, departed.canRate(at: timeline.date) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("已離開：\(departed.shelterName)").font(.headline)
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+                        Image(systemName: "figure.walk")
+                            .font(.headline)
+                            .foregroundStyle(Theme.accent)
+                            .accessibilityHidden(true)
+                        Text("已離開：\(departed.shelterName)")
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     ratingButton(departed, now: timeline.date)
                 }
+                .themeCard(tone: .accent, padding: Theme.Spacing.md)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func actionButtons(_ current: CheckIn, now: Date) -> some View {
+        let canRate = current.canRate(at: now)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Theme.Spacing.sm) {
+                if canRate {
+                    ratingButton(current, now: now)
+                }
+                departButton(current)
+            }
+            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                if canRate {
+                    ratingButton(current, now: now)
+                }
+                departButton(current)
             }
         }
     }
@@ -35,8 +79,25 @@ struct PresenceCard: View {
     @ViewBuilder
     private func ratingButton(_ checkIn: CheckIn, now: Date) -> some View {
         if checkIn.canRate(at: now) {
-            Button("評分") { onRate(checkIn) }.buttonStyle(.bordered)
+            Button {
+                onRate(checkIn)
+            } label: {
+                Label("評分", systemImage: "chart.bar.fill")
+                    .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+            }
+            .buttonStyle(.borderedProminent)
         }
+    }
+
+    private func departButton(_ current: CheckIn) -> some View {
+        Button {
+            Task { await model.depart(current) }
+        } label: {
+            Text("我已離開")
+                .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+        }
+        .buttonStyle(.bordered)
+        .disabled(model.isWriting)
     }
 }
 
@@ -60,26 +121,52 @@ struct CrowdRatingView: View {
             TimelineView(.periodic(from: .now, by: 5)) { timeline in
                 Form {
                     Section {
-                        Text(checkIn.shelterName).font(.headline)
-                        Text("評分截止：\(checkIn.ratingDeadline.formatted(taipeiTime))")
-                    }
-                    if let level = checkIn.ratingLevel {
-                        Text("已送出評分：\(level)")
-                    } else if windowClosed || !checkIn.canRate(at: timeline.date) {
-                        Text("評分時間已截止。")
-                    } else {
-                        Section("現場擁擠程度") {
-                            ForEach(1...5, id: \.self) { level in
-                                Button {
-                                    Task { await submit(level) }
-                                } label: {
-                                    Text("\(level) · \(label(for: level))")
-                                }
-                                .disabled(isSending)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                            Text(checkIn.shelterName)
+                                .font(.title3.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            Label {
+                                Text("評分截止：\(checkIn.ratingDeadline.formatted(taipeiTime))")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            } icon: {
+                                Image(systemName: "clock")
+                                    .foregroundStyle(Theme.notice)
+                                    .accessibilityHidden(true)
                             }
                         }
+                        .padding(.vertical, Theme.Spacing.xs)
                     }
-                    if let failure { ErrorMessageView(failure: failure) }
+                    if let level = checkIn.ratingLevel {
+                        Section {
+                            ThemeBanner(tone: .success, systemImage: "checkmark.circle.fill") {
+                                Text("已送出評分：\(level)")
+                                    .font(.headline)
+                                    .foregroundStyle(.primary)
+                            }
+                        }
+                    } else if windowClosed || !checkIn.canRate(at: timeline.date) {
+                        Section {
+                            ThemeBanner(tone: .unknown, systemImage: "clock.badge.xmark") {
+                                Text("評分時間已截止。")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    } else {
+                        Section {
+                            ForEach(1...5, id: \.self) { level in
+                                ratingRow(level: level)
+                            }
+                        } header: {
+                            ThemeSectionHeader(title: "現場擁擠程度", systemImage: "person.3", tone: .accent)
+                        }
+                    }
+                    if let failure {
+                        Section {
+                            ErrorMessageView(failure: failure)
+                        }
+                    }
                 }
             }
             .navigationTitle("擁擠評分")
@@ -91,6 +178,50 @@ struct CrowdRatingView: View {
             }
             .interactiveDismissDisabled(isSending)
         }
+    }
+
+    private func ratingRow(level: Int) -> some View {
+        let tone = Theme.crowdLevelTone(level)
+        return Button {
+            Task { await submit(level) }
+        } label: {
+            HStack(spacing: Theme.Spacing.md) {
+                Text(verbatim: "\(level)")
+                    .font(.headline.monospacedDigit())
+                    .foregroundStyle(tone.foreground)
+                    .frame(minWidth: 32, minHeight: 32)
+                    .background(
+                        tone.fill,
+                        in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                            .strokeBorder(tone.border, lineWidth: 1)
+                    )
+                    .accessibilityHidden(true)
+
+                Text("\(level) · \(label(for: level))")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Spacer(minLength: Theme.Spacing.sm)
+
+                HStack(spacing: 3) {
+                    ForEach(1...5, id: \.self) { bar in
+                        Capsule()
+                            .fill(bar <= level ? tone.foreground : Theme.subtleFill)
+                            .frame(width: 6, height: 14)
+                    }
+                }
+                .accessibilityHidden(true)
+            }
+            .padding(.vertical, Theme.Spacing.xs)
+            .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(isSending)
     }
 
     private var taipeiTime: Date.FormatStyle {
@@ -215,22 +346,30 @@ struct CrowdOverrideView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Text(shelter.name).font(.headline)
-                Picker("推薦設定", selection: $action) {
-                    Text("暫停推薦").tag(CrowdOverrideAction.forcePause)
-                    Text("解除擁擠限制").tag(CrowdOverrideAction.forceAllow)
-                    Text("自動").tag(CrowdOverrideAction.auto)
-                }
-                if action != .auto {
-                    Picker("有效時間", selection: $minutes) {
-                        ForEach([15, 30, 60], id: \.self) { Text("\($0) 分鐘").tag($0) }
+                Section {
+                    Text(shelter.name)
+                        .font(.title3.bold())
+                        .accessibilityAddTraits(.isHeader)
+                    Picker("推薦設定", selection: $action) {
+                        Text("暫停推薦").tag(CrowdOverrideAction.forcePause)
+                        Text("解除擁擠限制").tag(CrowdOverrideAction.forceAllow)
+                        Text("自動").tag(CrowdOverrideAction.auto)
                     }
-                    Text("有效時間最晚到演練結束。").font(.footnote).foregroundStyle(.secondary)
+                    if action != .auto {
+                        Picker("有效時間", selection: $minutes) {
+                            ForEach([15, 30, 60], id: \.self) { Text("\($0) 分鐘").tag($0) }
+                        }
+                        Text("有效時間最晚到演練結束。").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    Picker("理由", selection: $reason) {
+                        ForEach(Reason.allCases) { Text($0.label).tag($0) }
+                    }
                 }
-                Picker("理由", selection: $reason) {
-                    ForEach(Reason.allCases) { Text($0.label).tag($0) }
+                if let failure {
+                    Section {
+                        ErrorMessageView(failure: failure)
+                    }
                 }
-                if let failure { ErrorMessageView(failure: failure) }
             }
             .navigationTitle("擁擠設定")
             .navigationBarTitleDisplayMode(.inline)

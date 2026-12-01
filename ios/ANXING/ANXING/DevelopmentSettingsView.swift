@@ -25,8 +25,16 @@ struct DevelopmentSettingsView: View {
                         health = nil
                         failure = nil
                     }
-                Button("測試連線") { Task { await testConnection() } }
-                Button("儲存網址") { Task { await save() } }
+                Button {
+                    Task { await testConnection() }
+                } label: {
+                    Label("測試連線", systemImage: "network")
+                }
+                Button {
+                    Task { await save() }
+                } label: {
+                    Label("儲存網址", systemImage: "checkmark.circle")
+                }
             } footer: {
                 Text("儲存不同的伺服器網址會清除本機登入狀態。")
             }
@@ -36,12 +44,19 @@ struct DevelopmentSettingsView: View {
                 ProgressView()
             }
             if let health {
-                Section("連線結果") {
-                    LabeledContent(
-                        "狀態",
-                        value: health.status == .known(.ready) ? String(localized: "就緒") : health.status.rawValue
-                    )
+                Section {
+                    LabeledContent("狀態") {
+                        ThemeStatusChip(
+                            text: health.status == .known(.ready)
+                                ? String(localized: "就緒") : health.status.rawValue,
+                            systemImage: health.status == .known(.ready)
+                                ? "checkmark.circle.fill" : "questionmark.circle",
+                            tone: health.status == .known(.ready) ? .success : .unknown
+                        )
+                    }
                     LabeledContent("API 版本", value: health.apiVersion)
+                } header: {
+                    ThemeSectionHeader(title: "連線結果", systemImage: "server.rack")
                 }
             }
             if let failure { ErrorMessageView(failure: failure) }

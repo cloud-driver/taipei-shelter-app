@@ -41,16 +41,27 @@ struct EvacuationMapView: View {
                         manualOriginGesture(reader), including: model.isDrill ? .all : .subviews
                     )
                     .safeAreaInset(edge: .bottom, spacing: 0) {
-                        ScrollView {
-                            controls
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding()
-                                .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) {
-                                    controlsHeight = $0
-                                }
+                        VStack(spacing: 0) {
+                            Divider()
+                            Capsule()
+                                .fill(Theme.border)
+                                .frame(width: 36, height: 4)
+                                .padding(.top, Theme.Spacing.sm)
+                                .padding(.bottom, Theme.Spacing.xs)
+                                .accessibilityHidden(true)
+                            ScrollView {
+                                controls
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.horizontal, Theme.Spacing.lg)
+                                    .padding(.top, Theme.Spacing.xs)
+                                    .padding(.bottom, Theme.Spacing.lg)
+                                    .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) {
+                                        controlsHeight = $0
+                                    }
+                            }
+                            .frame(height: min(controlsHeight ?? panelHeightLimit, panelHeightLimit))
+                            .scrollBounceBehavior(.basedOnSize)
                         }
-                        .frame(height: min(controlsHeight ?? panelHeightLimit, panelHeightLimit))
-                        .scrollBounceBehavior(.basedOnSize)
                         .background(.regularMaterial)
                     }
             }
@@ -118,12 +129,13 @@ struct EvacuationMapView: View {
                     String(localized: "手動起點（演練）"),
                     systemImage: "hand.tap", coordinate: origin.mapCoordinate
                 )
-                .tint(.purple)
+                .tint(Theme.accent)
             }
             if let route = model.state.route, let destination = routePoints.last, routePoints.count >= 2 {
                 MapPolyline(coordinates: routePoints.map(\.mapCoordinate))
                     .stroke(
-                        route.status == .known(.rerouteRequired) ? Color.gray.opacity(0.7) : .blue,
+                        route.status == .known(.rerouteRequired)
+                            ? Theme.unknown.opacity(0.75) : Theme.mapRoute,
                         style: StrokeStyle(
                             lineWidth: 5, lineCap: .round, lineJoin: .round,
                             dash: route.status == .known(.rerouteRequired) ? [7, 6] : []
@@ -133,13 +145,13 @@ struct EvacuationMapView: View {
                     String(localized: "抵達位置：\(route.shelterName)"),
                     systemImage: "flag.checkered", coordinate: destination.mapCoordinate
                 )
-                .tint(.indigo)
+                .tint(Theme.accent)
                 if let origin = model.state.origin ?? routePoints.first, origin != model.manualOrigin {
                     Marker(
                         String(localized: "路線起點"),
                         systemImage: "figure.walk", coordinate: origin.mapCoordinate
                     )
-                    .tint(.indigo)
+                    .tint(Theme.accent)
                 }
             }
             if let point = road.point {
@@ -147,13 +159,16 @@ struct EvacuationMapView: View {
                     String(localized: "回報位置"), systemImage: "exclamationmark.bubble",
                     coordinate: point.mapCoordinate
                 )
-                .tint(.orange)
+                .tint(Theme.mapNoticeLine)
             }
             ForEach(road.segments, id: \.edgeID) { segment in
                 if let points = try? segment.geometry.points, points.count >= 2 {
                     let isSelected = road.selectedEdgeID == segment.edgeID
                     MapPolyline(coordinates: points.map(\.mapCoordinate))
-                        .stroke(isSelected ? Color.orange : .purple.opacity(0.75), lineWidth: isSelected ? 7 : 4)
+                        .stroke(
+                            isSelected ? Theme.mapNoticeLine : Theme.mapCandidateLine.opacity(0.8),
+                            lineWidth: isSelected ? 7 : 4
+                        )
                 }
             }
         }
@@ -167,16 +182,28 @@ struct EvacuationMapView: View {
                     Text(route.attribution).font(.caption)
                 }
                 .accessibilityElement(children: .combine)
-                .padding(8)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
-                .padding(8)
+                .padding(Theme.Spacing.sm)
+                .background(
+                    .regularMaterial,
+                    in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                        .strokeBorder(Theme.border.opacity(0.6), lineWidth: 0.75)
+                )
+                .padding(Theme.Spacing.sm)
                 .allowsHitTesting(false)
             }
         }
     }
 
+    private var showsArrivalPrimary: Bool {
+        guard let presence = model.presence, let route = model.state.route else { return false }
+        return route.status.isPollable && route.validUntil > .now && presence.current?.routeID != route.routeID
+    }
+
     private var controls: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             if let route = model.state.route {
                 RoutePanel(
                     route: route, state: model.state, geometryUnavailable: routePoints.count < 2,
@@ -193,6 +220,8 @@ struct EvacuationMapView: View {
             if let error = model.catalogError {
                 ErrorMessageView(failure: DisplayError(error))
                 Button("重新整理場所") { model.reload() }
+                    .buttonStyle(.bordered)
+                    .frame(minHeight: Theme.minTouchTarget)
                     .disabled(model.isBusy)
             } else if model.isLoading {
                 ProgressView("正在載入場所")
@@ -219,46 +248,82 @@ struct EvacuationMapView: View {
                     road.open()
                 } label: {
                     Label("回報路況", systemImage: "exclamationmark.bubble")
+                        .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
                 }
                 .buttonStyle(.bordered)
             }
             if let locationMessage = model.locationMessage {
-                Text(locationMessage).font(.subheadline)
+                ThemeBanner(tone: .notice, systemImage: "location.slash") {
+                    Text(locationMessage).font(.subheadline)
+                }
             }
             if model.location.isDenied {
                 Button("開啟設定") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
+                .buttonStyle(.bordered)
+                .frame(minHeight: Theme.minTouchTarget)
             }
             if model.isDrill && !road.isOpen {
                 if model.manualOrigin == nil || (model.state.error as? APIError)?.code == "OUTSIDE_TAIPEI" {
-                    Text("長按地圖可選擇演練起點").font(.subheadline).foregroundStyle(.secondary)
+                    Label("長按地圖可選擇演練起點", systemImage: "hand.tap")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
                 if model.manualOrigin != nil {
-                    LabeledContent("起點", value: String(localized: "手動起點（演練）"))
-                    Button("使用目前定位") { model.useGPS() }.disabled(model.isBusy)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        LabeledContent("起點", value: String(localized: "手動起點（演練）"))
+                            .font(.subheadline)
+                        Button("使用目前定位") { model.useGPS() }
+                            .buttonStyle(.bordered)
+                            .frame(minHeight: Theme.minTouchTarget)
+                            .disabled(model.isBusy)
+                    }
+                    .themeCard(tone: .accent, padding: Theme.Spacing.sm)
                 }
             }
-            Button {
-                model.navigate()
-            } label: {
-                Label("前往最近場所", systemImage: "figure.walk")
-                    .frame(maxWidth: .infinity)
+            if showsArrivalPrimary {
+                Button {
+                    model.navigate()
+                } label: {
+                    Label("前往最近場所", systemImage: "figure.walk")
+                        .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+                }
+                .buttonStyle(.bordered)
+                .disabled(!model.canNavigate || road.isOpen)
+            } else {
+                Button {
+                    model.navigate()
+                } label: {
+                    Label("前往最近場所", systemImage: "figure.walk")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(!model.canNavigate || road.isOpen)
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(!model.canNavigate || road.isOpen)
 
             Toggle("顯示不可導航場所", isOn: $showUnavailable)
+                .frame(minHeight: Theme.minTouchTarget)
             if showUnavailable, !unmappedShelters.isEmpty {
                 DisclosureGroup("缺少座標的場所") {
-                    ForEach(unmappedShelters, id: \.shelterID) { shelter in
-                        Button {
-                            sheetSelection = Selection(id: shelter.shelterID)
-                        } label: {
-                            VStack(alignment: .leading) {
-                                Text(shelter.name)
-                                Text(shelter.navigationLabel).font(.caption).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        ForEach(unmappedShelters, id: \.shelterID) { shelter in
+                            Button {
+                                sheetSelection = Selection(id: shelter.shelterID)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(shelter.name)
+                                        .font(.subheadline.weight(.medium))
+                                        .foregroundStyle(.primary)
+                                    Text(shelter.navigationLabel)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget, alignment: .leading)
                             }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -270,15 +335,28 @@ struct EvacuationMapView: View {
     private var presenceControls: some View {
         if let presence = model.presence {
             if presence.needsDeparture {
-                Text("已在其他場所報到，請先離場。").font(.subheadline)
+                ThemeBanner(tone: .notice, systemImage: "exclamationmark.triangle") {
+                    Text("已在其他場所報到，請先離場。").font(.subheadline)
+                }
             }
             if let route = model.state.route, route.status.isPollable,
                route.validUntil > .now, presence.current?.routeID != route.routeID {
-                Button("我已抵達") { Task { await checkIn(route) } }
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Button {
+                        Task { await checkIn(route) }
+                    } label: {
+                        Label("我已抵達", systemImage: "checkmark.circle.fill")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
+                    }
                     .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
                     .disabled(presence.isWriting)
-                Text("GPS 報到與離場以名冊座標為參考中心。")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    Text("GPS 報到與離場以名冊座標為參考中心。")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             PresenceCard(model: presence) { rating = $0 }
             if let failure = presence.failure, !presence.needsDeparture {
@@ -334,28 +412,86 @@ struct EvacuationMapView: View {
         NavigationStack {
             ScrollView {
                 if let shelter = model.shelters?.first(where: { $0.shelterID == selection.id }) {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text(shelter.name).font(.title2.bold())
-                        Text(shelter.kindLabel)
-                        Text(shelter.entranceLabel)
-                        LabeledContent("擁擠狀態", value: shelter.crowdLabel)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                            Text(shelter.name)
+                                .font(.title2.bold())
+                                .accessibilityAddTraits(.isHeader)
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: Theme.Spacing.sm) {
+                                    ThemeStatusChip(
+                                        text: shelter.kindLabel,
+                                        systemImage: shelter.kindSymbol,
+                                        tone: shelter.kindTone
+                                    )
+                                    ThemeStatusChip(
+                                        text: shelter.navigationLabel,
+                                        systemImage: shelter.navigationSymbol,
+                                        tone: shelter.navigationTone
+                                    )
+                                }
+                                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                                    ThemeStatusChip(
+                                        text: shelter.kindLabel,
+                                        systemImage: shelter.kindSymbol,
+                                        tone: shelter.kindTone
+                                    )
+                                    ThemeStatusChip(
+                                        text: shelter.navigationLabel,
+                                        systemImage: shelter.navigationSymbol,
+                                        tone: shelter.navigationTone
+                                    )
+                                }
+                            }
+                        }
+
+                        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                            Label {
+                                Text(shelter.entranceLabel)
+                            } icon: {
+                                Image(systemName: "door.left.hand.open")
+                                    .foregroundStyle(shelter.entranceTone.foreground)
+                                    .accessibilityHidden(true)
+                            }
+                            .font(.subheadline)
+                            Divider()
+                            LabeledContent("擁擠狀態") {
+                                ThemeStatusChip(
+                                    text: shelter.crowdLabel,
+                                    systemImage: shelter.crowdSymbol,
+                                    tone: shelter.crowdTone
+                                )
+                            }
+                            .font(.subheadline)
+                        }
+                        .themeCard()
+
                         if shelter.navigationEnabled {
-                            Button("導航到此") {
+                            Button {
                                 model.navigate(to: shelter.shelterID)
                                 sheetSelection = nil
+                            } label: {
+                                Label("導航到此", systemImage: "figure.walk")
+                                    .font(.headline)
+                                    .frame(maxWidth: .infinity, minHeight: Theme.minTouchTarget)
                             }
                             .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
                             .disabled(!model.canNavigate)
                         } else {
-                            Text(shelter.navigationLabel)
+                            ThemeBanner(tone: shelter.navigationTone, systemImage: shelter.navigationSymbol) {
+                                Text(shelter.navigationLabel)
+                                    .font(.subheadline)
+                            }
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
+                    .padding(Theme.Spacing.lg)
                 } else {
                     Text("場所資料已更新。").padding()
                 }
             }
+            .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("場所資訊")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -424,17 +560,18 @@ private extension Shelter {
     }
 
     var markerSymbol: String {
-        guard navigationEnabled else { return "nosign" }
-        switch kind {
-        case .known(.refuge): return "tree"
-        case .known(.shelter): return "building.2"
-        case .unknown: return "mappin"
+        if isPausedOrClosed {
+            return crowdStatus == .known(.paused) || navigationDisabledReason == .known(.crowdPaused)
+                ? "pause.circle" : "nosign"
         }
+        guard navigationEnabled else { return "nosign" }
+        return kindSymbol
     }
 
     var markerColor: Color {
-        guard navigationEnabled else { return .gray }
-        return kind == .known(.refuge) ? .green : .teal
+        if isPausedOrClosed { return Theme.danger }
+        guard navigationEnabled else { return Theme.unknown }
+        return kindTone.foreground
     }
 }
 

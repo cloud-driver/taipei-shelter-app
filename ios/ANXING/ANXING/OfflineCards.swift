@@ -18,16 +18,27 @@ struct OfflineCardList: View {
         List {
             TranslationDraftNotice()
             Section {
-                if model.offline.cards.isEmpty { Text("尚未儲存避難卡。") }
+                if model.offline.cards.isEmpty {
+                    Text("尚未儲存避難卡。")
+                        .foregroundStyle(.secondary)
+                }
                 ForEach(model.offline.cards) { saved in
                     NavigationLink {
                         OfflineCardDetail(id: saved.id, model: model)
                     } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(verbatim: saved.title).font(.headline)
-                            Text(verbatim: offlineDate(saved.createdAt, locale: locale))
-                                .font(.subheadline).foregroundStyle(.secondary)
+                        HStack(spacing: Theme.Spacing.md) {
+                            Image(systemName: "person.text.rectangle")
+                                .font(.title3)
+                                .foregroundStyle(Theme.accent)
+                                .frame(minWidth: 28)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                                Text(verbatim: saved.title).font(.headline)
+                                Text(verbatim: offlineDate(saved.createdAt, locale: locale))
+                                    .font(.subheadline).foregroundStyle(.secondary)
+                            }
                         }
+                        .padding(.vertical, Theme.Spacing.xs)
                         .accessibilityElement(children: .combine)
                     }
                     .swipeActions {
@@ -41,7 +52,11 @@ struct OfflineCardList: View {
                 Text("已儲存 \(count)／\(limit) 張避難卡")
             }
             if !model.canUseOnlineFeatures {
-                Text("新增避難卡需要網路與登入。")
+                ThemeBanner(tone: .unknown, systemImage: "wifi.slash") {
+                    Text("新增避難卡需要網路與登入。")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
             if let failure { ErrorMessageView(failure: failure) }
         }
@@ -85,8 +100,9 @@ private struct OfflineCardDetail: View {
             ScrollView {
                 OfflineCardDocument(saved: saved, bundle: model.offline.bundle, interactive: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
+                    .padding(Theme.Spacing.lg)
             }
+            .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("避難卡")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -137,55 +153,161 @@ private struct OfflineCardDocument: View {
     let bundle: OfflineBundle?
     let interactive: Bool
 
+    private var primaryText: Color { interactive ? .primary : .black }
+    private var secondaryText: Color { interactive ? .secondary : Color.black.opacity(0.8) }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
             TranslationDraftNotice()
-            VStack(alignment: .leading, spacing: 6) {
-                Text("地震避難卡").font(.subheadline).foregroundStyle(.secondary)
-                Text(verbatim: saved.title).font(.title).bold().accessibilityAddTraits(.isHeader)
-                if let point = saved.meetingPoint {
-                    Text("家人集合點").font(.headline)
-                    Text(verbatim: point)
-                }
-            }
-            Divider()
-            destinationGroup("室外空曠處", saved.card.refuge)
-            destinationGroup("收容處所", saved.card.shelter)
-            Divider()
+            headerBlock
+            destinationGroup("室外空曠處", saved.card.refuge, systemImage: "tree", tone: .openSpace)
+            destinationGroup("收容處所", saved.card.shelter, systemImage: "building.2", tone: .shelter)
             OfflineGuidanceContent(
-                guidance: OfflineGuidance(bundle: bundle), notices: OfflineCardNotice.messages, interactive: interactive
+                guidance: OfflineGuidance(bundle: bundle),
+                notices: OfflineCardNotice.messages,
+                interactive: interactive
             )
-            Divider()
-            VStack(alignment: .leading, spacing: 4) {
-                Text("名冊版本 \(saved.card.catalogVersion)")
-                Text("路網版本 \(saved.card.graphVersion)")
-                let date = offlineDate(saved.card.generatedAt, locale: locale)
-                Text("製作時間（臺北時間）\(date)")
-            }
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-            .accessibilityElement(children: .combine)
+            metadataFooter
         }
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func destinationGroup(
-        _ title: LocalizedStringKey, _ destinations: [EvacuationCard.Destination]
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
-            if destinations.isEmpty { Text("沒有可步行抵達的名冊場所。") }
-            ForEach(destinations, id: \.shelterID) { place in
-                let details = place.cardDetails(locale: locale)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: place.name).font(.headline)
-                    ForEach(details.indices, id: \.self) { index in
-                        Text(verbatim: details[index])
+    private var headerBlock: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text("地震避難卡")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(interactive ? Theme.accent : .black)
+            Text(verbatim: saved.title)
+                .font(.largeTitle.bold())
+                .foregroundStyle(primaryText)
+                .accessibilityAddTraits(.isHeader)
+            if let point = saved.meetingPoint {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Label {
+                        Text("家人集合點").font(.subheadline.weight(.semibold))
+                    } icon: {
+                        Image(systemName: "flag.fill")
+                            .foregroundStyle(interactive ? Theme.accent : .black)
+                            .accessibilityHidden(true)
                     }
+                    .foregroundStyle(interactive ? Theme.accent : .black)
+                    Text(verbatim: point)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(primaryText)
                 }
-                .padding(.vertical, 4)
-                .accessibilityElement(children: .combine)
+                .padding(Theme.Spacing.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    interactive ? Theme.Tone.accent.fill : Color.white,
+                    in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                        .strokeBorder(
+                            interactive ? Theme.Tone.accent.border : Color.black,
+                            lineWidth: interactive ? 1 : 1.5
+                        )
+                )
             }
+        }
+        .modifier(CardBlockSurface(interactive: interactive))
+    }
+
+    private func destinationGroup(
+        _ title: LocalizedStringKey,
+        _ destinations: [EvacuationCard.Destination],
+        systemImage: String,
+        tone: Theme.Tone
+    ) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            HStack(spacing: Theme.Spacing.sm) {
+                Image(systemName: systemImage)
+                    .font(.headline)
+                    .foregroundStyle(interactive ? tone.foreground : .black)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(primaryText)
+            }
+            .accessibilityAddTraits(.isHeader)
+
+            if destinations.isEmpty {
+                Text("沒有可步行抵達的名冊場所。")
+                    .font(.subheadline)
+                    .foregroundStyle(secondaryText)
+            }
+            ForEach(destinations, id: \.shelterID) { place in
+                destinationCard(place, tone: tone)
+            }
+        }
+    }
+
+    private func destinationCard(
+        _ place: EvacuationCard.Destination, tone: Theme.Tone
+    ) -> some View {
+        let minutes = place.minutes.formatted(.number.locale(locale))
+        let slow = place.minutesSlow.formatted(.number.locale(locale))
+        let distance = place.distanceM.formatted(.number.locale(locale))
+        return VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Text(verbatim: place.name)
+                .font(.title3.bold())
+                .foregroundStyle(primaryText)
+            HStack(spacing: Theme.Spacing.xs) {
+                Image(systemName: "figure.walk")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(interactive ? tone.foreground : .black)
+                    .accessibilityHidden(true)
+                Text("步行約 \(minutes) 分鐘，慢速約 \(slow) 分鐘")
+                    .font(.headline.monospacedDigit())
+                    .foregroundStyle(primaryText)
+            }
+            Text("距離約 \(distance) 公尺")
+                .font(.subheadline.weight(.medium).monospacedDigit())
+                .foregroundStyle(primaryText)
+            Text(verbatim: place.district)
+                .font(.subheadline)
+                .foregroundStyle(secondaryText)
+            if let address = place.address {
+                Text(verbatim: address)
+                    .font(.subheadline)
+                    .foregroundStyle(secondaryText)
+            }
+            Text(place.entranceVerified ? String(localized: "入口已查核") : String(localized: "入口未查核"))
+                .font(.footnote)
+                .foregroundStyle(secondaryText)
+        }
+        .modifier(CardBlockSurface(interactive: interactive))
+        .accessibilityElement(children: .combine)
+    }
+
+    private var metadataFooter: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Text("名冊版本 \(saved.card.catalogVersion)")
+            Text("路網版本 \(saved.card.graphVersion)")
+            let date = offlineDate(saved.card.generatedAt, locale: locale)
+            Text("製作時間（臺北時間）\(date)")
+        }
+        .font(.footnote)
+        .foregroundStyle(secondaryText)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct CardBlockSurface: ViewModifier {
+    let interactive: Bool
+
+    func body(content: Content) -> some View {
+        if interactive {
+            content.themeCard()
+        } else {
+            content
+                .padding(Theme.Spacing.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.white)
+                .overlay(
+                    RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                        .strokeBorder(Color.black.opacity(0.45), lineWidth: 1)
+                )
         }
     }
 }
@@ -223,16 +345,46 @@ private struct OfflineCardExport: View {
     var body: some View {
         NavigationStack {
             List {
-                Image(uiImage: png.image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: .infinity, maxHeight: 280)
-                    .accessibilityLabel("避難卡預覽")
+                Section {
+                    Image(uiImage: png.image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: 280)
+                        .padding(Theme.Spacing.sm)
+                        .background(
+                            Color.white,
+                            in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+                                .strokeBorder(Theme.border.opacity(0.6), lineWidth: 1)
+                        )
+                        .accessibilityLabel("避難卡預覽")
+                }
                 TranslationDraftNotice()
-                Button("存到相簿") { Task { await saveToPhotos() } }.disabled(saving)
-                Button("分享") { sharing = true }
-                Button("列印") { printCard() }
-                if let feedback { Text(verbatim: feedback).foregroundStyle(.secondary) }
+                Section {
+                    Button {
+                        Task { await saveToPhotos() }
+                    } label: {
+                        Label("存到相簿", systemImage: "photo.badge.plus")
+                    }
+                    .disabled(saving)
+                    Button {
+                        sharing = true
+                    } label: {
+                        Label("分享", systemImage: "square.and.arrow.up")
+                    }
+                    Button {
+                        printCard()
+                    } label: {
+                        Label("列印", systemImage: "printer")
+                    }
+                }
+                if let feedback {
+                    Text(verbatim: feedback)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
             .navigationTitle("匯出避難卡")
             .navigationBarTitleDisplayMode(.inline)

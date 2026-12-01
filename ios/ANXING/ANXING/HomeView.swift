@@ -2,7 +2,7 @@ import ANXINGKit
 import SwiftUI
 
 struct HomeView: View {
-    private enum Destination: Hashable { case map }
+    fileprivate enum Destination: Hashable { case map }
 
     let model: AppModel
     @State private var user: User?
@@ -30,26 +30,29 @@ struct HomeView: View {
     private var homeList: some View {
         List {
             TranslationDraftNotice()
-            OfflineHomeSections(model: model)
-            onlineSections
+            if model.canUseOnlineFeatures, let client = model.client {
+                onlineContent(client: client)
+            } else {
+                OfflineHomeSections(model: model)
+                HomeOfflineEventSection()
+            }
         }
+        .listStyle(.insetGrouped)
     }
 
     @ViewBuilder
-    private var onlineSections: some View {
-        if model.canUseOnlineFeatures, let client = model.client {
-            HomeHeaderSections(user: user, event: event)
-            eventActions(active: event?.activeEvent, client: client)
-            if let shelters = model.mapModel?.shelters {
-                HomeShelterSection(shelters: shelters, onCrowdSettings: crowdSettingsAction)
-            }
-            if isLoading && event == nil {
-                ProgressView("正在查詢演練")
-            }
-        } else {
-            Section("事件") {
-                LabeledContent("演練與路線", value: String(localized: "需要網路與登入"))
-            }
+    private func onlineContent(client: APIClient) -> some View {
+        HomeEventStatusSection(event: event, isLoading: isLoading)
+        eventActions(active: event?.activeEvent, client: client)
+        if let navigation = model.mapModel, let presence = navigation.presence {
+            presenceRows(navigation, presence: presence)
+        }
+        OfflineHomeSections(model: model)
+        if let shelters = model.mapModel?.shelters {
+            HomeShelterSection(shelters: shelters, onCrowdSettings: crowdSettingsAction)
+        }
+        if let user {
+            HomeAccountSection(user: user)
         }
     }
 
@@ -58,21 +61,26 @@ struct HomeView: View {
         if let active {
             Section {
                 navigationRow
-                NavigationLink("開啟地圖", value: Destination.map)
+                NavigationLink(value: Destination.map) {
+                    HomePrimaryMapRow()
+                }
                 if model.offline.isReady { myReportsLink(client: client, activeEvent: active) }
                 if user?.role == .known(.admin) {
-                    NavigationLink("審核路況") {
+                    NavigationLink {
                         AdminRoadReportsView(
                             client: client, eventID: active.eventID, segments: roadSegments
                         )
+                    } label: {
+                        Label("審核路況", systemImage: "checklist")
                     }
                 }
-            }
-            if let navigation = model.mapModel, let presence = navigation.presence {
-                presenceRows(navigation, presence: presence)
+            } header: {
+                ThemeSectionHeader(title: "演練與路線", systemImage: "map", tone: .accent)
             }
         } else if model.offline.isReady {
-            Section { myReportsLink(client: client, activeEvent: nil) }
+            Section {
+                myReportsLink(client: client, activeEvent: nil)
+            }
         }
     }
 
@@ -80,12 +88,12 @@ struct HomeView: View {
     private var navigationRow: some View {
         if let state = model.mapModel?.state, let route = state.route, route.status.isPollable {
             NavigationLink(value: Destination.map) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("導航中：\(route.shelterName)").font(.headline)
-                    Text(routeStatus(route, state: state))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
+                HomeActiveNavigationRow(
+                    shelterName: route.shelterName,
+                    status: routeStatusText(route, state: state),
+                    statusTone: routeStatusTone(route),
+                    statusSymbol: routeStatusSymbol(route)
+                )
             }
         }
     }
@@ -131,6 +139,11 @@ struct HomeView: View {
             || presence.failure != nil {
             Section {
                 PresenceCard(model: presence) { rating = $0 }
+                    .listRowInsets(EdgeInsets(
+                        top: Theme.Spacing.sm, leading: Theme.Spacing.md,
+                        bottom: Theme.Spacing.sm, trailing: Theme.Spacing.md
+                    ))
+                    .listRowBackground(Color.clear)
                     .modifier(PresenceSampling(
                         location: navigation.location, presence: presence,
                         target: departureTarget(presence.current, shelters: navigation.shelters),
@@ -142,6 +155,11 @@ struct HomeView: View {
                     })
                 if let failure = presence.failure {
                     ErrorMessageView(failure: failure)
+                        .listRowInsets(EdgeInsets(
+                            top: Theme.Spacing.xs, leading: Theme.Spacing.md,
+                            bottom: Theme.Spacing.sm, trailing: Theme.Spacing.md
+                        ))
+                        .listRowBackground(Color.clear)
                 }
             }
         }
@@ -154,16 +172,28 @@ struct HomeView: View {
         return .init(id: current.id, center: center, isDeparture: true)
     }
 
-    private func routeStatus(_ route: Route, state: RouteTracker.State) -> LocalizedStringKey {
-        if route.status == .known(.rerouteRequired) { return "需要改道" }
-        return state.completedRerouteReason != nil ? "已改道" : "路線有效"
+    private func routeStatusText(_ route: Route, state: RouteTracker.State) -> String {
+        if route.status == .known(.rerouteRequired) { return String(localized: "需要改道") }
+        return state.completedRerouteReason != nil
+            ? String(localized: "已改道") : String(localized: "路線有效")
+    }
+
+    private func routeStatusTone(_ route: Route) -> Theme.Tone {
+        route.status == .known(.rerouteRequired) ? .notice : .accent
+    }
+
+    private func routeStatusSymbol(_ route: Route) -> String {
+        route.status == .known(.rerouteRequired)
+            ? "exclamationmark.triangle" : "arrow.triangle.turn.up.right.diamond"
     }
 
     private func myReportsLink(client: APIClient, activeEvent: Event?) -> some View {
-        NavigationLink("我的回報") {
+        NavigationLink {
             MyRoadReportsView(
                 client: client, offline: model.offline, segments: roadSegments, activeEvent: activeEvent
             )
+        } label: {
+            Label("我的回報", systemImage: "exclamationmark.bubble")
         }
     }
 
@@ -202,6 +232,52 @@ struct HomeView: View {
     }
 }
 
+private struct HomePrimaryMapRow: View {
+    var body: some View {
+        HStack(spacing: Theme.Spacing.md) {
+            Image(systemName: "map.fill")
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(minWidth: 36, minHeight: 36)
+                .background(Theme.accent, in: RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous))
+                .accessibilityHidden(true)
+            Text("開啟地圖")
+                .font(.headline)
+                .foregroundStyle(.primary)
+        }
+        .padding(.vertical, Theme.Spacing.xs)
+        .frame(minHeight: Theme.minTouchTarget, alignment: .leading)
+    }
+}
+
+private struct HomeActiveNavigationRow: View {
+    let shelterName: String
+    let status: String
+    let statusTone: Theme.Tone
+    let statusSymbol: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text("導航中：\(shelterName)")
+                .font(.headline)
+                .foregroundStyle(.primary)
+            ThemeStatusChip(text: status, systemImage: statusSymbol, tone: statusTone)
+        }
+        .padding(.vertical, Theme.Spacing.xs)
+        .frame(minHeight: Theme.minTouchTarget, alignment: .leading)
+    }
+}
+
+private struct HomeOfflineEventSection: View {
+    var body: some View {
+        Section {
+            LabeledContent("演練與路線", value: String(localized: "需要網路與登入"))
+        } header: {
+            ThemeSectionHeader(title: "事件", systemImage: "calendar.badge.clock", tone: .unknown)
+        }
+    }
+}
+
 private struct HomeMapDestination: View {
     @Environment(\.dismiss) private var dismiss
     let model: AppModel
@@ -231,10 +307,10 @@ private enum HomeEvent {
     }
 }
 
-private struct HomeHeaderSections: View {
+private struct HomeEventStatusSection: View {
     @Environment(\.locale) private var locale
-    let user: User?
     let event: HomeEvent?
+    let isLoading: Bool
 
     private var taipeiDate: Date.FormatStyle {
         Date.FormatStyle(
@@ -244,40 +320,87 @@ private struct HomeHeaderSections: View {
     }
 
     var body: some View {
-        if let user {
-            Section("帳號") {
-                LabeledContent("角色", value: roleLabel(user.role))
-            }
-        }
         switch event {
         case .inactive:
-            Section("事件") {
-                Text("目前沒有進行中的演練")
+            Section {
+                HStack(spacing: Theme.Spacing.sm) {
+                    Image(systemName: "calendar")
+                        .foregroundStyle(Theme.unknown)
+                        .accessibilityHidden(true)
+                    Text("目前沒有進行中的演練")
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, Theme.Spacing.xs)
+            } header: {
+                ThemeSectionHeader(title: "事件", systemImage: "bell.badge", tone: .unknown)
             }
-        case let .active(event):
-            Section("事件") {
-                Text(event.title).font(.headline)
-                LabeledContent("模式", value: modeLabel(event.mode))
+        case let .active(activeEvent):
+            Section {
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+                            Text(activeEvent.title)
+                                .font(.title3.bold())
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: Theme.Spacing.sm)
+                            modeChip(activeEvent.mode)
+                        }
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                            Text(activeEvent.title)
+                                .font(.title3.bold())
+                                .fixedSize(horizontal: false, vertical: true)
+                            modeChip(activeEvent.mode)
+                        }
+                    }
+                    ThemeBanner(
+                        tone: activeEvent.mode == .known(.real) ? .danger : .notice,
+                        systemImage: "info.circle"
+                    ) {
+                        Text(activeEvent.notice)
+                            .font(.footnote)
+                            .foregroundStyle(.primary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(.vertical, Theme.Spacing.xs)
+                LabeledContent("模式", value: modeLabel(activeEvent.mode))
                 LabeledContent(
-                    "開始（臺北時間）", value: event.startsAt.formatted(taipeiDate)
+                    "開始（臺北時間）", value: activeEvent.startsAt.formatted(taipeiDate)
                 )
                 LabeledContent(
                     "結束（臺北時間）",
-                    value: event.endsAt?.formatted(taipeiDate) ?? String(localized: "未指定")
+                    value: activeEvent.endsAt?.formatted(taipeiDate) ?? String(localized: "未指定")
                 )
-                Text(event.notice)
+            } header: {
+                ThemeSectionHeader(
+                    title: "事件",
+                    systemImage: "bell.badge.fill",
+                    tone: activeEvent.mode == .known(.real) ? .danger : .notice
+                )
             }
         case nil:
-            EmptyView()
+            if isLoading {
+                Section {
+                    ProgressView("正在查詢演練")
+                } header: {
+                    ThemeSectionHeader(title: "事件", systemImage: "bell.badge", tone: .accent)
+                }
+            }
         }
     }
 
-    private func roleLabel(_ role: OpenAPIValue<User.Role>) -> String {
-        switch role {
-        case .known(.member): String(localized: "一般使用者")
-        case .known(.admin): String(localized: "管理員")
-        case .unknown: String(localized: "未知角色")
+    private func modeChip(_ mode: OpenAPIValue<Event.Mode>) -> some View {
+        let tone: Theme.Tone = switch mode {
+        case .known(.drill): .notice
+        case .known(.real): .danger
+        case .unknown: .unknown
         }
+        let symbol: String = switch mode {
+        case .known(.drill): "flag"
+        case .known(.real): "exclamationmark.triangle.fill"
+        case .unknown: "questionmark.circle"
+        }
+        return ThemeStatusChip(text: modeLabel(mode), systemImage: symbol, tone: tone)
     }
 
     private func modeLabel(_ mode: OpenAPIValue<Event.Mode>) -> String {
@@ -289,21 +412,53 @@ private struct HomeHeaderSections: View {
     }
 }
 
+private struct HomeAccountSection: View {
+    let user: User
+
+    var body: some View {
+        Section {
+            LabeledContent("角色", value: roleLabel(user.role))
+        } header: {
+            ThemeSectionHeader(title: "帳號", systemImage: "person.crop.circle", tone: .unknown)
+        }
+    }
+
+    private func roleLabel(_ role: OpenAPIValue<User.Role>) -> String {
+        switch role {
+        case .known(.member): String(localized: "一般使用者")
+        case .known(.admin): String(localized: "管理員")
+        case .unknown: String(localized: "未知角色")
+        }
+    }
+}
+
 private struct HomeShelterSection: View {
     let shelters: [Shelter]
     var onCrowdSettings: ((Shelter) -> Void)? = nil
 
     var body: some View {
-        Section("場所") {
-            if shelters.isEmpty { Text("目前沒有場所") }
+        Section {
+            if shelters.isEmpty {
+                Text("目前沒有場所")
+                    .foregroundStyle(.secondary)
+            }
             ForEach(shelters, id: \.shelterID) { shelter in
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     ShelterRow(shelter: shelter)
                     if let onCrowdSettings {
-                        Button("擁擠設定") { onCrowdSettings(shelter) }.buttonStyle(.borderless)
+                        Button {
+                            onCrowdSettings(shelter)
+                        } label: {
+                            Label("擁擠設定", systemImage: "slider.horizontal.3")
+                                .font(.subheadline.weight(.medium))
+                        }
+                        .buttonStyle(.borderless)
+                        .frame(minHeight: Theme.minTouchTarget, alignment: .leading)
                     }
                 }
             }
+        } header: {
+            ThemeSectionHeader(title: "場所", systemImage: "mappin.and.ellipse", tone: .shelter)
         }
     }
 }
@@ -312,16 +467,58 @@ private struct ShelterRow: View {
     let shelter: Shelter
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(shelter.name).font(.headline).foregroundStyle(.primary)
-            Text("\(shelter.district.rawValue) · \(shelter.kindLabel)")
-            Text(shelter.navigationLabel)
-            Text(shelter.entranceLabel)
-            LabeledContent("擁擠狀態", value: shelter.crowdLabel)
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text(shelter.name)
+                .font(.headline)
+                .foregroundStyle(.primary)
+            Text(shelter.district.rawValue)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.sm) {
+                    ThemeStatusChip(
+                        text: shelter.kindLabel,
+                        systemImage: shelter.kindSymbol,
+                        tone: shelter.kindTone
+                    )
+                    ThemeStatusChip(
+                        text: shelter.navigationLabel,
+                        systemImage: shelter.navigationSymbol,
+                        tone: shelter.navigationTone
+                    )
+                }
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    ThemeStatusChip(
+                        text: shelter.kindLabel,
+                        systemImage: shelter.kindSymbol,
+                        tone: shelter.kindTone
+                    )
+                    ThemeStatusChip(
+                        text: shelter.navigationLabel,
+                        systemImage: shelter.navigationSymbol,
+                        tone: shelter.navigationTone
+                    )
+                }
+            }
+            Label {
+                Text(shelter.entranceLabel)
+            } icon: {
+                Image(systemName: "door.left.hand.open")
+                    .foregroundStyle(shelter.entranceTone.foreground)
+                    .accessibilityHidden(true)
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            LabeledContent("擁擠狀態") {
+                ThemeStatusChip(
+                    text: shelter.crowdLabel,
+                    systemImage: shelter.crowdSymbol,
+                    tone: shelter.crowdTone
+                )
+            }
+            .font(.subheadline)
         }
-        .foregroundStyle(.secondary)
-        .font(.subheadline)
-        .padding(.vertical, 4)
+        .padding(.vertical, Theme.Spacing.xs)
     }
 }
 
@@ -332,14 +529,17 @@ private struct ShelterRow: View {
             if let user = previewFixture(User.self, "user"),
                let event = previewFixture(Event.self, "event"),
                let shelters = previewFixture(ShelterPage.self, "shelter-page") {
-                HomeHeaderSections(user: user, event: .active(event))
+                HomeEventStatusSection(event: .active(event), isLoading: false)
                 HomeShelterSection(shelters: shelters.items)
+                HomeAccountSection(user: user)
             } else {
                 Text("無法讀取 OpenAPI 預覽範例")
             }
         }
+        .listStyle(.insetGrouped)
         .navigationTitle("安行")
     }
+    .tint(Theme.accent)
 }
 
 func previewFixture<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
