@@ -405,14 +405,19 @@ private struct OfflineCardExport: View {
             feedback = String(localized: "請允許將避難卡加入相簿。")
             return
         }
-        let data = png.data
         do {
-            try await PHPhotoLibrary.shared().performChanges {
-                PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
-            }
+            try await Self.addToPhotoLibrary(png.data)
             feedback = String(localized: "避難卡已存到相簿。")
         } catch {
             feedback = String(localized: "無法將避難卡存到相簿。")
+        }
+    }
+
+    /// PhotoKit 在自己的背景佇列執行變更區塊。區塊若寫在 View（主執行緒隔離）內，
+    /// Swift 6 會在執行期檢查隔離而中止 App，所以放在非隔離的函式裡。
+    nonisolated private static func addToPhotoLibrary(_ data: Data) async throws {
+        try await PHPhotoLibrary.shared().performChanges {
+            PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
         }
     }
 
