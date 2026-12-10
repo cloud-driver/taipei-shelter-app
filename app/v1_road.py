@@ -131,8 +131,9 @@ class EdgeIndex:
                     for x in _cells(min(a_lon, b_lon), max(a_lon, b_lon)):
                         self.grid[y, x].add(edge_id)
 
-    def nearby(self, lat, lon, limit):
-        dy = EDGE_RANGE_LIMIT_M / METRES_PER_DEGREE
+    def nearby(self, lat, lon, limit, *, radius_m=EDGE_RANGE_M):
+        radius_limit = radius_m + (EDGE_RANGE_LIMIT_M - EDGE_RANGE_M)
+        dy = radius_limit / METRES_PER_DEGREE
         dx = dy / math.cos(math.radians(lat))
         edge_ids = set()
         for y in _cells(lat - dy, lat + dy):
@@ -143,7 +144,7 @@ class EdgeIndex:
             edge = self.graph.edges[edge_id]
             geometry = _edge_geometry(self.graph, edge)
             distance, location = _project(lat, lon, geometry)
-            if distance <= EDGE_RANGE_LIMIT_M:
+            if distance <= radius_limit:
                 hits.append((distance, edge_id, location, geometry))
         items = []
         for distance, edge_id, location, geometry in sorted(hits)[:limit]:

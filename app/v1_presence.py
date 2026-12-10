@@ -305,6 +305,70 @@ def refresh_crowd_state(conn, event_id, now, *, bump_revision=True):
     return {site: 'reported' for site in checked} | {site: 'paused' for site in paused}, checked
 
 
+def depart_presence(conn, repository, in_taipei, check_in_id, user_id, body, now):
+    row = _check_in(conn, check_in_id, user_id, now)
+    _validate_fix_shape(body)
+    if row['status'] == 'present':
+        if body.method == 'gps':
+            event = _event(conn, row['event_id'])
+            site = _site(conn, repository, event, row['shelter_id'])
+            validate_presence_fixes(body.fixes, site, now, in_taipei, departing=True)
+        conn.execute(
+            "UPDATE v1_check_ins SET status='departed',departed_at=?,departure_method=? "
+            'WHERE check_in_id=?',
+            (now, body.method, row['check_in_id']),
+        )
+        row = _check_in(conn, check_in_id, user_id, now)
+    return _body(row)
+
+
+def rate_presence(conn, check_in_id, user_id, body, now):
+    row = _check_in(conn, check_in_id, user_id, now)
+    if row['rating'] is not None:
+        if row['rating'] != body.level:
+            raise ApiError(409, '這筆報到已經評分。', code='RATING_ALREADY_SUBMITTED')
+    elif now >= row['rating_deadline']:
+        raise ApiError(409, '評分時間已截止。', code='RATING_WINDOW_CLOSED')
+    else:
+        conn.execute(
+            'UPDATE v1_check_ins SET rating=?,rated_at=?,rating_order=('
+            'SELECT COALESCE(MAX(rating_order),0)+1 FROM v1_check_ins '
+            'WHERE rating_order IS NOT NULL) WHERE check_in_id=?',
+            (body.level, now, row['check_in_id']),
+        )
+        row = _check_in(conn, check_in_id, user_id, now)
+    refresh_crowd_state(conn, row['event_id'], now)
+    return _body(row)
+
+
+def shelter_occupancy(conn, repository, event_id, shelter_id, now):
+    event = _event_for_navigation(conn, event_id, now)
+    site = _site(conn, repository, event, shelter_id)
+    states, counts = refresh_crowd_state(conn, event_id, now)
+    crowd_status = states.get(shelter_id, 'unknown')
+    shelter = _shelter_body(
+        repository, site, event, crowd_status, opening_rows(conn, event).get(shelter_id)
+    )
+    active = conn.execute(
+        'SELECT COUNT(*) AS total FROM v1_check_ins '
+        "WHERE event_id=? AND shelter_id=? AND status='present'",
+        (event_id, shelter_id),
+    ).fetchone()['total']
+    return {
+        'event_id': event_id,
+        'shelter_id': shelter_id,
+        'active_app_users': active,
+        'rating_counts': {
+            f'level_{level}': counts.get(shelter_id, {}).get(level, 0) for level in range(1, 6)
+        },
+        'rating_window_started_at': _iso(now - POLICY['crowd_window_seconds']),
+        'crowd_status': crowd_status,
+        'navigation_enabled': shelter['navigation_enabled'],
+        'routing_revision': _event(conn, event_id)['routing_revision'],
+        'as_of': _iso(now),
+    }
+
+
 def _override_expiry(body, event, now):
     if body.action == 'auto' and body.expires_at is None:
         return None
@@ -355,77 +419,20 @@ def make_router(db, repository, current, clock, in_taipei):
 
     @router.put('/check-ins/{check_in_id}/departure', tags=['報到'])
     def depart(check_in_id: uuid.UUID, body: DepartureInput, session=Depends(current)):
-        user_id = session['user_id']
         with db.transaction() as conn:
-            now = clock()
-            row = _check_in(conn, check_in_id, user_id, now)
-            _validate_fix_shape(body)
-            if row['status'] == 'present':
-                if body.method == 'gps':
-                    event = _event(conn, row['event_id'])
-                    site = _site(conn, repository, event, row['shelter_id'])
-                    validate_presence_fixes(body.fixes, site, now, in_taipei, departing=True)
-                conn.execute(
-                    "UPDATE v1_check_ins SET status='departed',departed_at=?,departure_method=? "
-                    'WHERE check_in_id=?',
-                    (now, body.method, row['check_in_id']),
-                )
-                row = _check_in(conn, check_in_id, user_id, now)
-            return _body(row)
+            return depart_presence(
+                conn, repository, in_taipei, check_in_id, session['user_id'], body, clock()
+            )
 
     @router.put('/check-ins/{check_in_id}/crowd-rating', tags=['報到'])
     def rate(check_in_id: uuid.UUID, body: RatingInput, session=Depends(current)):
-        user_id = session['user_id']
         with db.transaction() as conn:
-            now = clock()
-            row = _check_in(conn, check_in_id, user_id, now)
-            if row['rating'] is not None:
-                if row['rating'] != body.level:
-                    raise ApiError(409, '這筆報到已經評分。', code='RATING_ALREADY_SUBMITTED')
-            elif now >= row['rating_deadline']:
-                raise ApiError(409, '評分時間已截止。', code='RATING_WINDOW_CLOSED')
-            else:
-                conn.execute(
-                    'UPDATE v1_check_ins SET rating=?,rated_at=?,rating_order=('
-                    'SELECT COALESCE(MAX(rating_order),0)+1 FROM v1_check_ins '
-                    'WHERE rating_order IS NOT NULL) WHERE check_in_id=?',
-                    (body.level, now, row['check_in_id']),
-                )
-                row = _check_in(conn, check_in_id, user_id, now)
-            refresh_crowd_state(conn, row['event_id'], now)
-            return _body(row)
+            return rate_presence(conn, check_in_id, session['user_id'], body, clock())
 
     @router.get('/shelters/{shelter_id}/occupancy', tags=['場所'], dependencies=[Depends(current)])
     def occupancy(shelter_id: ShelterID, event_id: uuid.UUID):
-        event_id = str(event_id)
         with db.transaction() as conn:
-            now = clock()
-            event = _event_for_navigation(conn, event_id, now)
-            site = _site(conn, repository, event, shelter_id)
-            states, counts = refresh_crowd_state(conn, event_id, now)
-            crowd_status = states.get(shelter_id, 'unknown')
-            shelter = _shelter_body(
-                repository, site, event, crowd_status, opening_rows(conn, event).get(shelter_id)
-            )
-            active = conn.execute(
-                'SELECT COUNT(*) AS total FROM v1_check_ins '
-                "WHERE event_id=? AND shelter_id=? AND status='present'",
-                (event_id, shelter_id),
-            ).fetchone()['total']
-            return {
-                'event_id': event_id,
-                'shelter_id': shelter_id,
-                'active_app_users': active,
-                'rating_counts': {
-                    f'level_{level}': counts.get(shelter_id, {}).get(level, 0)
-                    for level in range(1, 6)
-                },
-                'rating_window_started_at': _iso(now - POLICY['crowd_window_seconds']),
-                'crowd_status': crowd_status,
-                'navigation_enabled': shelter['navigation_enabled'],
-                'routing_revision': _event(conn, event_id)['routing_revision'],
-                'as_of': _iso(now),
-            }
+            return shelter_occupancy(conn, repository, str(event_id), shelter_id, clock())
 
     @router.patch('/admin/shelters/{shelter_id}/crowd-override', tags=['管理'])
     def override(shelter_id: ShelterID, body: OverrideInput, session=Depends(admin)):

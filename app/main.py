@@ -81,6 +81,7 @@ from .security import (
 from .simulation import experiment
 from .v1_auth import GoogleVerifier, make_current_session
 from .v1_auth import make_router as make_auth_router
+from .v1_demo import make_router as make_demo_router
 from .v1_earthquakes import get_api_key, make_fetcher, sync_once
 from .v1_earthquakes import make_router as make_earthquake_router
 from .v1_email import smtp_sender, work_once
@@ -167,9 +168,13 @@ def create_app(
     db = Database(db_path or DATA_DIR / 'shelter.sqlite3')
     secret = admin_token or admin_secret(DATA_DIR)
     dummy = password_hash('synthetic-dummy-password')
+    demo_controls = os.environ.get('SHELTER_DEMO_CONTROLS') == '1'
 
     @asynccontextmanager
     async def lifespan(_app):
+        if demo_controls:
+            logger.warning('展示控制已啟用，僅供封閉的展示環境使用')
+
         async def run_job(job, dependency, delay, name):
             while True:
                 try:
@@ -1067,6 +1072,8 @@ def create_app(
     app.include_router(make_presence_router(db, public_repository, current, clock, in_taipei))
     app.include_router(make_event_router(db, public_repository, current, app.state.cursors, clock))
     app.include_router(make_offline_router(public_repository, current, in_taipei, rate_attempt))
+    if demo_controls:
+        app.include_router(make_demo_router(db, public_repository, current, clock, in_taipei))
     app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
     return app
 

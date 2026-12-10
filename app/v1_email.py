@@ -13,7 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .api_v1 import parse_utc
-from .earthquake_intensity import taipei_intensity
+from .earthquake_intensity import DEMO_NOTICE_PREFIX, is_demo_report, taipei_intensity
 from .v1_notifications import EMAIL_TYPES
 
 logger = logging.getLogger(__name__)
@@ -113,7 +113,11 @@ def _earthquake_message(conn, earthquake_id):
     if report['source_url']:
         lines.append(report['source_url'])
     lines.append('請開啟安行 App 查看完整報告')
-    return '安行：臺北市有感地震通知', '\n'.join(lines)
+    subject = '安行：臺北市有感地震通知'
+    if is_demo_report(report):
+        subject = DEMO_NOTICE_PREFIX + subject
+        lines.insert(0, '這是安行展示演練的模擬地震報告，非真實地震。')
+    return subject, '\n'.join(lines)
 
 
 def _route_message(reason):

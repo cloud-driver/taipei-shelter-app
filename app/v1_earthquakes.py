@@ -9,14 +9,19 @@ import time
 import urllib.parse
 import urllib.request
 import uuid
-from contextlib import closing
+from contextlib import closing, nullcontext
 from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, Query
 
 from .api_v1 import PREFIX, ApiError, page_limit, utc_iso
-from .earthquake_intensity import INTENSITY_RANK, taipei_intensity
+from .earthquake_intensity import (
+    DEMO_REPORT_PREFIX,
+    INTENSITY_RANK,
+    is_demo_report,
+    taipei_intensity,
+)
 from .v1_notifications import enqueue_notification
 
 logger = logging.getLogger(__name__)
@@ -162,7 +167,10 @@ def _parse_record(dataset, record):
     longitude = _number(epicenter['EpicenterLongitude'], -180, 180)
     occurred_at = origin.timestamp()
     key = None
-    if report_no and not (dataset == DATASETS[1] and report_no.endswith('000')):
+    if report_no and (
+        report_no.startswith(DEMO_REPORT_PREFIX)
+        or not (dataset == DATASETS[1] and report_no.endswith('000'))
+    ):
         key = 'number:' + report_no
     elif url:
         key = 'url:' + url
@@ -196,13 +204,15 @@ def _parse_record(dataset, record):
     }, (key, occurred_at, latitude, longitude, issued.timestamp() if issued else None, digest)
 
 
-def _existing(conn, dataset, key, url, location):
+def _existing(conn, dataset, key, url, location, *, demo=False):
     alias = conn.execute(
         'SELECT earthquake_id FROM v1_earthquake_sources WHERE dataset=? AND source_key=?',
         (dataset, key),
     ).fetchone()
     if alias:
         return alias['earthquake_id']
+    if demo:
+        return None
     if url:
         matches = conn.execute(
             'SELECT DISTINCT earthquake_id FROM v1_earthquake_sources WHERE source_url=?',
@@ -212,8 +222,9 @@ def _existing(conn, dataset, key, url, location):
             return matches[0]['earthquake_id']
     matches = conn.execute(
         'SELECT q.earthquake_id FROM v1_earthquakes q WHERE occurred_at=? AND latitude=? '
-        'AND longitude=? LIMIT 2',
-        location,
+        "AND longitude=? AND COALESCE(json_extract(q.payload,'$.source_report_no'),'') "
+        'NOT GLOB ? LIMIT 2',
+        (*location, DEMO_REPORT_PREFIX + '*'),
     ).fetchall()
     if len(matches) != 1:
         return None
@@ -228,7 +239,9 @@ def _existing(conn, dataset, key, url, location):
 def _write_record(conn, dataset, record, now, *, notify):
     body, (key, occurred, lat, lon, issued, digest) = _parse_record(dataset, record)
     url = body['source_url']
-    earthquake_id = _existing(conn, dataset, key, url, (occurred, lat, lon))
+    earthquake_id = _existing(
+        conn, dataset, key, url, (occurred, lat, lon), demo=is_demo_report(body)
+    )
     previous = (
         conn.execute(
             'SELECT version,latest_issue_at,digest,payload FROM v1_earthquakes WHERE earthquake_id=?',
@@ -414,12 +427,12 @@ def sync_once(db, fetcher, clock=time.time, *, force=False):
     return results
 
 
-def inject_record(db, record, clock=time.time):
+def inject_record(db, record, clock=time.time, *, conn=None):
     """Insert a single CWA-shaped dev record without updating live sync metadata."""
     report_no = str(record.get('EarthquakeNo', ''))
     dataset = DATASETS[1] if report_no.endswith('000') else DATASETS[0]
-    with db.transaction() as conn:
-        return _write_record(conn, dataset, record, clock(), notify=True)
+    with nullcontext(conn) if conn is not None else db.transaction() as transaction:
+        return _write_record(transaction, dataset, record, clock(), notify=True)
 
 
 def _require_complete(conn):

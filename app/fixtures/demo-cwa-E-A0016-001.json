@@ -1,0 +1,275 @@
+{
+  "IssueTime": "2026-11-30T08:12:00+08:00",
+  "ValidTime": {
+    "EndTime": "2026-11-30T16:12:00+08:00"
+  },
+  "EarthquakeNo": 115000,
+  "ReportType": "地震報告",
+  "ReportColor": "綠色",
+  "ReportContent": "11/30-08:09宜蘭縣五結鄉發生規模3.9有感地震，最大震度宜蘭縣牛鬥2級。",
+  "ReportImageURI": "https://scweb.cwa.gov.tw/webdata/OLDEQ/202611/2026113008090439_H.png",
+  "ReportRemark": "本報告係中央氣象署地震觀測網即時地震資料地震速報之結果。",
+  "Web": "https://scweb.cwa.gov.tw/zh-tw/earthquake/details/2026113008090439",
+  "EarthquakeInfo": {
+    "OriginTime": "2026-11-30T08:09:04+08:00",
+    "Source": "中央氣象署",
+    "FocalDepth": 80.5,
+    "Epicenter": {
+      "Location": "宜蘭縣政府東南方  3.7  公里 (位於宜蘭縣五結鄉)",
+      "EpicenterLatitude": 24.7,
+      "EpicenterLongitude": 121.79
+    },
+    "EarthquakeMagnitude": {
+      "MagnitudeType": "芮氏規模",
+      "MagnitudeValue": 3.9
+    }
+  },
+  "Intensity": {
+    "ShakingArea": [
+      {
+        "AreaDesc": "宜蘭縣地區",
+        "CountyName": "宜蘭縣",
+        "InfoStatus": "observe",
+        "AreaIntensity": "2級",
+        "EqStation": [
+          {
+            "pga": {
+              "unit": "gal",
+              "EWComponent": 3.48,
+              "NSComponent": 4.26,
+              "VComponent": 0.95,
+              "IntScaleValue": 2.75
+            },
+            "pgv": {
+              "unit": "kine",
+              "EWComponent": 0.05,
+              "NSComponent": 0.07,
+              "VComponent": 0.02,
+              "IntScaleValue": 0.07
+            },
+            "StationName": "牛鬥",
+            "StationID": "ENT",
+            "InfoStatus": "observe",
+            "BackAzimuth": 70.86,
+            "EpicenterDistance": 22.64,
+            "SeismicIntensity": "2級",
+            "StationLatitude": 24.638,
+            "StationLongitude": 121.574
+          },
+          {
+            "pga": {
+              "unit": "gal",
+              "EWComponent": 1.22,
+              "NSComponent": 1.64,
+              "VComponent": 0.95,
+              "IntScaleValue": 1.7
+            },
+            "pgv": {
+              "unit": "kine",
+              "EWComponent": 0.03,
+              "NSComponent": 0.04,
+              "VComponent": 0.01,
+              "IntScaleValue": 0.05
+            },
+            "StationName": "蘇澳",
+            "StationID": "TWC",
+            "InfoStatus": "observe",
+            "BackAzimuth": 324.66,
+            "EpicenterDistance": 13.12,
+            "SeismicIntensity": "1級",
+            "StationLatitude": 24.608,
+            "StationLongitude": 121.86
+          },
+          {
+            "pga": {
+              "unit": "gal",
+              "EWComponent": 3.28,
+              "NSComponent": 2.76,
+              "VComponent": 0.77,
+              "IntScaleValue": 1.53
+            },
+            "pgv": {
+              "unit": "kine",
+              "EWComponent": 0.04,
+              "NSComponent": 0.03,
+              "VComponent": 0.01,
+              "IntScaleValue": 0.04
+            },
+            "StationName": "南澳",
+            "StationID": "ENA",
+            "InfoStatus": "observe",
+            "BackAzimuth": 6.72,
+            "EpicenterDistance": 31.15,
+            "SeismicIntensity": "1級",
+            "StationLatitude": 24.426,
+            "StationLongitude": 121.749
+          }
+        ]
+      },
+      {
+        "AreaDesc": "新北市地區",
+        "CountyName": "新北市",
+        "InfoStatus": "observe",
+        "AreaIntensity": "1級",
+        "EqStation": [
+          {
+            "pga": {
+              "unit": "gal",
+              "EWComponent": 1.67,
+              "NSComponent": 1.74,
+              "VComponent": 0.5,
+              "IntScaleValue": 1.45
+            },
+            "pgv": {
+              "unit": "kine",
+              "EWComponent": 0.03,
+              "NSComponent": 0.04,
+              "VComponent": 0.01,
+              "IntScaleValue": 0.04
+            },
+            "StationName": "汐止",
+            "StationID": "NXZ",
+            "InfoStatus": "observe",
+            "BackAzimuth": 160.49,
+            "EpicenterDistance": 43.78,
+            "SeismicIntensity": "1級",
+            "StationLatitude": 25.077,
+            "StationLongitude": 121.64
+          }
+        ]
+      },
+      {
+        "AreaDesc": "臺北市地區",
+        "CountyName": "臺北市",
+        "InfoStatus": "observe",
+        "AreaIntensity": "1級",
+        "EqStation": [
+          {
+            "pga": {
+              "unit": "gal",
+              "EWComponent": 2.04,
+              "NSComponent": 0.9,
+              "VComponent": 1.96,
+              "IntScaleValue": 0.93
+            },
+            "pgv": {
+              "unit": "kine",
+              "EWComponent": 0.02,
+              "NSComponent": 0.02,
+              "VComponent": 0.03,
+              "IntScaleValue": 0.03
+            },
+            "StationName": "信義區",
+            "StationID": "NHY",
+            "InfoStatus": "observe",
+            "BackAzimuth": 149.69,
+            "EpicenterDistance": 43.21,
+            "SeismicIntensity": "1級",
+            "StationLatitude": 25.041,
+            "StationLongitude": 121.569
+          }
+        ]
+      },
+      {
+        "AreaDesc": "桃園市地區",
+        "CountyName": "桃園市",
+        "InfoStatus": "observe",
+        "AreaIntensity": "1級",
+        "EqStation": [
+          {
+            "pga": {
+              "unit": "gal",
+              "EWComponent": 2.11,
+              "NSComponent": 1.28,
+              "VComponent": 0.67,
+              "IntScaleValue": 1.27
+            },
+            "pgv": {
+              "unit": "kine",
+              "EWComponent": 0.03,
+              "NSComponent": 0.02,
+              "VComponent": 0.01,
+              "IntScaleValue": 0.03
+            },
+            "StationName": "桃園市",
+            "StationID": "NTY",
+            "InfoStatus": "observe",
+            "BackAzimuth": 123.61,
+            "EpicenterDistance": 59.15,
+            "SeismicIntensity": "1級",
+            "StationLatitude": 25.0,
+            "StationLongitude": 121.298
+          },
+          {
+            "pga": {
+              "unit": "gal",
+              "EWComponent": 0.84,
+              "NSComponent": 0.58,
+              "VComponent": 0.28,
+              "IntScaleValue": 0.8
+            },
+            "pgv": {
+              "unit": "kine",
+              "EWComponent": 0.02,
+              "NSComponent": 0.01,
+              "VComponent": 0.0,
+              "IntScaleValue": 0.02
+            },
+            "StationName": "新屋",
+            "StationID": "NHW",
+            "InfoStatus": "observe",
+            "BackAzimuth": 114.22,
+            "EpicenterDistance": 81.71,
+            "SeismicIntensity": "1級",
+            "StationLatitude": 25.007,
+            "StationLongitude": 121.048
+          }
+        ]
+      },
+      {
+        "AreaDesc": "新竹縣地區",
+        "CountyName": "新竹縣",
+        "InfoStatus": "observe",
+        "AreaIntensity": "1級",
+        "EqStation": [
+          {
+            "pga": {
+              "unit": "gal",
+              "EWComponent": 0.92,
+              "NSComponent": 1.2,
+              "VComponent": 0.56,
+              "IntScaleValue": 0.86
+            },
+            "pgv": {
+              "unit": "kine",
+              "EWComponent": 0.02,
+              "NSComponent": 0.02,
+              "VComponent": 0.01,
+              "IntScaleValue": 0.02
+            },
+            "StationName": "竹東",
+            "StationID": "NJD",
+            "InfoStatus": "observe",
+            "BackAzimuth": 92.8,
+            "EpicenterDistance": 70.59,
+            "SeismicIntensity": "1級",
+            "StationLatitude": 24.736,
+            "StationLongitude": 121.088
+          }
+        ]
+      },
+      {
+        "AreaDesc": "最大震度2級地區",
+        "CountyName": "宜蘭縣",
+        "AreaIntensity": "2級",
+        "EqStation": []
+      },
+      {
+        "AreaDesc": "最大震度1級地區",
+        "CountyName": "新北市、臺北市、桃園市、新竹縣",
+        "AreaIntensity": "1級",
+        "EqStation": []
+      }
+    ]
+  }
+}

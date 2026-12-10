@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, Query, Response
 from pydantic import Field
 
 from .api_v1 import PREFIX, ApiError, page_limit, utc_iso
-from .earthquake_intensity import taipei_intensity
+from .earthquake_intensity import DEMO_NOTICE_PREFIX, is_demo_report, taipei_intensity
 from .models import Model
 
 EMAIL_TYPES = {'earthquake_report': 'email_earthquake', 'route_changed': 'email_route_changed'}
@@ -194,6 +194,8 @@ def _inbox_item(row):
             'magnitude': report['magnitude'],
             'taipei_intensity': taipei_intensity(report['intensities']),
         }
+        if is_demo_report(report):
+            item['summary']['title'] = DEMO_NOTICE_PREFIX + '氣象署地震報告'
     elif body := row['announcement_body']:
         item['summary'] = {'announcement_line': body.splitlines()[0]}
     elif shelter := row['shelter_name']:
