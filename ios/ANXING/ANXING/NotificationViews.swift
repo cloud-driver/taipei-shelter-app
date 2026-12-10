@@ -72,7 +72,8 @@ extension InboxNotification {
         case .known(.routeChanged): data.reason == .known(.shelterPaused)
             ? String(localized: "管理員暫停推薦此場所") : String(localized: "路線更新")
         case .known(.eventAnnouncement): String(localized: "事件公告")
-        case .known(.earthquakeReport): String(localized: "氣象署地震報告")
+        case .known(.earthquakeReport): summary?.title == nil
+            ? String(localized: "氣象署地震報告") : String(localized: "【展示】氣象署地震報告")
         case .unknown: String(localized: "通知")
         }
     }

@@ -36,9 +36,10 @@ public struct InboxNotification: Codable, Identifiable, Sendable {
         public let taipeiIntensity: String?
         public let announcementLine: String?
         public let shelterName: String?
+        public let title: String?
 
         enum CodingKeys: String, CodingKey {
-            case magnitude
+            case magnitude, title
             case taipeiIntensity = "taipei_intensity"
             case announcementLine = "announcement_line"
             case shelterName = "shelter_name"

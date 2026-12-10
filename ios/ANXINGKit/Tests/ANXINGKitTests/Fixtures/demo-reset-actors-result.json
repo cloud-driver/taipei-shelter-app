@@ -1,0 +1,8 @@
+{
+  "actors": [
+    {"label": "demo-actor-1", "checked_in_shelter_id": null},
+    {"label": "demo-actor-2", "checked_in_shelter_id": null},
+    {"label": "demo-actor-3", "checked_in_shelter_id": null}
+  ],
+  "count": 1
+}

@@ -14,10 +14,14 @@ struct DisplayError {
     var code: String?
     var requestID: UUID?
 
-    init(_ error: any Error, isGoogleLogin: Bool = false) {
+    init(_ error: any Error, isGoogleLogin: Bool = false, useServerMessage: Bool = false) {
         if let apiError = error as? APIError {
             code = apiError.code
             requestID = apiError.requestID
+            if useServerMessage {
+                message = apiError.message
+                return
+            }
             message = switch apiError.code {
             case "GOOGLE_TOKEN_INVALID": String(localized: "Google 登入憑證已失效，請重新登入。")
             case "ACCOUNT_DISABLED": String(localized: "此帳號已停用。")

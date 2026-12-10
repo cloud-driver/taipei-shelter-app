@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "actors": [
+    {"label": "demo-actor-1", "checked_in_shelter_id": "SA104-0026"},
+    {"label": "demo-actor-2", "checked_in_shelter_id": null},
+    {"label": "demo-actor-3", "checked_in_shelter_id": null}
+  ],
+  "cwa_first_sync_complete": true,
+  "latest_demo_earthquake": {
+    "earthquake_id": "352d5c40-e9f7-465a-8672-b9660b521d25",
+    "origin_time": "2027-03-02T03:04:00Z"
+  },
+  "active_event": {
+    "event_id": "0b7f3c2e-3f4a-4d55-9b0e-6f1d2c3b4a59",
+    "mode": "real"
+  }
+}

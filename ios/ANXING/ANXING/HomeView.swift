@@ -9,6 +9,7 @@ struct HomeView: View {
     @State private var isLoading = false
     @State private var roadSegments = RoadSegmentCache()
     @State private var rating: CheckIn?
+    @State private var demo: (account: UUID, status: DemoStatus)?
     var body: some View {
         homeList
             .navigationDestination(for: Destination.self) { _ in
@@ -99,6 +100,15 @@ struct HomeView: View {
                 NavigationLink {
                     UserAdminView(client: client)
                 } label: { Label("帳號管理", systemImage: "person.2") }
+            }
+            if let demo, demo.account == model.offline.identity, demo.status.enabled {
+                Section {
+                    NavigationLink {
+                        DemoControlsView(client: client, status: demo.status) { event in
+                            await model.setNavigationEvent(event, from: client)
+                        }
+                    } label: { Label("展示控制", systemImage: "switch.2") }
+                }
             }
         }
         OfflineHomeSections(model: model)
@@ -253,6 +263,13 @@ struct HomeView: View {
             let currentUser = try await client.currentUser()
             guard isCurrent() else { return }
             user = currentUser
+            if currentUser.role == .known(.admin) {
+                let status = try? await client.demoStatus()
+                guard isCurrent() else { return }
+                demo = status.map { (account, $0) }
+            } else {
+                demo = nil
+            }
             let previous = model.mapModel
             let active: Event?
             do {

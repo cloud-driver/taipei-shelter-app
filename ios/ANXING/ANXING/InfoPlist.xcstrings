@@ -1,62 +1,88 @@
 {
-  "sourceLanguage": "zh-Hant",
-  "strings": {
-    "NSLocationWhenInUseUsageDescription": {
-      "localizations": {
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "計算到避難場所的步行路線與製作避難卡，只在使用 App 時讀取位置。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The app reads your location only while you use it to calculate a walking route or make an evacuation card."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ứng dụng chỉ đọc vị trí khi bạn đang sử dụng ứng dụng để tính tuyến đường đi bộ hoặc tạo thẻ sơ tán."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikasi hanya membaca lokasi saat digunakan untuk menghitung rute jalan kaki atau membuat kartu evakuasi."
+  "sourceLanguage" : "zh-Hant",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "安行"
           }
         }
       }
     },
-    "NSPhotoLibraryAddUsageDescription": {
-      "localizations": {
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "將您選擇匯出的避難卡圖片存到相簿。"
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ANXING"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app reads your location only while you use it to calculate a walking route or make an evacuation card."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save the evacuation card image you choose to export to Photos."
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikasi hanya membaca lokasi saat digunakan untuk menghitung rute jalan kaki atau membuat kartu evakuasi."
           }
         },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lưu ảnh thẻ sơ tán mà bạn chọn xuất vào Ảnh."
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng dụng chỉ đọc vị trí khi bạn đang sử dụng ứng dụng để tính tuyến đường đi bộ hoặc tạo thẻ sơ tán."
           }
         },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Simpan gambar kartu evakuasi yang Anda pilih untuk diekspor ke Foto."
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計算到避難場所的步行路線與製作避難卡，只在使用 App 時讀取位置。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the evacuation card image you choose to export to Photos."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan gambar kartu evakuasi yang Anda pilih untuk diekspor ke Foto."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu ảnh thẻ sơ tán mà bạn chọn xuất vào Ảnh."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將您選擇匯出的避難卡圖片存到相簿。"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

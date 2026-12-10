@@ -104,6 +104,7 @@ struct EarthquakeDetailView: View {
                 } else { Text("中央氣象署") }
             }
         }
-        .navigationTitle("氣象署地震報告")
+        .navigationTitle(earthquake.sourceReportNo?.hasPrefix("DEMO-") == true
+            ? Text("【展示】氣象署地震報告") : Text("氣象署地震報告"))
     }
 }

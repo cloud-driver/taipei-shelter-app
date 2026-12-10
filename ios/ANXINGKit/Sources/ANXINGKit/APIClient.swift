@@ -560,3 +560,48 @@ extension APIClient {
         return try await decode(AdminUser.self, authorized(request))
     }
 }
+
+extension APIClient {
+    private struct EmptyDemoInput: Encodable {}
+
+    public func demoStatus() async throws -> DemoStatus {
+        try await decode(DemoStatus.self, authorized(request(["demo", "status"])))
+    }
+
+    public func injectDemoEarthquake(idempotencyKey: UUID = UUID()) async throws -> DemoEarthquakeResult {
+        try await demoWrite(["earthquake"], EmptyDemoInput(), key: idempotencyKey)
+    }
+
+    public func startDemoRealEvent(
+        _ input: DemoRealEventInput = .init(), idempotencyKey: UUID = UUID()
+    ) async throws -> Event {
+        try await demoWrite(["real-event"], input, key: idempotencyKey)
+    }
+
+    public func submitDemoCrowd(
+        _ input: DemoCrowdInput, idempotencyKey: UUID = UUID()
+    ) async throws -> ShelterOccupancy {
+        try await demoWrite(["crowd"], input, key: idempotencyKey)
+    }
+
+    public func closeDemoRoads(
+        _ input: DemoClosureInput, idempotencyKey: UUID = UUID()
+    ) async throws -> DemoClosureResult {
+        try await demoWrite(["road-closure"], input, key: idempotencyKey)
+    }
+
+    public func clearDemoRoadClosures(idempotencyKey: UUID = UUID()) async throws -> DemoClearClosuresResult {
+        try await demoWrite(["road-closure", "clear"], EmptyDemoInput(), key: idempotencyKey)
+    }
+
+    public func resetDemoActors(idempotencyKey: UUID = UUID()) async throws -> DemoResetActorsResult {
+        try await demoWrite(["reset-actors"], EmptyDemoInput(), key: idempotencyKey)
+    }
+
+    private func demoWrite<Result: Decodable>(
+        _ path: [String], _ input: some Encodable, key: UUID
+    ) async throws -> Result {
+        let request = try writeRequest(["demo"] + path, method: "POST", input: input, key: key)
+        return try await decode(Result.self, authorized(request))
+    }
+}
